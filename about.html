@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var d=document.documentElement,s=localStorage;var w=(s.getItem("nightArchive.dark")||"").split(","),n=Date.now(),at=+s.getItem("nightArchive.modeAt")||0,m=s.getItem("nightArchive.mode"),dk=n>w[0]&&n<w[1];if(s.getItem("nightArchive.red")==="on")d.dataset.red="on";else if((m==="light"&&!(dk&&at<w[0]))||(m==="auto"&&w[1]&&!dk))d.dataset.mode="light"}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Night Archive" />
+    <title>About · Night Archive</title>
+    <meta name="description" content="What Night Archive is, who made it, how the planner works and where the photos come from." />
+    <!-- auto:head -->
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Night Archive" />
+    <meta property="og:title" content="About · Night Archive" />
+    <meta property="og:description" content="What Night Archive is, who made it, how the planner works and where the photos come from." />
+    <meta property="og:image" content="images/og/night-archive.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /auto:head -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
+    <link rel="stylesheet" href="css/app.css?v=1fd16f97" />
+    <link rel="stylesheet" href="css/mono.css?v=be5e73fb" />
+  </head>
+  <body>
+    <header data-site-header data-page="about"></header>
+
+    <main>
+      <div class="wrap">
+        <header class="page-head">
+          <h1>About</h1>
+        </header>
+
+        <div class="prose">
+          <p>
+            Night Archive helps you plan nights with a smart telescope: what to point it at tonight, when, for how long,
+            and whether the clouds, the Moon and dew will let you.
+          </p>
+
+          <h2>Who made it</h2>
+          <p>
+            Emiliano, a student who photographs the night sky with a Seestar and wanted one place to plan it all.
+            Found a mistake or have an idea? <a href="https://github.com/MiloMad17/night-archive/issues" target="_blank" rel="noopener">Tell me on GitHub</a>.
+          </p>
+
+          <h2>How it works</h2>
+          <p>
+            Everything is calculated in your browser: when the sky gets dark, where the Moon is, and how high each
+            target climbs during the night. Targets score higher when they stay above 30° for longer, climb higher,
+            and sit far from a bright Moon. Your settings stay on your device; the Weather page sends your location,
+            rounded to about 1 km, to Open-Meteo for the forecast.
+          </p>
+
+          <h2 id="credits">Photo credits</h2>
+          <p>
+            The <span id="credits-count">reference</span> target photos come from
+            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> and are used under
+            their free licences. Each one is credited below, and on the photo itself.
+          </p>
+          <details class="credits">
+            <summary>Show all photo credits</summary>
+            <ul class="credits-list" id="credits-list"></ul>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <footer data-site-footer></footer>
+
+    <script src="data/i18n-es.js?v=2c4ea586"></script>
+
+    <script src="js/i18n.js?v=18c078bd"></script>
+
+    <script src="js/astro.js?v=a8ff8121"></script>
+    <script src="data/targets.js?v=713f5133"></script>
+    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="js/planner.js?v=8907cfcd"></script>
+    <script src="js/store.js?v=3b6291c3"></script>
+    <script src="js/ui.js?v=1bfa67a3"></script>
+    <script src="js/search.js?v=9f9353e6"></script>
+    <script src="js/solar-view.js?v=972082a7"></script>
+    <script src="js/page-about.js?v=7001c669"></script>
+  </body>
+</html>

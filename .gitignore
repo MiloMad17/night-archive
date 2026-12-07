@@ -1,0 +1,50 @@
+# Old test pages: kept on the Mac, not published
+tonight.html
+style-lab.html
+
+# Mac and editor clutter
+.DS_Store
+*.swp
+
+# Build helpers (catalogue data work), not part of the site
+tools/
+
+# Personal gallery and old Routines page: kept on the Mac, not published (2026-11-29)
+gallery.html
+routines.html
+js/gallery.js
+js/photos.js
+js/page-routines.js
+images/ic1805-heart-nebula-before.jpg
+
+# Personal photos no longer shown on the public site (kept on the Mac)
+images/ic1805-heart-nebula.jpg
+images/progress/bubble-*.jpg
+images/progress/m8-final.jpg
+images/progress/veil-v1.jpg
+
+# Old design files and scripts no longer used by any public page (kept on the Mac, 2026-12-04)
+images/sky/
+css/site.css
+css/styles.css
+js/home.js
+js/visuals.js
+js/skycolor.js
+js/starfield.js
+js/tonight.js
+
+# Heart Nebula photos: taken out of the public guide at his request (2026-12-04), kept on the Mac
+images/progress/heart-early.jpg
+images/progress/heart-final.jpg
+
+# Post-processing guide: taken off the public site at his request (2026-12-04), kept on the Mac
+guide.html
+js/page-guide.js
+js/progress-ui.js
+images/progress/
+
+# Old AVIF card copies (replaced by JPEG on 2026-12-04), kept on the Mac
+images/cards/*.avif
+
+# Old Settings page script (Settings is a window now: js/settings-ui.js)
+js/page-settings.js

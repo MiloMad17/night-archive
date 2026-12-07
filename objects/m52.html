@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="../" />
+    <script>try{var d=document.documentElement,s=localStorage;var w=(s.getItem("nightArchive.dark")||"").split(","),n=Date.now(),at=+s.getItem("nightArchive.modeAt")||0,m=s.getItem("nightArchive.mode"),dk=n>w[0]&&n<w[1];if(s.getItem("nightArchive.red")==="on")d.dataset.red="on";else if((m==="light"&&!(dk&&at<w[0]))||(m==="auto"&&w[1]&&!dk))d.dataset.mode="light"}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>M52 · Night Archive</title>
+    <meta name="description" content="M52, an open cluster. Best in September. When to see it tonight, how long to expose and how to frame it with a smart telescope." />
+    <!-- auto:head -->
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Night Archive" />
+    <meta property="og:title" content="M52 · Night Archive" />
+    <meta property="og:description" content="M52, an open cluster. Best in September. When to see it tonight, how long to expose and how to frame it with a smart telescope." />
+    <meta property="og:image" content="images/photos/m52.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /auto:head -->
+    <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
+    <link rel="stylesheet" href="css/app.css?v=1fd16f97" />
+    <link rel="stylesheet" href="css/mono.css?v=be5e73fb" />
+  </head>
+  <body>
+    <header data-site-header data-page="targets"></header>
+    <main>
+      <div class="wrap obj">
+        <p class="eyebrow"><a href="targets.html">Targets</a> · Open cluster</p>
+        <h1 class="obj-title">M52</h1>
+        <p class="obj-actions"><a class="btn btn-primary" href="targets.html#t=m52">Plan it for tonight</a> <a class="btn btn-ghost" href="universe.html#m52">How far is it?</a></p>
+        <figure class="obj-photo"><img src="images/cards/m52-960.jpg" srcset="images/cards/m52-640.jpg 640w, images/cards/m52-960.jpg 960w, images/photos/m52.jpg 1600w" sizes="(max-width: 900px) 100vw, 720px" alt="Photo of M52" decoding="async" /><figcaption><a href="https://commons.wikimedia.org/wiki/File:M52atlas.jpg" target="_blank" rel="noopener">© Unknown</a> · Public domain</figcaption></figure>
+        <p class="obj-text">Messier 52 or M52, also known as NGC 7654 or the Scorpion Cluster, is an open cluster of stars in the highly northern constellation of Cassiopeia. It was discovered by Charles Messier in 1774. It can be seen from Earth under a good night sky with binoculars. The brightness of the cluster is influenced by extinction, which is stronger in the southern half. Its metallicity is somewhat below that of the Sun, and is estimated to be [Fe/H] = −0.05 ± 0.01.
+
+R. J. Trumpler classified the cluster appearance as II2r, indicating a rich cluster with little central concentration and a medium range in the brightness of the stars. This was later revised to I2r, denoting a dense core.</p>
+        <dl class="obj-facts"><div><dt>Type</dt><dd>Open cluster</dd></div><div><dt>Catalogue</dt><dd>M52 · NGC 7654</dd></div><div><dt>Size</dt><dd>10′ × 10′</dd></div><div><dt>Best month</dt><dd>September (highest at midnight)</dd></div><div><dt>Brightness</dt><dd>magnitude 6.9</dd></div><div><dt>Distance</dt><dd>4,630 light-years</dd></div><div><dt>Seen from</dt><dd>Best from the Northern Hemisphere; never rises from far south.</dd></div></dl>
+      </div>
+    </main>
+    <footer data-site-footer></footer>
+    <script src="data/i18n-es.js?v=2c4ea586"></script>
+    <script src="js/i18n.js?v=18c078bd"></script>
+    <script src="js/astro.js?v=a8ff8121"></script>
+    <script src="data/targets.js?v=713f5133"></script>
+    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="js/planner.js?v=8907cfcd"></script>
+    <script src="js/store.js?v=3b6291c3"></script>
+    <script src="js/ui.js?v=1bfa67a3"></script>
+    <script src="js/search.js?v=9f9353e6"></script>
+  </body>
+</html>

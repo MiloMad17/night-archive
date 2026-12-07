@@ -1,0 +1,4 @@
+{
+  "url": "",
+  "note": "Put the public address here once the site is online, e.g. https://username.github.io/night-archive/ , then run python3 scripts/build.py"
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var d=document.documentElement,s=localStorage;var w=(s.getItem("nightArchive.dark")||"").split(","),n=Date.now(),at=+s.getItem("nightArchive.modeAt")||0,m=s.getItem("nightArchive.mode"),dk=n>w[0]&&n<w[1];if(s.getItem("nightArchive.red")==="on")d.dataset.red="on";else if((m==="light"&&!(dk&&at<w[0]))||(m==="auto"&&w[1]&&!dk))d.dataset.mode="light"}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Night Archive" />
+    <title>Night Archive · What's in your sky tonight?</title>
+    <meta name="description" content="The best targets for your telescope tonight, ranked for where you are, with timing, Moon and framing." />
+    <!-- auto:head -->
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Night Archive" />
+    <meta property="og:title" content="Night Archive · What&#x27;s in your sky tonight?" />
+    <meta property="og:description" content="The best targets for your telescope tonight, ranked for where you are, with timing, Moon and framing." />
+    <meta property="og:image" content="images/og/night-archive.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /auto:head -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
+    <link rel="stylesheet" href="css/app.css?v=1fd16f97" />
+    <link rel="stylesheet" href="css/mono.css?v=be5e73fb" />
+  </head>
+  <body>
+    <header data-site-header data-page="home"></header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow" id="hero-date">Tonight</p>
+          <h1 class="hero-title">Tonight</h1>
+          <div data-settings="compact"></div>
+          <div class="night-strip" id="night-strip"></div>
+          <div class="tl" id="night-tl" aria-label="Tonight hour by hour"></div>
+          <button type="button" class="btn btn-ghost btn-sm share-night" data-share-night>Share tonight</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Tonight's top pick</h2>
+            </div>
+          </div>
+          <div id="feature"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Also worth a look</h2>
+            </div>
+            <a class="link-arrow" href="targets.html">All targets</a>
+          </div>
+          <div class="grid grid-3" id="picks"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <section class="session" id="session" aria-label="Tonight's plan"></section>
+        </div>
+      </section>
+    </main>
+
+    <footer data-site-footer></footer>
+
+    <script src="data/i18n-es.js?v=2c4ea586"></script>
+
+    <script src="js/i18n.js?v=18c078bd"></script>
+
+    <script src="js/astro.js?v=a8ff8121"></script>
+    <script src="data/targets.js?v=713f5133"></script>
+    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="js/planner.js?v=8907cfcd"></script>
+    <script src="js/solar.js?v=299e8a83"></script>
+    <script src="js/observatory.js?v=f8c2329c"></script>
+    <script src="js/store.js?v=3b6291c3"></script>
+    <script src="js/ui.js?v=1bfa67a3"></script>
+    <script src="js/map-picker.js?v=9e752e40"></script>
+    <script src="js/yearview.js?v=5cb130e8"></script>
+    <script src="js/solar-view.js?v=972082a7"></script>
+    <script src="js/search.js?v=9f9353e6"></script>
+    <script src="js/routines.js?v=6a474697"></script>
+    <script src="js/wx-icons.js?v=0a4d2805"></script>
+    <script src="js/weather.js?v=608c8550"></script>
+    <script src="js/shoot-plan.js?v=ee3db0ac"></script>
+    <script src="js/session.js?v=0bac0f0f"></script>
+    <script src="js/zoom.js?v=16973be3"></script>
+    <script src="data/distances.js?v=760f879e"></script>
+    <script src="js/distance.js?v=fd71d1e1"></script>
+    <script src="js/detail.js?v=7be4f705"></script>
+    <script src="js/page-home.js?v=11a35b6d"></script>
+    <script src="js/share-card.js?v=6abb3644"></script>
+    <script src="js/session-ui.js?v=e24016ff"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# Once a day: refresh the bright-comet list (data/comets.js) for the Events page.
+# Browsers can't read COBS or JPL directly, so GitHub fetches them and commits the file.
+name: Update comets
+on:
+  schedule:
+    - cron: "15 5 * * *"   # every day at 05:15 UTC
+  workflow_dispatch: {}     # "Run workflow" button on GitHub
+permissions:
+  contents: write
+jobs:
+  comets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/fetch_comets.py
+      - run: python3 scripts/build.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update comets"
+          git push
