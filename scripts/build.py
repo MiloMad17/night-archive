@@ -66,7 +66,8 @@ OLD_LINES = [
     re.compile(r'\s*<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>'),
     re.compile(r'\s*<link href="https://fonts\.googleapis\.com/[^>]*>'),
 ]
-AUTO = re.compile(r"<!-- auto:head -->.*?<!-- /auto:head -->", re.S)
+# Also takes the line break + indent written before the block, so rebuilding never adds blank lines
+AUTO = re.compile(r"\n?[ \t]*<!-- auto:head -->.*?<!-- /auto:head -->", re.S)
 VERSIONED = re.compile(r'((?:src|href)=")((?:\.\./)?(?:css|js|data)/[^"?]+\.(?:css|js))(?:\?v=[^"]*)?(")')
 
 
@@ -105,7 +106,7 @@ def process_page(path, title=None, desc=None, og=DEFAULT_OG, og_size=(1200, 630)
         from urllib.parse import urlparse
         base = urlparse(SITE_URL).path if SITE_URL else "/"
         s = re.sub(r'<base href="[^"]*" data-auto-base />', '<base href="%s" data-auto-base />' % base, s)
-    s = re.sub(r"\n{3,}", "\n\n", s)
+    s = re.sub(r"\n(?:[ \t]*\n){2,}", "\n\n", s)  # runs of empty (or spaces-only) lines -> one
     open(path, "w", encoding="utf-8").write(s)
     return s
 
