@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://milomad17.github.io/night-archive/sitemap.xml
