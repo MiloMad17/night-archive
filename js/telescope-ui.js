@@ -37,7 +37,7 @@
     P.TARGETS.forEach((t) => counts[P.capability(t, sc).key]++);
     const maxUntracked = Math.max(0.5, Math.round((500 / sc.focal) * 10) / 10);
     const frameTxt = sc.smart
-      ? "chosen by the app"
+      ? sc.maxExp ? "up to " + (sc.maxExp >= 60 ? sc.maxExp / 60 + " min" : sc.maxExp + " s") : "chosen by the app"
       : { eq: "minutes", altaz: "15–30 s", tracker: "1–2 min", none: "about " + maxUntracked + " s" }[sc.mount || "eq"];
     return (
       '<div class="tel-sum">' +
@@ -151,6 +151,9 @@
       }
       if (b.dataset.model) {
         editing = false; // picked: back to the short view
+        const full = (sc) => (sc && sc.battery && sc.battery.hours) || 6; // Seestar S50: about 6 h
+        const O = window.NAObs, next = P.SCOPES.find((x) => x.id === b.dataset.model);
+        if (O && O.getGear().batteryHours === full(current())) O.setGear({ batteryHours: full(next) });
         S.set({ scope: b.dataset.model });
         U.toast("Planning for the " + P.SCOPES.find((x) => x.id === b.dataset.model).name);
         return; // sky:change redraws

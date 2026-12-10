@@ -195,7 +195,7 @@
       '<div class="d-frame-text">' +
       '<p class="d-fit d-fit-' + fit.key + '">' + fit.label + "</p>" +
       '<p class="d-muted">' +
-      (fit.key === "mosaic" ? (sky.scope.smart === false ? "Shoot it as a mosaic of overlapping frames, " : "Use the Seestar's Mosaic mode, ") + fit.detail + ". Or frame the brightest part." :
+      (fit.key === "mosaic" ? mosaicTip(t, sky.scope, fit) :
         fit.key === "small" ? "It fills a small part of the frame. Plan to crop the final image." :
         fit.key === "tight" ? "It only just fits. Centre it carefully." : "It sits nicely inside one frame.") +
       "</p>" +
@@ -209,6 +209,18 @@
     );
   }
 
+
+  /** What to do when it's bigger than one frame, in the words of your telescope's app. */
+  function mosaicTip(t, scope, fit) {
+    if (scope.smart === false) return "Shoot it as a mosaic of overlapping frames, " + fit.detail + ". Or frame the brightest part.";
+    const reach = P.mosaicReach && P.mosaicReach(t, scope);
+    if (reach)
+      return reach.fits
+        ? "Use " + reach.name + " in the " + scope.app + ": it widens the frame up to " + scope.mosaicMax + "× each way. Or frame the brightest part."
+        : "Even " + reach.name + " (" + scope.mosaicMax + "× the frame each way) can't cover all of it: frame the brightest part.";
+    if (scope.brand === "ZWO Seestar") return "Use the Seestar's Mosaic mode, " + fit.detail + ". Or frame the brightest part.";
+    return (scope.mosaic ? "Use your telescope's mosaic mode, " : "Shoot it as a mosaic of overlapping frames, ") + fit.detail + ". Or frame the brightest part.";
+  }
 
   /* ---------- Real sky: the frame on a real survey (Aladin Lite, CDS Strasbourg) ---------- */
 
@@ -256,10 +268,12 @@
       '<div class="d-real is-on">' +
       '<div class="d-aladin" id="d-aladin" aria-label="Real sky survey around ' + esc(t.name) + ' with your frame"><p class="d-muted">Loading the sky survey…</p></div>' +
       '<div class="d-real-tools"><label class="d-rot"><span>Frame angle</span><input type="range" min="0" max="179" step="1" value="' + ang + '" data-frame-angle aria-label="Frame angle in degrees" /><output>' + ang + "°</output></label>" +
-      (frameAngle !== null && smart ? '<button type="button" class="link-btn" data-frame-auto>As the telescope holds it</button>' : "") +
+      (frameAngle !== null && smart ? '<button type="button" class="link-btn" data-frame-auto>' + (sky.scope.derotate ? "North up" : "As the telescope holds it") + "</button>" : "") +
       '<button type="button" class="link-btn" data-real-sky>Hide</button></div>' +
       '<p class="d-legend">' +
-      (smart && frameAngle === null
+      (smart && sky.scope.derotate
+        ? "Your " + esc(P.scopeShort(sky.scope)) + " turns its sensor with the sky, so the frame keeps the angle you choose all night. Set it here, then rotate the frame the same way in the " + esc(sky.scope.app) + ". "
+        : smart && frameAngle === null
         ? "Turned the way your " + esc(P.scopeShort(sky.scope)) + " holds it" + (best ? " at " + best : "") + ": in alt-az mode the tall side points up to the sky, so the frame slowly turns during the night. In EQ mode it stays north-up. "
         : "") +
       surveyFor(t).name + ", north up, east left. Sky images: CDS Strasbourg.</p>" +
@@ -271,7 +285,7 @@
    * Smart telescopes (Seestar and the like) save tall pictures: the camera sits in portrait,
    * so that is the default until you pick Landscape yourself.
    */
-  const isPortrait = (sky) => (portrait === null ? sky.scope.smart !== false : portrait);
+  const isPortrait = (sky) => (portrait === null ? sky.scope.smart !== false && !sky.scope.derotate : portrait);
 
   /**
    * On an alt-az mount (how a Seestar normally runs) the frame stays upright to the horizon:
@@ -279,7 +293,7 @@
    * by the parallactic angle, which changes through the night. Worked out for the best moment.
    */
   function autoAngle(t, res, sky) {
-    if (sky.scope.smart === false) return 0;
+    if (sky.scope.smart === false || sky.scope.derotate) return 0; // the Draco holds whatever angle you set: north up to start
     const n = sky.night.samples;
     const when = res && res.maxIdx >= 0 ? n[res.maxIdx].t : new Date();
     const st = S.get();
@@ -469,7 +483,7 @@
         return '<a href="' + esc(sc.source) + '" target="_blank" rel="noopener">Photo: ' + esc(sc.mission) + " · " + esc(sc.author) + " · " + esc(sc.license) + "</a>" +
           '<span class="d-muted">' + (phase ? "Shaded to show its real phase " + esc(U.fmtNight(sky.settings.date).toLowerCase()) + ". " : "") +
           (t.id === "saturn" ? "From Earth the rings are open " + Math.abs(st.B).toFixed(1) + "° right now, flatter than in this photo. " : "") +
-          (t.id !== "sun" && t.id !== "moon" ? "Through a Seestar it looks much smaller: see How to shoot." : "") + "</span></p>";
+          (t.id !== "sun" && t.id !== "moon" ? "Through your " + esc(P.scopeShort(sky.scope)) + " it looks much smaller: see How to shoot." : "") + "</span></p>";
       })()
     );
   }

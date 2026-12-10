@@ -42,13 +42,17 @@
   const target = () => P.TARGETS.find((t) => t.id === st.id && !t.solar) || P.TARGETS.find((t) => t.id === "m42");
   const scope = () => {
     const sc = P.SCOPES.find((x) => x.id === S.get().scope) || P.SCOPES[0];
-    return { aperture: sc.aperture || 50, focal: sc.focal || 250, pixel: sc.pixel || 3.76, name: P.scopeShort(sc) };
+    return { aperture: sc.aperture || 50, focal: sc.focal || 250, pixel: sc.pixel || 3.76, name: P.scopeShort(sc), cooled: !!sc.cooled, maxExp: sc.maxExp || 0 };
   };
   function params(over) {
     const t = target();
     const q = E.targetSb(t);
     const filter = st.filter === "auto" ? (q.lineEmitter ? "dual" : "none") : st.filter;
-    return Object.assign({ sb: q.sb, sqm: E.BORTLE[st.bortle].sqm, hours: st.hours, scope: scope(), sub: 10, filter, lineEmitter: q.lineEmitter }, over || {});
+    const sc = scope();
+    // Frame length: 10 s for a Seestar in alt-az; a guiding, derotating Draco takes long frames (as in its How to shoot)
+    const f = (over && over.filter) || filter;
+    const sub = sc.maxExp ? (f === "dual" ? 120 : 45) : 10;
+    return Object.assign({ sb: q.sb, sqm: E.BORTLE[st.bortle].sqm, hours: st.hours, scope: sc, sub, filter, lineEmitter: q.lineEmitter }, over || {});
   }
 
   /* ---------- Time slider: log scale, 15 min to 32 h ---------- */

@@ -114,7 +114,10 @@
 
   function plan(t, scope, res, night, fov) {
     const level = levelOf(t);
-    const panels = res && res.fit && res.fit.key === "mosaic" && fov ? mosaic(t.size, fov).panels : 1;
+    let panels = res && res.fit && res.fit.key === "mosaic" && fov ? mosaic(t.size, fov).panels : 1;
+    // Draco: Astro Mosaic covers at most ~2×2 frames (1.8× each way); beyond that you shoot its brightest part
+    if (scope.mosaicMax && panels > 1 && P.mosaicReach && !P.mosaicReach(t, scope).fits)
+      panels = Math.min(panels, Math.pow(Math.ceil((scope.mosaicMax - 1) / 0.85) + 1, 2));
     const sky = skyFactor(t);
     const k = (panels / speedOf(scope)) * sky.k;
     const [lo0, hi0] = LEVELS[level];
@@ -123,7 +126,8 @@
     const cluster = t.type === "open" || t.type === "globular";
     // frame length (smart telescopes; your own setup is handled in forOwnTelescope)
     let exp, expWhy;
-    if (BRIGHT_CORE[t.id]) {
+    if (scope.derotate) [exp, expWhy] = derotatedExp(t, scope, level, cluster, sky);
+    else if (BRIGHT_CORE[t.id]) {
       exp = "10 s";
       expWhy = "Longer frames burn out " + BRIGHT_CORE[t.id] + ".";
     } else if (cluster) {
@@ -158,6 +162,29 @@
     return { level, lo, hi, total: fmtRange(lo, hi), exp, expWhy, moon, nights, panels, faint, speed: speedOf(scope), sky };
   }
 
+  /**
+   * Frame length for a smart telescope that guides and turns its sensor with the sky (DWARF Draco):
+   * stars stay round in alt-az up to its maximum (300 s), so the limit is what the target and the
+   * sky allow, not the mount.
+   */
+  function derotatedExp(t, scope, level, cluster, sky) {
+    const dark = sky.key === "dark" || sky.key === "village";
+    const sho = scope.filters === "sho" && (t.type === "emission" || t.type === "snr");
+    if (BRIGHT_CORE[t.id]) return ["15 s", "Longer frames burn out " + BRIGHT_CORE[t.id] + "."];
+    if (cluster) return ["10–20 s", "Short frames keep the stars small and coloured."];
+    if (t.type === "planetary" && "AB".includes(level)) return ["10–20 s", "Longer frames turn its centre white."];
+    if (LINE_EMITTERS[t.type] && level !== "C")
+      return sho
+        ? ["120–180 s", "Your " + scope.name + " guides and turns its sensor with the sky, so long frames stay sharp in alt-az. S II is faint: it gains most from long frames."]
+        : ["60–120 s", "Your " + scope.name + " guides and turns its sensor with the sky, so long frames stay sharp in alt-az. Behind the filter they beat the camera's noise."];
+    if (LINE_EMITTERS[t.type]) return ["30 s", "A bright nebula: longer frames burn out its brightest parts."];
+    if (t.type === "galaxy" || "DEF".includes(level))
+      return dark
+        ? ["60–120 s", "Under a dark sky long frames pay off; it guides, so stars stay round."]
+        : ["30–60 s", "Light pollution brightens each frame fast: past a minute you gain little. Total time matters far more."];
+    return ["15–30 s", "A bright target: short frames keep stars and colours from burning out."];
+  }
+
   /** Mosaic grid for the frame, trying both orientations. */
   function mosaic(size, fov) {
     const k = 0.85; // panels overlap by ~15%
@@ -184,7 +211,11 @@
 
     /* 1. Mode */
     if (t.type === "sun") {
-      rows.push({ key: "solarfilter", label: "Solar filter", value: "ON, before anything else", why: "Without it the sensor burns in seconds. Never look at the Sun through optics." });
+      rows.push(scope.solarFilter === "built-in"
+        ? { key: "solarfilter", label: "Solar filter", value: "Built-in ND filter ON, before anything else", why: "Switch it on in the " + scope.app + " before it turns to the Sun. Never look at the Sun through optics." }
+        : scope.solarFilter === "magnetic"
+        ? { key: "solarfilter", label: "Solar filter", value: "Magnetic ND filter on, before anything else", why: "Attach the included filter over the lens first: this edition has no built-in one. Never look at the Sun through optics." }
+        : { key: "solarfilter", label: "Solar filter", value: "ON, before anything else", why: "Without it the sensor burns in seconds. Never look at the Sun through optics." });
       rows.push({ key: "mode", label: "Mode", value: "Solar system → Sun", why: "The app finds and tracks the Sun once the filter is on. Record short video for sharp sunspots." });
     } else if (t.type === "moon") rows.push({ key: "mode", label: "Mode", value: "Solar system → Moon", why: "Short video clips; the sharpest frames are stacked. Exposure is set automatically." });
     else if (SOLAR[t.type]) rows.push({ key: "mode", label: "Mode", value: "Solar system → Planet", why: "Many short frames freeze the air's shimmer; the best ones are stacked." });
@@ -212,8 +243,8 @@
 
     /* 3. Framing */
     if (t.type === "planet") {
-      // Seestar sensors have 2.9 µm pixels: arcseconds per pixel = 206.265 × 2.9 / focal length
-      const scale = (206.265 * 2.9) / scope.focal;
+      // arcseconds per pixel = 206.265 × pixel (µm) / focal length; the Draco reads planets with its native 1.2 µm pixels
+      const scale = (206.265 * (scope.pixelPlanet || scope.pixel || 2.9)) / scope.focal;
       const px = Math.max(1, Math.round(t.state.diam / scale));
       rows.push({
         key: "frame", label: "Framing", value: px <= 3 ? "A dot, about " + px + " pixel" + (px > 1 ? "s" : "") + " wide" : "Tiny: about " + px + " pixels wide",
@@ -274,6 +305,7 @@
     else rows.unshift({ key: "when", label: "When", value: "Not tonight", why: "It stays below 30°." });
 
     if (scope.smart === false) return forOwnTelescope(rows, t, scope);
+    if (scope.derotate) return forDerotating(rows, t, scope, res, fov, totalMin);
     if (scope.brand && scope.brand !== "ZWO Seestar") return forOtherSmart(rows, t, scope);
     return rows;
   }
@@ -297,6 +329,35 @@
           : Object.assign({}, r, { value: "Alt-az, as it comes", why: "The app removes the rotation of the sky, but over an hour or more the edges get cropped: leave some margin around the target." });
       if (r.key === "frame" && /Mosaic needed/.test(r.value) && !scope.mosaic)
         return Object.assign({}, r, { why: r.why + " Your model doesn't stitch panels itself: shoot them one by one and join them in Siril, or frame the brightest part." });
+      return r;
+    });
+  }
+
+  /**
+   * DWARF Draco: its sensor turns with the sky and it guides, so alt-az never crops the frame;
+   * its own filters (Astro, Hα+OIII, and on the SHO Edition S II+OIII) and Astro Mosaic.
+   */
+  function forDerotating(rows, t, scope, res, fov, totalMin) {
+    const solar = SOLAR[t.type] || t.type === "sun";
+    const sho = scope.filters === "sho";
+    return rows.map((r) => {
+      if (r.key === "mode" && !solar) {
+        const reach = res.fit.key === "mosaic" && P.mosaicReach ? P.mosaicReach(t, scope) : null;
+        if (reach && reach.fits) return Object.assign({}, r, { value: "Astro Mosaic", why: "Widens the frame up to " + scope.mosaicMax + "× each way and stitches it in the " + scope.app + "." });
+        if (reach) return Object.assign({}, r, { value: "Deep sky, brightest part", why: "Too big even for Astro Mosaic (" + scope.mosaicMax + "× the frame each way)." });
+        return Object.assign({}, r, { value: "Deep sky in the " + scope.app, why: "Autofocus, tracking, guiding and live stacking are automatic." });
+      }
+      if (r.key === "filter") {
+        if (solar) return Object.assign({}, r, { label: "Filter", value: "Astro filter", why: "The dual-band filters would only remove colour." });
+        if (!LINE_EMITTERS[t.type]) return Object.assign({}, r, { label: "Filter", value: "Astro filter", why: r.why.replace("The filter would block it too.", "A dual-band filter would block it too.").replace("the filter would block it", "a dual-band filter would block it") });
+        if (sho && t.type !== "planetary")
+          return Object.assign({}, r, { label: "Filter", value: "SHO: both dual-band filters", why: "The app shoots Hα+OIII and S II+OIII in turn and builds a Hubble-palette picture. For natural colours in less time, use Hα+OIII only." });
+        return Object.assign({}, r, { label: "Filter", value: "Hα+OIII dual-band", why: r.why + (sho ? " Planetary nebulae show little S II." : "") });
+      }
+      if (r.key === "frame" && res.fit.key === "tight")
+        return Object.assign({}, r, { why: "Rotate the frame in the app (the sensor turns with it) so the long side follows the object." });
+      if (r.key === "mount")
+        return Object.assign({}, r, { value: "Alt-az is fine", why: "It turns its sensor with the sky, so the frame doesn't rotate or get cropped, even over a whole night." + (totalMin >= 240 ? " EQ mode (the app guides you) adds stability on very long nights." : "") });
       return r;
     });
   }

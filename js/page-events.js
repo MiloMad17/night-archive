@@ -87,8 +87,22 @@
     return AE.Horizon(d, obs, eq.ra, eq.dec, "normal").altitude;
   }
 
+  /** Tips in the words of the telescope you plan for (Seestar by default). */
+  function scopeTips() {
+    const P = window.Planner;
+    const sc = (P && P.SCOPES.find((x) => x.id === S.get().scope)) || {};
+    const app = sc.app || (sc.brand && sc.brand !== "ZWO Seestar" ? "your telescope's app" : "Seestar app");
+    const solar =
+      sc.solarFilter === "built-in" ? "Switch on the " + sc.name + "'s built-in ND filter in the " + app + " before it turns to the Sun, then choose the Sun." :
+      sc.solarFilter === "magnetic" ? "Attach the " + sc.name + "'s magnetic ND filter over the lens before it turns to the Sun, then choose the Sun in the " + app + "." :
+      sc.brand === "ZWO Seestar" || !sc.brand ? "Fit the Seestar's solar filter over the lens before it turns to the Sun, then use Solar system → Sun." :
+      "Fit a certified solar filter over the lens before it turns to the Sun, then choose the Sun in " + app + ".";
+    return { app: app.startsWith("your") ? app : "the " + app, solar };
+  }
+
   function build() {
     const st = S.get();
+    const tipsFor = scopeTips();
     const obs = new AE.Observer(st.lat, st.lon, 0);
     const now = new Date();
     const end = new Date(now.getTime() + 365 * DAY);
@@ -162,7 +176,7 @@
             ],
             tips: [
               "Only look with certified eclipse glasses (ISO 12312-2). Sunglasses are not enough.",
-              "Fit the Seestar's solar filter over the lens before it turns to the Sun, then use Solar system → Sun. Take a frame every few minutes for a sequence.",
+              tipsFor.solar + " Take a frame every few minutes for a sequence.",
             ],
           },
         });
@@ -310,7 +324,7 @@
               c.fullname + " is about magnitude " + c.mag.toFixed(1) + " (observed by amateurs)" + (c.perihelion ? ", closest to the Sun on " + fmtDay(new Date(c.perihelion.replace(" ", "T") + "Z")) : "") + ". It moves against the stars every night.",
             ],
             tips: [
-              "In the Seestar app search the coordinates for tonight: RA " + raH + "h " + raM + "m, Dec " + row[2].toFixed(1) + "°.",
+              "In " + scopeTips().app + " search the coordinates for tonight: RA " + raH + "h " + raM + "m, Dec " + row[2].toFixed(1) + "°.",
               "Use the comet stacking option (newer firmware) so the comet stays sharp and the stars trail; otherwise keep the total under 30 minutes.",
             ],
           };

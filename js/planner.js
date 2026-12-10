@@ -138,6 +138,18 @@
   /** "S50 Pro" or "90 mm telescope", to say "your …" */
   const scopeShort = (scope) => (scope.custom ? (scope.kind === "lens" ? Math.round(scope.focal) + " mm lens" : Math.round(scope.aperture) + " mm telescope") : scope.name.replace(/^Seestar /, ""));
 
+  /**
+   * Telescopes whose app mosaic has a fixed reach (the Draco's Astro Mosaic widens the frame up to
+   * 1.8× each way): does the target fit inside that, in either orientation? null if no such limit.
+   */
+  function mosaicReach(t, scope) {
+    if (!scope.mosaicMax || !t.size) return null;
+    const fov = scopeFov(scope), k = scope.mosaicMax;
+    const [L, S] = t.size;
+    const fits = (L <= fov.w * k && S <= fov.h * k) || (L <= fov.h * k && S <= fov.w * k);
+    return { fits, w: fov.w * k, h: fov.h * k, name: scope.mosaicName || "Mosaic mode" };
+  }
+
   function capability(t, scope) {
     if (t.solar) return { key: "easy", label: "", why: "" };
     const scale = (206.265 * (scope.pixel || 2.9)) / scope.focal; // arcsec per pixel
@@ -167,6 +179,14 @@
     if (sb !== null && sb > limit + 1) return { key: "no", reason: "faint", label: "Too faint for your " + short, why: "Its light is spread very thin. A " + Math.round(scope.aperture) + " mm lens can't collect enough of it; it needs a bigger telescope." };
     if (px < 150 || fill < 0.15) return { key: "hard", reason: "small", label: "Small for your " + short, why: "It fills only " + pct + "% of the frame. You'll see its shape after cropping a lot, but little detail." };
     if (sb !== null && sb > limit - 1) return { key: "hard", reason: "faint", label: "Faint for your " + short, why: "Needs a dark sky, no Moon and 3 h or more of stacking." };
+    const reach = mosaic ? mosaicReach(t, scope) : null;
+    // fits one frame, just with little margin: not a mosaic (the Draco can turn its frame to give it room)
+    if (reach && fill <= 1)
+      return { key: "easy", label: "Good match for your " + short, why: "It fills " + pct + "% of the frame. Rotate the frame in the app to give it some margin." };
+    if (reach && !reach.fits)
+      return { key: "hard", reason: "huge", mosaic, label: "Bigger than " + reach.name + " on your " + short, why: reach.name + " widens the frame up to " + scope.mosaicMax + "× each way, still not enough for all of it. Frame the brightest part, or join several mosaics in Siril." };
+    if (reach)
+      return { key: "easy", mosaic, label: "Needs " + reach.name, why: "It's bigger than one frame of your " + short + ". " + reach.name + " in the " + scope.app + " widens the frame and stitches it; each part needs its own time." };
     if (panels > (scope.mosaic ? 6 : 4)) return { key: "hard", reason: "huge", mosaic, label: "Huge: " + mosaic.cols + "×" + mosaic.rows + " mosaic on your " + short, why: "About " + panels + " frames to cover it all" + (scope.mosaic ? " with Mosaic mode" : "") + ", or shoot just the brightest part." };
     if (mosaic)
       return { key: "easy", mosaic, label: (scope.mosaic ? "Needs Mosaic mode, " : "Needs a mosaic, ") + mosaic.cols + "×" + mosaic.rows,
@@ -334,6 +354,7 @@
     SETUP_PRESETS,
     setCustomScope,
     capability,
+    mosaicReach,
     scopeShort,
     computeNight,
     evaluateTarget,

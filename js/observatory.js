@@ -80,11 +80,17 @@
    * Rough runtime in hours. The Seestar's own battery is about 6000 mAh, so a
    * power bank adds its capacity in "Seestar batteries", minus ~25% lost in
    * the conversion. Dew heater and cold both drain it faster.
+   * Telescopes with a battery in their data (the Draco: ≈ 20,800 mAh at 3.7 V) use theirs.
    */
+  function ownMah() {
+    const P = window.Planner, st = window.NAStore ? window.NAStore.get() : {};
+    const sc = P && P.SCOPES.find((x) => x.id === st.scope);
+    return (sc && sc.battery && sc.battery.mah) || 6000;
+  }
   function runtime(opts) {
     opts = opts || {};
     const own = +gear.batteryHours || 0;
-    const bank = gear.bankMah > 0 ? (gear.bankMah / 6000) * own * 0.75 : 0;
+    const bank = gear.bankMah > 0 ? (gear.bankMah / ownMah()) * own * 0.75 : 0;
     let factor = 1;
     const parts = [];
     if (gear.dewHeater || opts.dew) {

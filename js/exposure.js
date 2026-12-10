@@ -80,7 +80,7 @@
     const g = filterGain(p.filter, p.lineEmitter);
     const S = rate(p.sb, p.scope) * g.s;
     const B = rate(p.sqm, p.scope) * g.b;
-    const D = 0.02; // uncooled small sensor, e-/s
+    const D = p.scope && p.scope.cooled ? 0.005 : 0.02; // e-/s: uncooled small sensor; a cooled one (Draco) about 4× less
     const R = 1.0; // read noise, e-
     const T = p.hours * 3600;
     const N = Math.max(1, Math.round(T / (p.sub || 10)));
@@ -105,7 +105,7 @@
     const T = p.hours * 3600;
     const N = Math.max(1, Math.round(T / (p.sub || 10)));
     const S = rate(p.sb, p.scope) * g.s * T;
-    const noiseFloor = (rate(p.sqm, p.scope) * g.b + 0.02) * T + N; // sky + dark + read (R = 1)
+    const noiseFloor = (rate(p.sqm, p.scope) * g.b + (p.scope && p.scope.cooled ? 0.005 : 0.02)) * T + N; // sky + dark + read (R = 1)
     return { S, noiseFloor };
   }
 

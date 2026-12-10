@@ -109,11 +109,14 @@
     const g = O.getGear();
     const rt = O.runtime({});
     const cold = O.runtime({ tempMin: 0 });
+    const sc = P.SCOPES.find((x) => x.id === S.get().scope) || P.SCOPES[0];
+    const batName = sc.smart === false ? "Battery" : P.scopeShort(sc) + " battery";
+    const batNote = sc.battery ? "On a full charge (" + P.scopeShort(sc) + ": up to " + sc.battery.hours + " h)." : "On a full charge (S50: about 6 h).";
     gearHost.innerHTML =
       '<div class="gear-grid">' +
-      '<div class="gear-item"><p class="label">Seestar battery lasts</p>' +
+      '<div class="gear-item"><p class="label">' + esc(batName) + " lasts</p>" +
       '<div class="time-step" role="group" aria-label="Battery hours"><button type="button" data-gear-bat="-0.5" aria-label="Half an hour less">−</button><output>' + U.fmtHours(g.batteryHours) + '</output><button type="button" data-gear-bat="0.5" aria-label="Half an hour more">+</button></div>' +
-      '<p class="gear-note">On a full charge (S50: about 6 h).</p></div>' +
+      '<p class="gear-note">' + esc(batNote) + "</p></div>" +
       '<div class="gear-item"><p class="label">Power bank</p><div class="hz-presets">' +
       BANKS.map(([v, n]) => '<button type="button" class="chip-btn" data-gear-bank="' + v + '" aria-pressed="' + (g.bankMah === v) + '">' + n + "</button>").join("") +
       '</div></div>' +
@@ -391,6 +394,7 @@
   }
   drawAll();
   document.addEventListener("sky:change", () => {
+    drawGear(); // the battery is named after your telescope
     drawSummary();
     drawProjects();
   });

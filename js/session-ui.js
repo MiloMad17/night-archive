@@ -371,7 +371,7 @@
     const g = O.getGear();
     const ok = rt.own >= need ? "own" : rt.hours >= need ? "bank" : "short";
     const msg =
-      ok === "own" ? "The Seestar's own battery should last." :
+      ok === "own" ? "The telescope's own battery should last." :
       ok === "bank" ? "You'll need the power bank: the battery alone runs out after about " + U.fmtHours(rt.own) + "." :
       "Not enough: about " + U.fmtHours(rt.hours) + " in total" + (g.bankMah ? "" : " (no power bank set)") + ". Bring more power or shorten the session.";
     return (

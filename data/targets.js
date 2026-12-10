@@ -23,6 +23,15 @@ window.NIGHT_ARCHIVE_TELESCOPES = [
   { id: "vesperapro", brand: "Vaonis", name: "Vespera Pro", aperture: 50, focal: 250, sensorW: 7.07, sensorH: 7.07, pixel: 2.0, mosaic: true },
   { id: "vespera", brand: "Vaonis", name: "Vespera (first model)", aperture: 50, focal: 200, sensorW: 5.57, sensorH: 3.13, pixel: 2.9, mosaic: true },
   { id: "stellina", brand: "Vaonis", name: "Stellina", aperture: 80, focal: 400, sensorW: 7.37, sensorH: 4.92, pixel: 2.4, mosaic: false },
+  // DWARF Draco (dwarflab.com spec page, checked 2026-12-10): 90 mm f/3.8 folded catadioptric. Deep sky uses the
+  // OV50Q40 (1/1.3") with 2×2 binning: 4096 × 3072 pixels of 2.39 µm = 9.81 × 7.35 mm, a 1.649° × 1.238° field.
+  // Planets/Moon/Sun use the native 1.2 µm pixels. Its sensor turns with the sky (field derotation) and it guides,
+  // so 300 s frames work in alt-az; Astro Mosaic widens the frame up to 1.8× each way; EQ mode with in-app guide;
+  // cooled sensor. Battery 10,000 mAh at 7.7 V (≈ 20,800 mAh at a power bank's 3.7 V), up to 5 h.
+  // Standard: Astro, dark-frame, Hα+OIII dual-band and a built-in ND solar filter.
+  // SHO Edition: an S II+O III dual-band filter instead of the ND filter (an external magnetic ND filter is included).
+  { id: "draco", brand: "DwarfLab", name: "Draco", aperture: 90, focal: 340, sensorW: 9.81, sensorH: 7.35, pixel: 2.39, pixelPlanet: 1.2, mosaic: true, mosaicMax: 1.8, mosaicName: "Astro Mosaic", eqMode: true, derotate: true, maxExp: 300, cooled: true, filters: "ho", solarFilter: "built-in", app: "DWARFLAB app", battery: { hours: 5, mah: 20800 } },
+  { id: "dracosho", brand: "DwarfLab", name: "Draco SHO", aperture: 90, focal: 340, sensorW: 9.81, sensorH: 7.35, pixel: 2.39, pixelPlanet: 1.2, mosaic: true, mosaicMax: 1.8, mosaicName: "Astro Mosaic", eqMode: true, derotate: true, maxExp: 300, cooled: true, filters: "sho", solarFilter: "magnetic", app: "DWARFLAB app", battery: { hours: 5, mah: 20800 } },
   { id: "dwarf3", brand: "DwarfLab", name: "Dwarf 3", aperture: 35, focal: 150, sensorW: 7.68, sensorH: 4.32, pixel: 2.0, mosaic: true, eqMode: true },
   { id: "dwarf2", brand: "DwarfLab", name: "Dwarf II", aperture: 24, focal: 100, sensorW: 5.57, sensorH: 3.13, pixel: 1.45, mosaic: false },
   { id: "evscope2", brand: "Unistellar", name: "eVscope 2", aperture: 114, focal: 450, sensorW: 5.97, sensorH: 4.48, pixel: 2.9, mosaic: false },

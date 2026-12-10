@@ -49,6 +49,7 @@ const ctx = {
 };
 ctx.window = ctx;
 ctx.self = ctx;
+ctx.NAUI = { fmtTime: (d) => new Date(d).toISOString().slice(11, 16), esc: (x) => x }; // the bits of js/ui.js the How-to-shoot rows use
 vm.createContext(ctx);
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 ["js/vendor/astronomy.browser.min.js", "js/astro.js", "data/targets.js", "js/planner.js", "js/observatory.js", "js/store.js", "js/session.js", "js/shoot-plan.js", "js/exposure.js"].forEach(load);
@@ -165,6 +166,44 @@ const lim = vm.runInContext(`(() => {
 check("plan: the end stops at dawn", lim.whole.end === lim.b.hi, JSON.stringify(lim));
 check("plan: the start stops at nightfall", lim.whole.start === lim.b.lo, JSON.stringify(lim));
 check("plan: a slot left in daylight comes back inside the night", lim.pulled.start >= lim.b.lo && lim.pulled.end <= lim.b.hi && lim.pulled.end > lim.pulled.start, JSON.stringify(lim));
+
+// 7. DWARF Draco: its frame matches DWARFLAB's spec, and its advice uses what it can do
+//    (sensor turns with the sky, long frames in alt-az, its own filters, Astro Mosaic 1.8× each way)
+const dr = vm.runInContext(`(() => {
+  const P = window.Planner, S = window.NAStore, SH = window.NAShoot, O = window.NAObs;
+  const before = S.get().scope;
+  const out = {};
+  const sc = P.SCOPES.find((x) => x.id === "draco");
+  const fov = P.scopeFov(sc);
+  out.fov = [fov.w / 60, fov.h / 60];
+  const rowsFor = (scopeId, tid) => {
+    S.set({ scope: scopeId });
+    const sky = S.sky();
+    const r = sky.byId[tid];
+    return Object.fromEntries(SH.settings(r, sky).map((x) => [x.key, x.value]));
+  };
+  out.crescent = rowsFor("draco", "crescent");
+  out.crescentSho = rowsFor("dracosho", "crescent");
+  out.m33Sho = rowsFor("dracosho", "m33");
+  out.heart = P.capability(P.TARGETS.find((t) => t.id === "ic1805"), sc).key;
+  out.m42 = P.capability(P.TARGETS.find((t) => t.id === "m42"), sc);
+  S.set({ scope: "draco" });
+  const g = O.getGear();
+  O.setGear({ batteryHours: 5, bankMah: 20800, dewHeater: false });
+  out.bankHours = O.runtime({}).hours;
+  O.setGear(g);
+  S.set({ scope: before });
+  return out;
+})()`, ctx);
+check("Draco: field of view 1.649° × 1.238° (DWARFLAB spec)", Math.abs(dr.fov[0] - 1.649) < 0.01 && Math.abs(dr.fov[1] - 1.238) < 0.01, dr.fov.join(" × "));
+check("Draco: long frames for a faint nebula, in alt-az", parseInt(dr.crescent.exp, 10) >= 60 && !/alt-az/.test(dr.crescent.exp), dr.crescent.exp);
+check("Draco: alt-az is fine, the sensor turns with the sky", dr.crescent.mount === "Alt-az is fine", dr.crescent.mount);
+check("Draco: its Hα+OIII filter for an emission nebula", dr.crescent.filter === "Hα+OIII dual-band", dr.crescent.filter);
+check("Draco SHO: both dual-band filters for an emission nebula", /SHO/.test(dr.crescentSho.filter), dr.crescentSho.filter);
+check("Draco SHO: the Astro filter for a galaxy", dr.m33Sho.filter === "Astro filter", dr.m33Sho.filter);
+check("Draco: the Heart Nebula is bigger than Astro Mosaic (1.8× each way)", dr.heart === "hard", dr.heart);
+check("Draco: M42 fits one frame, no mosaic", dr.m42.key === "easy" && !/Mosaic/.test(dr.m42.label), dr.m42.label);
+check("Draco: a power bank as big as its battery adds about 3/4 of a charge", Math.abs(dr.bankHours - 5 * 1.75) < 0.6, dr.bankHours);
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
