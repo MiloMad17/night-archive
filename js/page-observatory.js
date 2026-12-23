@@ -71,9 +71,21 @@
     prefsHost.innerHTML =
       '<div class="gear-grid">' +
       '<div class="gear-item"><p class="label">How dark is it where you shoot?</p><div class="hz-presets">' + chips("skyDark", SKIES) + "</div>" +
-      '<p class="gear-note">' + sky[2] + ". Changes the total time each target needs.</p></div>" +
+      '<p class="gear-note">' + sky[2] + ". Changes the total time each target needs.</p>" +
+      '<div class="mp-sky" data-sky-atlas hidden></div></div>' +
       '<div class="gear-item"><p class="label">Theme, language and clock</p><p class="gear-note"><a href="#settings" data-settings-open="language">In Settings</a></p></div>' +
       "</div>";
+    // what the light pollution atlas says for this place (js/skyglow.js)
+    const G = window.NASkyglow, box = prefsHost.querySelector("[data-sky-atlas]");
+    if (G)
+      G.lookup(st.lat, st.lon).then(
+        (r) => {
+          if (!r) return;
+          box.hidden = false;
+          box.innerHTML = G.meter(r);
+        },
+        () => {}
+      );
   }
   if (prefsHost) {
     prefsHost.addEventListener("click", (e) => {

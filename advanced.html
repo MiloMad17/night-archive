@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var d=document.documentElement,s=localStorage;var w=(s.getItem("nightArchive.dark")||"").split(","),n=Date.now(),at=+s.getItem("nightArchive.modeAt")||0,m=s.getItem("nightArchive.mode"),dk=n>w[0]&&n<w[1];if(s.getItem("nightArchive.red")==="on")d.dataset.red="on";else if((m==="light"&&!(dk&&at<w[0]))||(m==="auto"&&w[1]&&!dk))d.dataset.mode="light"}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Night Archive" />
+    <title>Advanced · Night Archive</title>
+    <meta name="description" content="Exoplanet transits and the moons of Jupiter and Saturn: exact times for your place and your telescope." />
+    <!-- auto:head -->
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Night Archive" />
+    <meta property="og:title" content="Advanced · Night Archive" />
+    <meta property="og:description" content="Exoplanet transits and the moons of Jupiter and Saturn: exact times for your place and your telescope." />
+    <meta property="og:image" content="https://milomad17.github.io/night-archive/images/og/night-archive.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://milomad17.github.io/night-archive/advanced.html" />
+    <meta property="og:url" content="https://milomad17.github.io/night-archive/advanced.html" />
+    <!-- /auto:head -->
+
+    <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
+    <link rel="stylesheet" href="css/app.css?v=1fd16f97" />
+    <link rel="stylesheet" href="css/mono.css?v=a58356fe" />
+  </head>
+  <body>
+    <header data-site-header data-page="advanced"></header>
+
+    <main>
+      <div class="wrap">
+        <header class="page-head">
+          <h1>Advanced</h1>
+          <div data-settings="compact"></div>
+        </header>
+
+        <div class="toolbar">
+          <div class="chip-row" id="ad-tabs" role="tablist" aria-label="What to follow"></div>
+        </div>
+        <div id="ad-view" role="tabpanel"></div>
+
+        <details class="obs-fold ad-how" id="accuracy">
+          <summary><span class="obs-fold-title">How accurate is this?</span><span class="obs-fold-value">Sources and checks</span><svg class="obs-fold-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="obs-fold-body" id="ad-how"></div>
+        </details>
+      </div>
+    </main>
+
+    <footer data-site-footer></footer>
+
+    <script src="data/i18n-es.js?v=6119d978"></script>
+
+    <script src="js/i18n.js?v=18c078bd"></script>
+
+    <script src="js/astro.js?v=a8ff8121"></script>
+    <script src="data/targets.js?v=1c58d748"></script>
+    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="js/planner.js?v=a7b3b9cf"></script>
+    <script src="js/observatory.js?v=789b66bb"></script>
+    <script src="js/store.js?v=9410bcb6"></script>
+    <script src="js/ui.js?v=9997c36b"></script>
+    <script src="js/skyglow.js?v=ca16d4b5"></script>
+    <script src="js/map-picker.js?v=43d2af69"></script>
+    <script src="js/search.js?v=9f9353e6"></script>
+    <script src="js/solar-view.js?v=972082a7"></script>
+    <script src="js/vendor/astronomy.browser.min.js?v=c5e4e5d5"></script>
+    <script src="data/exoplanets.js?v=7e623ea3"></script>
+    <script src="data/saturn-moons.js?v=1c3fce96"></script>
+    <script src="js/exo.js?v=6e09a5a9"></script>
+    <script src="js/moons.js?v=fc414505"></script>
+    <script src="js/page-advanced.js?v=4c9ebc24"></script>
+  </body>
+</html>

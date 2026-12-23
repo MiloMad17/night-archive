@@ -2667,3 +2667,85 @@ body.is-finding .toolbar { opacity: 0.4; pointer-events: none; }
   color: var(--muted);
   font-size: 0.8125rem;
 }
+
+/* ==========================================================
+   Sky brightness of a place (map and Observatory → My sky): js/skyglow.js
+   ========================================================== */
+.mp-sky { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 12px; }
+.mp-sky[hidden] { display: none; }
+.bortle-text { color: var(--muted); font-size: 13px; }
+.bortle-text strong { display: block; color: var(--text); font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+.bortle-scale { display: grid; grid-template-columns: repeat(9, 28px); gap: 2px; }
+/* 1 = black sky … 9 = washed out; this place has the white outline */
+.bortle-scale i {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: hsl(0 0% calc((var(--b) - 1) * 7%));
+  color: #9a9a9a;
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.bortle-scale i:nth-child(n + 6) { color: #d6d6d6; }
+.bortle-scale i.is-on { outline: 2px solid var(--text); outline-offset: -1px; color: #fff; font-weight: 600; }
+[data-mode="light"] .bortle-scale i.is-on { outline-color: #000; box-shadow: 0 0 0 1px #fff inset; }
+.mp-hint a { color: inherit; }
+@media (max-width: 640px) { .bortle-scale { grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; } }
+
+/* ==========================================================
+   Advanced page: exoplanets, Jupiter's and Saturn's moons
+   ========================================================== */
+.ad-lead { max-width: 640px; margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ad-section { padding-top: 32px; }
+.ad-section .section-title { margin: 0 0 8px; }
+.ad-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.ad-head .section-title { margin: 0; }
+.ad-time strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.ad-night strong { font-size: 20px; white-space: nowrap; }
+.ad-scene + .ad-lead { margin-top: 24px; }
+.ad-how { margin: 48px 0 96px; }
+.ad-method { max-width: 640px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ad-method h3 { margin: 24px 0 8px; color: var(--text); font-size: 17px; font-weight: 500; }
+.ad-method h3:first-child { margin-top: 0; }
+.ad-method p { margin: 0 0 12px; }
+.ad-method a, .ad-more .ev-tips a { color: var(--text); }
+
+.ad-more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ad-curve { margin: 0; }
+.ad-curve svg { display: block; width: 100%; height: auto; }
+.ad-curve figcaption { margin-top: 8px; color: var(--faint); font-size: 12px; line-height: 1.5; }
+.ad-curve text { fill: var(--muted); font-family: var(--font-ui); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ad-grid line { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.ad-grid .is-base { stroke-dasharray: none; stroke: var(--line); }
+.ad-dots circle { fill: var(--muted); opacity: 0.65; }
+.ad-line { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ad-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0 0 16px; }
+.ad-facts dt { color: var(--muted); font-size: 13px; }
+.ad-facts dd { margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* The sky picture stays black in day mode too: it is a view of the sky */
+.ad-scene { scroll-margin-top: calc(var(--header-h) + 16px); }
+.ad-wide, .ad-close { border: 1px solid var(--line); border-radius: var(--r-md); background: #000; overflow: hidden; }
+.ad-wide svg, .ad-close svg { display: block; width: 100%; height: auto; }
+.ad-row { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px; }
+.ad-moon { fill: #fff; }
+.ad-moon.is-on { fill: #f4ead8; stroke: #000; stroke-width: 0.6; }
+.ad-shadow { fill: #000; }
+.ad-ball { fill: #b9b4a6; }
+.ad-ring { fill: #8d8879; }
+.ad-ring.is-0 { fill: #3b3933; }
+.ad-ring.is-1 { fill: #a8a291; }
+.ad-wide text { fill: #d6d6d6; font-family: var(--font-ui); }
+.ad-wide .ad-dir { fill: #8a8a8a; }
+.ad-clock { margin: 0 0 16px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.ad-clock strong { display: block; color: var(--text); font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+.ad-slider { width: 100%; margin: 0; accent-color: var(--accent); }
+.ad-ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ad-say { margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .ad-more { grid-template-columns: 1fr; }
+  .ad-row { grid-template-columns: 1fr; gap: 16px; }
+}

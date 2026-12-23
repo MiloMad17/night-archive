@@ -44,6 +44,8 @@
       scope: P.SCOPES.some((x) => x.id === s.scope) ? s.scope : P.SCOPES[0].id,
       // How dark the sky is where you shoot: changes the total time a target needs (shoot-plan.js)
       skyDark: ["city", "suburb", "village", "dark"].includes(s.skyDark) ? s.skyDark : "suburb",
+      // Sky brightness overhead at this place, from the light pollution atlas (js/skyglow.js); null = not looked up
+      sqm: typeof s.sqm === "number" && isFinite(s.sqm) ? s.sqm : null,
       // Clock: "auto" follows the browser (24-hour in Europe), or "24" / "12"
       clock: ["auto", "24", "12"].includes(s.clock) ? s.clock : "auto",
       // Interface language
@@ -75,7 +77,9 @@
 
   function set(patch) {
     if ("date" in patch) date = patch.date;
-    ["lat", "lon", "place", "scope", "skyDark", "clock", "lang"].forEach((k) => {
+    // a different place has a different sky: forget the old value unless the new one comes with it
+    if (("lat" in patch && patch.lat !== settings.lat) || ("lon" in patch && patch.lon !== settings.lon)) settings.sqm = null;
+    ["lat", "lon", "place", "scope", "skyDark", "sqm", "clock", "lang"].forEach((k) => {
       if (k in patch) settings[k] = patch[k];
     });
     save();

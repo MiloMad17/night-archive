@@ -22,7 +22,7 @@
   /* ---------- State ---------- */
 
   const st = Object.assign(
-    { id: "m42", bortle: E.FROM_SETTING[S.get().skyDark] || 5, hours: 2, filter: "auto" },
+    { id: "m42", bortle: S.get().sqm != null ? E.nearestBortle(S.get().sqm) : E.FROM_SETTING[S.get().skyDark] || 5, hours: 2, filter: "auto" },
     (() => {
       try {
         return JSON.parse(localStorage.getItem(KEY)) || {};

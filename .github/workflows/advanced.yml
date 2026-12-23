@@ -1,0 +1,30 @@
+# Once a week: refresh the exoplanet timings (ExoClock) and Saturn's moons (JPL Horizons)
+# for the Advanced page. Nothing is written unless both sources answer properly.
+name: Update exoplanets and moons
+on:
+  schedule:
+    - cron: "40 6 * * 1"   # Mondays at 06:40 UTC, well after the comet update
+  workflow_dispatch: {}     # "Run workflow" button on GitHub
+permissions:
+  contents: write
+jobs:
+  advanced:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 scripts/fetch_advanced.py
+      - run: python3 scripts/build.py
+      - run: node scripts/test.js   # bad data never gets published
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update exoplanets and moons"
+          git push

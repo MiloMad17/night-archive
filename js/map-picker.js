@@ -2,7 +2,8 @@
  * World map to choose your exact observing spot.
  *  - Tap the map to drop the pin, zoom in for a precise spot (a field, a roof).
  *  - "Use my location now" asks the device (GPS on phones).
- *  - Name the spot, then "Use this spot": every page plans for it.
+ *  - Under the map: how dark the sky is there (light pollution atlas, js/skyglow.js).
+ *  - Name the spot, then "Use this spot": every page plans for it, with that sky.
  * Uses Leaflet (cdnjs) with OpenStreetMap tiles, loaded only when a map is opened.
  *
  *   NAMapPicker.open()           -> full-screen picker
@@ -47,15 +48,41 @@
       '<button type="submit" class="btn btn-ghost btn-sm">Search</button></form>' +
       '<ul class="mp-results" data-mp-results hidden></ul>' +
       '<div class="mp-map" role="application" aria-label="World map. Tap to choose your observing spot."></div>' +
+      '<div class="mp-sky" data-mp-sky aria-live="polite" hidden></div>' +
       '<div class="mp-bar">' +
       '<button type="button" class="btn btn-ghost btn-sm mp-geo" data-mp-geo>' + U.ICON.locate + "Use my location now</button>" +
       '<span class="mp-coords" data-mp-coords></span>' +
       '<label class="mp-name"><span class="label">Name</span><input type="text" maxlength="40" value="' + esc(st.place || "My spot") + '" data-mp-name /></label>' +
       '<button type="button" class="btn btn-primary btn-sm" data-mp-use>Use this spot</button>' +
       "</div>" +
-      '<p class="pop-hint mp-hint">Saved only in this browser. Map and search by OpenStreetMap.</p>';
+      '<p class="pop-hint mp-hint">Saved only in this browser. Map and search by OpenStreetMap. Sky brightness: <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas</a> (satellite data, 2025). ' +
+      "Bortle is judged by eye, so our estimate can be a class off.</p>";
     const coords = box.querySelector("[data-mp-coords]");
-    const show = () => (coords.textContent = fmt(pick.lat, "N", "S") + " · " + fmt(pick.lon, "E", "W"));
+    const skyEl = box.querySelector("[data-mp-sky]");
+    let glow = null; // the sky at the pin
+    function showSky() {
+      const G = window.NASkyglow;
+      if (!G) return;
+      const at = pick;
+      glow = null;
+      G.lookup(at.lat, at.lon).then(
+        (r) => {
+          if (at !== pick) return; // the pin moved on
+          glow = r;
+          skyEl.hidden = false;
+          skyEl.innerHTML = r ? G.meter(r) : '<span class="bortle-text">No sky brightness data this close to the pole.</span>';
+        },
+        () => {
+          if (at !== pick) return;
+          skyEl.hidden = false;
+          skyEl.innerHTML = '<span class="bortle-text">Sky brightness couldn\'t load. Check your connection.</span>';
+        }
+      );
+    }
+    const show = () => {
+      coords.textContent = fmt(pick.lat, "N", "S") + " · " + fmt(pick.lon, "E", "W");
+      showSky();
+    };
     show();
 
     try {
@@ -147,7 +174,9 @@
     });
     box.querySelector("[data-mp-use]").addEventListener("click", () => {
       const name = box.querySelector("[data-mp-name]").value.trim() || "My spot";
-      S.set({ lat: pick.lat, lon: pick.lon, place: name });
+      const patch = { lat: pick.lat, lon: pick.lon, place: name };
+      if (glow) Object.assign(patch, { sqm: +glow.sqm.toFixed(2), skyDark: glow.skyDark });
+      S.set(patch);
       U.toast("Planning for " + name + " (" + pick.lat.toFixed(2) + "°, " + pick.lon.toFixed(2) + "°)");
       if (opts.onDone) opts.onDone();
     });

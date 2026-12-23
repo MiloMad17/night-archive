@@ -32,6 +32,9 @@
   // The site's sky-darkness setting, as a Bortle class
   const FROM_SETTING = { dark: 2, village: 4, suburb: 5, city: 8 };
 
+  /** The Bortle class whose typical brightness is closest to a measured one. */
+  const nearestBortle = (sqm) => +Object.keys(BORTLE).reduce((a, b) => (Math.abs(BORTLE[b].sqm - sqm) < Math.abs(BORTLE[a].sqm - sqm) ? b : a));
+
   // Quality bands on per-pixel SNR
   const BANDS = [
     { min: 0, key: "noise", label: "Mostly noise" },
@@ -141,5 +144,5 @@
     return { sb: levelSb(level, lineEmitter), level, lineEmitter };
   }
 
-  window.NAExposure = { targetSb, levelSb, LINE, LEVEL_HOURS, BORTLE, FROM_SETTING, BANDS, band, sbOf, rate, snr, hoursFor, budget, filterGain };
+  window.NAExposure = { targetSb, levelSb, LINE, LEVEL_HOURS, BORTLE, FROM_SETTING, nearestBortle, BANDS, band, sbOf, rate, snr, hoursFor, budget, filterGain };
 })();

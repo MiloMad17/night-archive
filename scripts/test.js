@@ -205,5 +205,60 @@ check("Draco: the Heart Nebula is bigger than Astro Mosaic (1.8× each way)", dr
 check("Draco: M42 fits one frame, no mosaic", dr.m42.key === "easy" && !/Mosaic/.test(dr.m42.label), dr.m42.label);
 check("Draco: a power bank as big as its battery adds about 3/4 of a charge", Math.abs(dr.bankHours - 5 * 1.75) < 0.6, dr.bankHours);
 
+// 8. Advanced page: transit times, moons and sky brightness against outside references
+["data/exoplanets.js", "data/saturn-moons.js", "js/skyglow.js", "js/exo.js", "js/moons.js"].forEach(load);
+const adv = vm.runInContext(`(() => {
+  const X = window.NAExo, M = window.NAMoons, G = window.NASkyglow, out = { transits: [], jup: [], sat: [] };
+  // Swarthmore Transit Finder, asked on 2026-12-22 for Madrid (middle of the transit, UTC)
+  [["HAT-P-32 b", "2026-12-22T17:16Z"], ["Qatar-1 b", "2026-12-22T19:27Z"], ["TrES-3 b", "2026-12-22T20:49Z"], ["WASP-52 b", "2026-12-23T17:33Z"]].forEach(([name, iso]) => {
+    const pl = X.PLANETS.find((p) => p.name === name), t = +new Date(iso);
+    const tr = pl && X.transits(pl, new Date(t - 6 * 36e5), new Date(t + 6 * 36e5))[0];
+    out.transits.push([name, tr ? (+tr.mid - t) / 6e4 : 999]);
+  });
+  const hd = X.PLANETS.find((p) => p.name === "HD 189733 b"), sun = X.PLANETS.find((p) => p.name === "WASP-52 b");
+  out.count = X.PLANETS.length;
+  out.badSigma = X.PLANETS.filter((p) => !(p.p > 0 && p.t0 > 2.4e6 && p.dur > 0 && p.pct > 0)).length;
+  out.rates = [X.rate(hd, { aperture: 50 }, 65).key, X.rate(sun, { aperture: 50 }, 65).key, X.rate(sun, { aperture: 280 }, 65).key];
+  // JPL Horizons (quantity 6: arcsec east and north of the planet's centre, seen from the Earth's centre)
+  const radec = (id, moon, iso) => {
+    const st = M.state(id, new Date(iso)), m = st.moons.find((q) => q.id === moon), a = (st.pa * Math.PI) / 180;
+    return [-m.x * Math.cos(a) + m.y * Math.sin(a), m.x * Math.sin(a) + m.y * Math.cos(a)];
+  };
+  [["titan", "2027-03-21T06:00Z", -160.511, 6.232], ["titan", "2027-06-20T12:00Z", 50.374, 39.29], ["titan", "2027-09-19T18:00Z", 185.013, -22.636], ["titan", "2027-12-20T00:00Z", -93.852, -29.12],
+   ["dione", "2027-03-21T06:00Z", -31.999, -4.978], ["dione", "2027-09-19T18:00Z", -18.128, 14.527]].forEach(([moon, iso, x, y]) => {
+    const t = new Date(iso);
+    if (t <= M.saturnRange[0] || t >= M.saturnRange[1]) return; // the weekly file has moved past this date
+    const r = radec("saturn", moon, iso);
+    out.sat.push([moon + " " + iso, Math.hypot(r[0] - x, r[1] - y)]);
+  });
+  out.satDays = (M.saturnRange[1] - Date.now()) / 864e5;
+  // Titan comes back to the same side every 15.95 days, whatever the date of the file
+  const a = +M.saturnRange[0] + 40 * 864e5;
+  let turns = 0, before = null;
+  for (let d = 0; d < 159.45; d += 0.5) {
+    const x = M.state("saturn", new Date(a + d * 864e5)).moons.find((q) => q.id === "titan").x;
+    if (before !== null && before < 0 && x >= 0) turns++;
+    before = x;
+  }
+  out.turns = turns;
+  // JPL Horizons, 1-minute steps: the middle of each event
+  const ref = [["io", "transit", "2027-01-02T05:05:00Z"], ["io", "occultation", "2027-01-03T02:19:30Z"], ["io", "eclipse", "2027-01-03T01:27:30Z"], ["europa", "transit", "2027-01-02T06:35:00Z"], ["europa", "occultation", "2027-01-04T01:03:30Z"], ["europa", "eclipse", "2027-01-03T23:23:00Z"], ["ganymede", "occultation", "2027-01-04T04:18:30Z"], ["ganymede", "eclipse", "2027-01-04T00:52:00Z"]];
+  const ev = M.events("jupiter", new Date("2027-01-02T00:00Z"), new Date("2027-01-06T00:00Z"));
+  ref.forEach(([moon, kind, mid]) => {
+    const t = +new Date(mid), e = ev.filter((q) => q.moon.id === moon && q.kind === kind && q.start && q.end).map((q) => (+q.start + +q.end) / 2 - t).sort((p, q) => Math.abs(p) - Math.abs(q))[0];
+    out.jup.push([moon + " " + kind, e === undefined ? 999 : e / 6e4]);
+  });
+  out.sky = [17.53, 21.6, 21.85].map((v) => G.classes(v)).map((c) => c.lo + "-" + c.hi);
+  return out;
+})()`, ctx);
+adv.transits.forEach(([n, d]) => check("transit time of " + n + " within 2 min of Swarthmore's", Math.abs(d) < 2, d.toFixed(1) + " min"));
+check("exoplanets: a full list with sane numbers", adv.count >= 250 && adv.badSigma === 0, adv.count + " planets, " + adv.badSigma + " broken");
+check("exoplanets: 50 mm can only try HD 189733 b; WASP-52 b needs a big telescope", adv.rates.join() === "try,no,good", adv.rates.join());
+adv.jup.forEach(([n, d]) => check("Jupiter: middle of " + n + " within 1.5 min of JPL", Math.abs(d) < 1.5, d.toFixed(1) + " min"));
+adv.sat.forEach(([n, d]) => check("Saturn: " + n + " within 1 arcsec of JPL", d < 1, d.toFixed(2)));
+check("Saturn: the moon file still covers the next 6 months", adv.satDays > 180, Math.round(adv.satDays) + " days");
+check("Saturn: Titan goes round 10 times in 159.5 days", adv.turns === 10, adv.turns);
+check("sky: Bortle estimate for 17.5 (central Madrid), 21.6 (Gredos) and 21.85 (La Palma)", adv.sky.join() === "8-9,3-3,2-2", adv.sky.join());
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
