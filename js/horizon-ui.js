@@ -59,9 +59,10 @@
           const x = xOf(r.azs[i]), y = yOf(r.alts[i]);
           d += (lastX === null || Math.abs(x - lastX) > W / 2 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1); // break at the N edge
           lastX = x;
-          if (s.t.getMinutes() === 0 && s.t.getHours() % 2 === 0) {
+          const c = window.NAClock.parts(s.t);
+          if (c.min === 0 && c.h % 2 === 0) {
             dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.4" class="pano-dot"/>' +
-              '<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" class="pano-time">' + String(s.t.getHours()).padStart(2, "0") + "h</text>";
+              '<text x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" class="pano-time">' + String(c.h).padStart(2, "0") + "h</text>";
           }
           // name at the highest point that's still inside the picture
           if (r.alts[i] <= TOP - 8 && r.alts[i] > labelAlt) {

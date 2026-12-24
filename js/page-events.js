@@ -76,9 +76,10 @@
     Perseids: "Comet Swift–Tuttle", Orionids: "Halley's Comet", Leonids: "Comet Tempel–Tuttle", Geminids: "the asteroid 3200 Phaethon", Ursids: "Comet Tuttle",
   };
 
-  const fmtDay = (d) => d.toLocaleDateString(S.get().lang === "es" ? "es-ES" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const C = window.NAClock; // dates and times on the clock of the chosen place
+  const fmtDay = (d) => C.text(d, S.get().lang === "es" ? "es-ES" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
   function inDays(d) {
-    const n = Math.round((new Date(d).setHours(12, 0, 0, 0) - new Date().setHours(12, 0, 0, 0)) / DAY);
+    const n = C.daysBetween(C.dateStr(new Date()), C.dateStr(d));
     return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days";
   }
   const moonPct = (d) => Math.round(AE.Illumination("Moon", d).phase_fraction * 100);
@@ -111,8 +112,10 @@
 
     // Meteor showers: next peak of each, rated by the Moon
     SHOWERS.forEach(([name, m, d, zhr, where]) => {
-      let peak = new Date(now.getFullYear(), m - 1, d, 2, 0);
-      if (peak < new Date(now.getTime() - DAY)) peak = new Date(now.getFullYear() + 1, m - 1, d, 2, 0);
+      const on = (y) => C.at(y + "-" + m + "-" + d, 2); // 2 am there
+      const year = C.parts(now).y;
+      let peak = on(year);
+      if (peak < new Date(now.getTime() - DAY)) peak = on(year + 1);
       const moon = moonPct(peak);
       const verdict = moon < 30 ? { key: "good", label: "Dark sky" } : moon < 65 ? { key: "okay", label: "Some moonlight" } : { key: "poor", label: "Bright Moon" };
       ev.push({
@@ -268,14 +271,14 @@
       ? '<ol class="ev-list">' +
         list
           .map((e) => {
-            const m = e.date.toLocaleDateString(S.get().lang === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" });
+            const m = C.text(e.date, S.get().lang === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" });
             const head = m !== month ? '<li class="ev-month" aria-hidden="true">' + esc(m) + "</li>" : "";
             month = m;
             return (
               head +
               '<li class="ev-item' + (e.special ? " is-special" : "") + (open.has(keyOf(e)) ? " is-open" : "") + '">' +
               '<button type="button" class="ev ev-row" data-ev="' + esc(keyOf(e)) + '" aria-expanded="' + open.has(keyOf(e)) + '">' +
-              '<span class="ev-date"><strong>' + e.date.getDate() + "</strong><span>" + esc(e.date.toLocaleDateString(window.NA_LANG === "es" ? "es-ES" : "en-GB", { month: "short" })) + "</span></span>" +
+              '<span class="ev-date"><strong>' + C.parts(e.date).d + "</strong><span>" + esc(C.text(e.date, window.NA_LANG === "es" ? "es-ES" : "en-GB", { month: "short" })) + "</span></span>" +
               '<span class="ev-main"><span class="ev-title">' + esc(e.title) + '</span><span class="ev-meta">' + esc(fmtDay(e.date) + " · " + inDays(e.date) + " · " + e.meta) + "</span></span>" +
               '<span class="rating rating-' + e.tag.key + '">' + esc(e.tag.label) + "</span>" +
               "</button>" +

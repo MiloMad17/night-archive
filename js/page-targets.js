@@ -63,9 +63,10 @@
     if (!night || night.level === "none") return opts;
     const seen = new Set();
     night.samples.forEach((smp) => {
-      if (!smp.dark || smp.t.getMinutes() !== 0 || seen.has(smp.t.getHours())) return;
-      seen.add(smp.t.getHours());
-      opts.push({ value: String(smp.t.getHours()), label: U.fmtTime(smp.t) });
+      const c = window.NAClock.parts(smp.t);
+      if (!smp.dark || c.min !== 0 || seen.has(c.h)) return;
+      seen.add(c.h);
+      opts.push({ value: String(c.h), label: U.fmtTime(smp.t) });
     });
     return opts;
   }
@@ -73,7 +74,10 @@
   /** Sample index of the chosen hour, or -1 for "any time". */
   function hourIndex(night) {
     if (f.hour === "any" || !night || !night.samples) return -1;
-    return night.samples.findIndex((smp) => smp.dark && smp.t.getMinutes() === 0 && smp.t.getHours() === +f.hour);
+    return night.samples.findIndex((smp) => {
+      const c = window.NAClock.parts(smp.t);
+      return smp.dark && c.min === 0 && c.h === +f.hour;
+    });
   }
 
   /** How good a target is at one moment: height, time left, Moon, and your telescope. */

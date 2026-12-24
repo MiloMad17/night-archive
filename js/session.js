@@ -134,7 +134,7 @@
 
   /* ---------- Checks ---------- */
 
-  const noonOf = (dateStr) => new Date(dateStr + "T12:00:00").getTime();
+  const noonOf = (dateStr) => window.NAClock.at(dateStr, 12).getTime();
   const timeAt = (dateStr, m) => new Date(noonOf(dateStr) + m * 60000);
 
   /**

@@ -173,12 +173,10 @@
    * Which night: in the morning you're usually logging last night, in the evening tonight.
    */
   let logOpen = null; // project with its log panel open
-  let logNight = new Date().getHours() < 14 ? "last" : "tonight";
+  let logNight = window.NAClock.parts(new Date()).h < 14 ? "last" : "tonight";
   let lastLog = null; // { id, k, minutes } for Undo
   function logDateFor(which) {
-    const d = new Date();
-    if (which === "last") d.setDate(d.getDate() - 1);
-    return S.toDateStr(d);
+    return window.NAClock.addDays(window.NAClock.dateStr(new Date()), which === "last" ? -1 : 0);
   }
   function logPanel(r) {
     const night = (v, label) => '<button type="button" data-proj-night="' + v + '" aria-pressed="' + (logNight === v) + '">' + label + "</button>";

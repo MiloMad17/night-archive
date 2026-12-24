@@ -72,10 +72,8 @@
     const moonOp = (0.25 + 0.75 * n.moonFraction).toFixed(2);
     // hour ticks
     const ticks = [];
-    const first = new Date(t0);
-    first.setMinutes(0, 0, 0);
-    for (let t = first.getTime() + 3600000; t < t1; t += 3600000) {
-      const h = new Date(t).getHours();
+    for (let t = window.NAClock.nextHour(t0 + 1); t < t1; t += 3600000) {
+      const h = window.NAClock.parts(t).h;
       if (h % 2 === 0) ticks.push('<span class="tl-tick" style="left:' + pct(t).toFixed(2) + '%">' + U.fmtTime(new Date(t)).replace(/:00/, "") + "</span>");
     }
     const now = Date.now();

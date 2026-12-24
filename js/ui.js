@@ -26,7 +26,15 @@
     } catch (e) {}
     return tz.startsWith("Europe/") ? "h23" : undefined;
   }
-  const fmtTime = (d) => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: hourCycle() });
+  const C = window.NAClock; // every time on the site is on the clock of the chosen place
+  const fmtTime = (d) => C.text(d, [], { hour: "2-digit", minute: "2-digit", hourCycle: hourCycle() });
+  /** "7 h behind you", or "" when the place shares this device's clock. */
+  function clockNote() {
+    const m = Math.round(C.ahead(Date.now()));
+    if (!m) return "";
+    const by = (Math.abs(m) >= 60 ? Math.floor(Math.abs(m) / 60) + " h" : "") + (m % 60 ? (Math.abs(m) >= 60 ? " " : "") + (Math.abs(m) % 60) + " min" : "");
+    return "Times are local to this place, " + by + (m < 0 ? " behind you." : " ahead of you.") + (S.zoneUnsure() ? " They can be an hour or two off: the time zone couldn't be checked." : "");
+  }
   const fmtHours = (h) => {
     const m = Math.round(h * 60);
     if (m < 60) return m + " min";
@@ -481,7 +489,7 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           close();
-          S.set({ lat: +pos.coords.latitude.toFixed(2), lon: +pos.coords.longitude.toFixed(2), place: "My location" });
+          S.set({ lat: +pos.coords.latitude.toFixed(2), lon: +pos.coords.longitude.toFixed(2), place: "My location", tz: C.device() });
           toast("Showing the sky from your location");
         },
         () => {
@@ -650,7 +658,8 @@
         '<span class="ctx-dot" aria-hidden="true">·</span>' +
         '<button type="button" class="ctx-item" data-set="scope" aria-haspopup="dialog" aria-expanded="false" title="Change telescope">' + ICON.scope + "<span>" + esc(scope.name) + "</span></button>" +
         '<span class="ctx-dot" aria-hidden="true">·</span>' +
-        '<button type="button" class="ctx-item ctx-night" data-set="date" aria-haspopup="dialog" aria-expanded="false" title="Change night">' + ICON.cal + "<span>" + esc(fmtNight(st.date)) + "</span>" + ICON.chev + "</button>";
+        '<button type="button" class="ctx-item ctx-night" data-set="date" aria-haspopup="dialog" aria-expanded="false" title="Change night">' + ICON.cal + "<span>" + esc(fmtNight(st.date)) + "</span>" + ICON.chev + "</button>" +
+        (clockNote() ? '<span class="ctx-clock">' + clockNote() + "</span>" : "");
       host.querySelector('[data-set="location"]').addEventListener("click", (e) => popover(e.currentTarget, locationMenu, { label: "Location", wide: true }));
       host.querySelector('[data-set="date"]').addEventListener("click", (e) => popover(e.currentTarget, dateMenu, { label: "Night" }));
       host.querySelector('[data-set="scope"]').addEventListener("click", (e) => popover(e.currentTarget, scopeMenu, { label: "Telescope", wide: true }));

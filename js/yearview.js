@@ -20,7 +20,7 @@
 
   function nights(lat, lon) {
     const now = new Date();
-    const key = lat.toFixed(2) + "," + lon.toFixed(2) + "," + now.getFullYear() + "-" + now.getMonth();
+    const key = lat.toFixed(2) + "," + lon.toFixed(2) + "," + now.getFullYear() + "-" + now.getMonth() + "," + window.NAClock.id();
     if (cache.key === key) return cache;
     const list = [];
     for (let k = 0; k < 12; k++) {

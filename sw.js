@@ -13,7 +13,7 @@
  *
  * VERSION and SHELL are written by scripts/build.py: run it after every change.
  */
-const VERSION = "na-5691cd8be3";
+const VERSION = "na-21011d0572";
 const SHELL_CACHE = VERSION + "-shell";
 const MEDIA_CACHE = "na-media-2"; // photos; the old "na-media" (never refreshed) is dropped on activate
 
@@ -21,15 +21,15 @@ const SHELL = [
   "./", "index.html", "targets.html", "weather.html", "universe.html", "events.html",
   "exposure.html", "observatory.html", "advanced.html", "about.html", "404.html", "css/fonts.css",
   "css/app.css", "css/mono.css", "data/i18n-es.js", "js/i18n.js", "js/astro.js", "data/targets.js",
-  "data/photo-credits.js", "js/planner.js", "js/solar.js", "js/observatory.js", "js/store.js", "js/ui.js",
-  "js/skyglow.js", "js/map-picker.js", "js/yearview.js", "js/solar-view.js", "js/search.js", "js/routines.js",
-  "js/wx-icons.js", "js/weather.js", "js/shoot-plan.js", "js/session.js", "js/zoom.js", "data/distances.js",
-  "js/distance.js", "js/detail.js", "js/page-home.js", "js/share-card.js", "js/session-ui.js", "js/page-targets.js",
-  "js/page-weather.js", "js/universe.js", "js/vendor/astronomy.browser.min.js", "data/comets.js", "js/page-events.js", "js/exposure.js",
-  "js/page-exposure.js", "js/horizon-ui.js", "js/telescope-ui.js", "js/plan-ui.js", "js/page-observatory.js", "data/exoplanets.js",
-  "data/saturn-moons.js", "js/exo.js", "js/moons.js", "js/page-advanced.js", "js/page-about.js", "manifest.webmanifest",
-  "icons/favicon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png", "fonts/funnel-display-latin.woff2", "fonts/funnel-sans-latin.woff2", "fonts/funnel-display-latin-ext.woff2",
-  "fonts/funnel-sans-latin-ext.woff2", "data/target-info.js", "js/settings-ui.js",
+  "data/photo-credits.js", "js/clock.js", "js/planner.js", "js/solar.js", "js/observatory.js", "js/store.js",
+  "js/ui.js", "js/skyglow.js", "js/map-picker.js", "js/yearview.js", "js/solar-view.js", "js/search.js",
+  "js/routines.js", "js/wx-icons.js", "js/weather.js", "js/shoot-plan.js", "js/session.js", "js/zoom.js",
+  "data/distances.js", "js/distance.js", "js/detail.js", "js/page-home.js", "js/share-card.js", "js/session-ui.js",
+  "js/page-targets.js", "js/page-weather.js", "js/universe.js", "js/vendor/astronomy.browser.min.js", "data/comets.js", "js/page-events.js",
+  "js/exposure.js", "js/page-exposure.js", "js/horizon-ui.js", "js/telescope-ui.js", "js/plan-ui.js", "js/page-observatory.js",
+  "data/exoplanets.js", "data/saturn-moons.js", "js/exo.js", "js/moons.js", "js/page-advanced.js", "js/page-about.js",
+  "manifest.webmanifest", "icons/favicon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png", "fonts/funnel-display-latin.woff2", "fonts/funnel-sans-latin.woff2",
+  "fonts/funnel-display-latin-ext.woff2", "fonts/funnel-sans-latin-ext.woff2", "data/target-info.js", "js/settings-ui.js",
 ];
 
 self.addEventListener("install", (e) => {

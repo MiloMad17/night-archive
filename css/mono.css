@@ -2749,3 +2749,6 @@ body.is-finding .toolbar { opacity: 0.4; pointer-events: none; }
   .ad-more { grid-template-columns: 1fr; }
   .ad-row { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* The place has another clock than this device (js/clock.js) */
+.ctx-clock { flex-basis: 100%; color: var(--muted); font-size: 13px; }

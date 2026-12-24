@@ -153,7 +153,7 @@
   /** Daytime samples of the chosen date, for the Sun (06:00–22:00). */
   function daySamples(dateStr, lat, lon) {
     const out = [];
-    const start = new Date(dateStr + "T04:00:00").getTime();
+    const start = window.NAClock.at(dateStr, 4).getTime();
     for (let k = 0; k <= (20 * 60) / P.STEP_MIN; k++) {
       const t = new Date(start + k * P.STEP_MIN * 60000);
       const s = A.sunPosition(t);

@@ -24,22 +24,23 @@
   const nm = (x) => (window.NA_LANG === "es" && ES[x.name]) || x.name;
   const loc = () => (window.NA_LANG === "es" ? "es-ES" : "en-GB");
   const t5 = (d) => U.fmtTime(d);
-  const mon = (d) => d.toLocaleDateString(loc(), { month: "short" });
-  const dayName = (d) => d.toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
-  const dayMonthYear = (d) => d.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
+  const C = window.NAClock; // dates and times on the clock of the chosen place
+  const mon = (d) => C.text(d, loc(), { month: "short" });
+  const dayName = (d) => C.text(d, loc(), { weekday: "short", day: "numeric", month: "short" });
+  const dayMonthYear = (d) => C.text(d, loc(), { day: "numeric", month: "long", year: "numeric" });
   // After midnight the event still belongs to the evening before
   const eveningOf = (d) => new Date(+d - 12 * 3600000);
   /** Date column: the night, "23–24 Dec", so a time after midnight can't be read as the wrong day. */
   const nightCell = (d) => {
-    const a = eveningOf(d), b = new Date(+a + DAY);
-    return '<span class="ev-date ad-night"><strong>' + a.getDate() + "–" + b.getDate() + "</strong><span>" + esc(mon(a)) + (a.getMonth() === b.getMonth() ? "" : "–" + esc(mon(b))) + "</span></span>";
+    const a = eveningOf(d), b = new Date(+a + DAY), pa = C.parts(a), pb = C.parts(b);
+    return '<span class="ev-date ad-night"><strong>' + pa.d + "–" + pb.d + "</strong><span>" + esc(mon(a)) + (pa.m === pb.m ? "" : "–" + esc(mon(b))) + "</span></span>";
   };
   const scope = () => P.SCOPES.find((x) => x.id === S.get().scope) || P.SCOPES[0];
   const horizon = () => (window.NAObs && window.NAObs.hasHorizon() ? (az) => window.NAObs.horizonAt(az) : null);
   /** Noon to noon around the chosen night. */
   const nightRange = () => {
-    const a = new Date(S.get().date + "T12:00:00");
-    return [a, new Date(+a + DAY)];
+    const d = S.get().date;
+    return [C.at(d, 12), C.at(C.addDays(d, 1), 12)];
   };
   const isTonight = () => S.get().date === S.todayStr();
   const nightTitle = () => esc(U.fmtNight(S.get().date));
@@ -205,7 +206,7 @@
     let last = "";
     return items
       .map((o) => {
-        const m = dateOf(o).toLocaleDateString(loc(), { month: "long", year: "numeric" });
+        const m = C.text(dateOf(o), loc(), { month: "long", year: "numeric" });
         const head = m !== last ? '<li class="ev-month" aria-hidden="true">' + esc(m) + "</li>" : "";
         last = m;
         return head + row(o);
@@ -425,8 +426,7 @@
     let d = 1;
     const more = () => {
       if (run !== job) return;
-      const n = new Date(noon);
-      n.setDate(n.getDate() + d);
+      const n = C.at(C.addDays(S.get().date, d), 12);
       all.push(...nightEvents(id, n));
       if (++d <= 14) return setTimeout(more, 0);
       box.innerHTML = all.length ? '<ol class="ev-list">' + withMonths(all, (v) => eveningOf(v.at), (v) => moonRow(id, v, true)) + "</ol>" : '<div class="state-box"><p>Nothing to see from here in the next two weeks.</p></div>';
@@ -506,7 +506,7 @@
       if (+t < +range[0] || +t > +range[1]) {
         // another night: move the whole page there
         when = new Date(+t + 2 * MIN);
-        S.set({ date: S.toDateStr(eveningOf(t)) });
+        S.set({ date: C.dateStr(eveningOf(t)) });
       } else setTime(new Date(+t + 2 * MIN)); // just after it starts, so it shows
       view.querySelector(".ad-scene").scrollIntoView({ block: "start", behavior: "smooth" });
     }

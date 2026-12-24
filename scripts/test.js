@@ -52,7 +52,7 @@ ctx.self = ctx;
 ctx.NAUI = { fmtTime: (d) => new Date(d).toISOString().slice(11, 16), esc: (x) => x }; // the bits of js/ui.js the How-to-shoot rows use
 vm.createContext(ctx);
 const load = (f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
-["js/vendor/astronomy.browser.min.js", "js/astro.js", "data/targets.js", "js/planner.js", "js/observatory.js", "js/store.js", "js/session.js", "js/shoot-plan.js", "js/exposure.js"].forEach(load);
+["js/vendor/astronomy.browser.min.js", "js/astro.js", "data/targets.js", "js/clock.js", "js/planner.js", "js/observatory.js", "js/store.js", "js/session.js", "js/shoot-plan.js", "js/exposure.js"].forEach(load);
 
 // 2. Astronomy against Astronomy Engine (all in the same context, so Dates are the same kind)
 const res = vm.runInContext(`(() => {
@@ -259,6 +259,41 @@ adv.sat.forEach(([n, d]) => check("Saturn: " + n + " within 1 arcsec of JPL", d 
 check("Saturn: the moon file still covers the next 6 months", adv.satDays > 180, Math.round(adv.satDays) + " days");
 check("Saturn: Titan goes round 10 times in 159.5 days", adv.turns === 10, adv.turns);
 check("sky: Bortle estimate for 17.5 (central Madrid), 21.6 (Gredos) and 21.85 (La Palma)", adv.sky.join() === "8-9,3-3,2-2", adv.sky.join());
+
+// 9. Far-away places: the night follows the clock of the place, whatever this device's zone is
+//    (2026-12-23: Mexico from a Mac in Madrid showed 12:00 – 12:00)
+const far = vm.runInContext(`(() => {
+  const C = window.NAClock, P = window.Planner, S = window.NAStore, AE = window.Astronomy, out = [];
+  const before = S.get();
+  const hm = (d) => { const p = C.parts(d); return p.h + p.min / 60; };
+  P.CITIES.forEach((c) => {
+    S.set({ lat: c.lat, lon: c.lon, place: c.name, date: "2026-12-23" });
+    const n = S.sky().night, noon = n.samples[0].t;
+    // the same dusk and dawn from Astronomy Engine: Sun 18° below the horizon
+    const obs = new AE.Observer(c.lat, c.lon, 0);
+    const alt = n.level === "astronomical" ? -18 : -12;
+    const dusk = AE.SearchAltitude("Sun", obs, -1, noon, 1, alt), dawn = AE.SearchAltitude("Sun", obs, +1, dusk.date, 1, alt);
+    out.push({ name: c.name, tz: S.get().tz, noon: hm(noon), dusk: hm(n.darkStart), dawn: hm(n.darkEnd),
+      err: Math.max(Math.abs(n.darkStart - dusk.date), Math.abs(n.darkEnd - dawn.date)) / 6e4,
+      cut: S.sky().results.filter((r) => r.winStart === 0 || r.winEnd === n.samples.length - 1).length });
+  });
+  // the clock itself
+  C.use("America/Mexico_City");
+  const mex = C.at("2026-12-23", 12).toISOString();
+  C.use("Asia/Kathmandu");
+  const ktm = C.at("2026-12-23", 12).toISOString();
+  C.use("Europe/Madrid");
+  const spring = [C.at("2027-03-28", 12).toISOString(), C.at("2027-03-27", 12).toISOString(), C.dateStr(new Date("2026-12-31T23:30:00Z")), C.addDays("2026-12-31", 1)].join();
+  S.set({ lat: before.lat, lon: before.lon, place: before.place, date: before.date });
+  return { out, mex, ktm, spring, tz: S.get().tz };
+})()`, ctx);
+check("far away: all " + far.out.length + " cities know their time zone", far.out.every((c) => c.tz), far.out.filter((c) => !c.tz).map((c) => c.name).join());
+check("far away: every night starts at noon there", far.out.every((c) => c.noon === 12), far.out.filter((c) => c.noon !== 12).map((c) => c.name).join());
+check("far away: dark in the evening, light in the morning", far.out.every((c) => c.dusk > 17 && c.dusk < 24 && c.dawn > 1 && c.dawn < 8), far.out.filter((c) => !(c.dusk > 17 && c.dusk < 24 && c.dawn > 1 && c.dawn < 8)).map((c) => c.name + " " + c.dusk + "-" + c.dawn).join());
+check("far away: dusk and dawn within one 10-minute step of Astronomy Engine", far.out.every((c) => c.err <= 11), far.out.filter((c) => c.err > 11).map((c) => c.name + " " + c.err.toFixed(1)).join());
+check("far away: no target's window is cut at 12:00", far.out.every((c) => c.cut === 0), far.out.filter((c) => c.cut).map((c) => c.name + " " + c.cut).join());
+check("clock: noon in Mexico City is 18:00 UTC, in Kathmandu 06:15 UTC", far.mex === "2026-12-23T18:00:00.000Z" && far.ktm === "2026-12-23T06:15:00.000Z", far.mex + " " + far.ktm);
+check("clock: summer time and New Year in Madrid", far.spring === "2027-03-28T10:00:00.000Z,2027-03-27T11:00:00.000Z,2027-01-01,2027-01-01", far.spring);
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

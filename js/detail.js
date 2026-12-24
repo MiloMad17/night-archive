@@ -123,9 +123,9 @@
     area += "L" + x(i1) + "," + H + "Z";
     let ticks = "";
     for (let i = i0; i <= i1; i++) {
-      const d = samples[i].t;
-      if (d.getMinutes() === 0 && d.getHours() % 2 === 0)
-        ticks += '<text x="' + x(i) + '" y="' + (H + 18) + '" class="c-tick">' + pad(d.getHours()) + ":00</text>";
+      const c = window.NAClock.parts(samples[i].t);
+      if (c.min === 0 && c.h % 2 === 0)
+        ticks += '<text x="' + x(i) + '" y="' + (H + 18) + '" class="c-tick">' + pad(c.h) + ":00</text>";
     }
     const now = Date.now();
     const t0 = samples[i0].t.getTime();

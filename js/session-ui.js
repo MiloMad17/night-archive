@@ -32,10 +32,7 @@
     shared = SS && SS.decode(new URLSearchParams(location.search).get("plan"));
   } catch (e) {}
 
-  const todayStr = () => {
-    const d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  };
+  const todayStr = () => window.NAClock.dateStr(new Date());
   const nameOf = (id) => (window.Planner.TARGETS.find((t) => t.id === id) || {}).name || id;
 
   function forgetLink() {
@@ -109,7 +106,7 @@
     const o = autoOpts();
     const chip = (key, value, label) =>
       '<button type="button" class="chip-btn" data-auto="' + key + '" data-value="' + value + '" aria-pressed="' + (String(o[key]) === String(value)) + '">' + label + "</button>";
-    const noon = new Date(S.get().date + "T12:00:00").getTime();
+    const noon = window.NAClock.at(S.get().date, 12).getTime();
     const lbl = (m) => U.fmtTime(new Date(noon + m * 60000));
     return (
       '<div class="auto-plan">' +
@@ -187,7 +184,10 @@
       return { t, start: r.startAt, end: r.endAt, mins: r.item.end - r.item.start, exp, expText: pl ? pl.exp : "Automatic" };
     });
   }
-  const isoLocal = (d) => S.toDateStr(d) + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  const isoLocal = (d) => {
+    const p = window.NAClock.parts(d); // the clock where the telescope stands
+    return window.NAClock.dateStr(d) + "T" + String(p.h).padStart(2, "0") + ":" + String(p.min).padStart(2, "0");
+  };
   const icsTime = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   function download(name, type, text) {
     const a = document.createElement("a");

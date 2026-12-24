@@ -65,7 +65,7 @@
       n.hours.map((h) => '<span class="wx-licon" title="' + U.fmtTime(h.t) + '">' + I.svg(I.kind(h.clouds, 0), 16) + "</span>").join("") + "</div></div>" +
       '<div class="wx-lrow is-clouds" role="row"><span class="wx-lname" role="rowheader">Clouds<em>% of sky</em></span><div class="wx-lcells" style="grid-template-columns:' + cols + '">' + n.hours.map(bar).join("") + "</div></div>" +
       '<div class="wx-lrow wx-ltimes"><span class="wx-lname"></span><div class="wx-lcells" style="grid-template-columns:' + cols + '">' +
-      n.hours.map((h) => "<em>" + String(h.t.getHours()).padStart(2, "0") + "</em>").join("") + "</div></div>" +
+      n.hours.map((h) => "<em>" + String(window.NAClock.parts(h.t).h).padStart(2, "0") + "</em>").join("") + "</div></div>" +
       "</div>" +
       '<p class="wx-hours-note">Taller bar = more cloud' +
       (n.bestHour && n.bestHour.clouds < 60 ? " · Clearest around <strong>" + U.fmtTime(n.bestHour.t) + "</strong>" : "") + "</p>" +
@@ -85,7 +85,7 @@
   function dewSection(n) {
     const d = n.dew;
     if (!d) return "";
-    const hh = (t) => String(t.getHours()).padStart(2, "0");
+    const hh = (t) => String(window.NAClock.parts(t).h).padStart(2, "0");
     const WORD = ["Dry", "Damp", "Dew", "Frost"];
     const verdict =
       d.worst === 3 ? frostText(d)

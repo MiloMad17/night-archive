@@ -557,4 +557,9 @@ window.NIGHT_ARCHIVE_I18N_ES_RULES = [
   [/^Sky overhead ([\d.]+) mag/g, "Cielo en el cénit: $1 mag"],
   [/^Bortle scale from 1, darkest, to 9, brightest\. Here about (.+)$/g, "Escala Bortle de 1, el más oscuro, a 9, el más claro. Aquí $1 aprox."],
   [/^ \(satellite data, (\d+)\)\. Bortle is judged by eye, so our estimate can be a class off\.$/g, " (datos de satélite, $1). Bortle se juzga a ojo, así que nuestra estimación puede fallar una clase."],
+  [/^Times are local to this place, (.+?) behind you\./g, "Horas locales de este lugar, $1 menos que donde estás."],
+  [/^Times are local to this place, (.+?) ahead of you\./g, "Horas locales de este lugar, $1 más que donde estás."],
+  [/ They can be an hour or two off: the time zone couldn't be checked\.$/g, " Pueden fallar una o dos horas: no se ha podido comprobar la zona horaria."],
+  [/ · today · /g, " · hoy · "],
+  [/ · tomorrow · /g, " · mañana · "],
 ];

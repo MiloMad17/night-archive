@@ -21,38 +21,38 @@
   };
 
   const CITIES = [
-    { name: "Madrid", country: "Spain", lat: 40.42, lon: -3.7 },
-    { name: "Barcelona", country: "Spain", lat: 41.39, lon: 2.17 },
-    { name: "Seville", country: "Spain", lat: 37.39, lon: -5.98 },
-    { name: "Lisbon", country: "Portugal", lat: 38.72, lon: -9.14 },
-    { name: "London", country: "United Kingdom", lat: 51.51, lon: -0.13 },
-    { name: "Paris", country: "France", lat: 48.86, lon: 2.35 },
-    { name: "Berlin", country: "Germany", lat: 52.52, lon: 13.4 },
-    { name: "Munich", country: "Germany", lat: 48.14, lon: 11.58 },
-    { name: "Zürich", country: "Switzerland", lat: 47.37, lon: 8.54 },
-    { name: "Geneva", country: "Switzerland", lat: 46.2, lon: 6.14 },
-    { name: "Rome", country: "Italy", lat: 41.9, lon: 12.5 },
-    { name: "Amsterdam", country: "Netherlands", lat: 52.37, lon: 4.9 },
-    { name: "Stockholm", country: "Sweden", lat: 59.33, lon: 18.07 },
-    { name: "New York", country: "United States", lat: 40.71, lon: -74.01 },
-    { name: "Boston", country: "United States", lat: 42.36, lon: -71.06 },
-    { name: "Chicago", country: "United States", lat: 41.88, lon: -87.63 },
-    { name: "Denver", country: "United States", lat: 39.74, lon: -104.99 },
-    { name: "Los Angeles", country: "United States", lat: 34.05, lon: -118.24 },
-    { name: "Toronto", country: "Canada", lat: 43.65, lon: -79.38 },
-    { name: "Mexico City", country: "Mexico", lat: 19.43, lon: -99.13 },
-    { name: "Bogotá", country: "Colombia", lat: 4.71, lon: -74.07 },
-    { name: "Lima", country: "Peru", lat: -12.05, lon: -77.04 },
-    { name: "Santiago", country: "Chile", lat: -33.45, lon: -70.67 },
-    { name: "Buenos Aires", country: "Argentina", lat: -34.6, lon: -58.38 },
-    { name: "São Paulo", country: "Brazil", lat: -23.55, lon: -46.63 },
-    { name: "Cape Town", country: "South Africa", lat: -33.92, lon: 18.42 },
-    { name: "Cairo", country: "Egypt", lat: 30.04, lon: 31.24 },
-    { name: "Dubai", country: "UAE", lat: 25.2, lon: 55.27 },
-    { name: "Delhi", country: "India", lat: 28.61, lon: 77.21 },
-    { name: "Singapore", country: "Singapore", lat: 1.35, lon: 103.82 },
-    { name: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69 },
-    { name: "Sydney", country: "Australia", lat: -33.87, lon: 151.21 },
+    { name: "Madrid", country: "Spain", lat: 40.42, lon: -3.7, tz: "Europe/Madrid" },
+    { name: "Barcelona", country: "Spain", lat: 41.39, lon: 2.17, tz: "Europe/Madrid" },
+    { name: "Seville", country: "Spain", lat: 37.39, lon: -5.98, tz: "Europe/Madrid" },
+    { name: "Lisbon", country: "Portugal", lat: 38.72, lon: -9.14, tz: "Europe/Lisbon" },
+    { name: "London", country: "United Kingdom", lat: 51.51, lon: -0.13, tz: "Europe/London" },
+    { name: "Paris", country: "France", lat: 48.86, lon: 2.35, tz: "Europe/Paris" },
+    { name: "Berlin", country: "Germany", lat: 52.52, lon: 13.4, tz: "Europe/Berlin" },
+    { name: "Munich", country: "Germany", lat: 48.14, lon: 11.58, tz: "Europe/Berlin" },
+    { name: "Zürich", country: "Switzerland", lat: 47.37, lon: 8.54, tz: "Europe/Zurich" },
+    { name: "Geneva", country: "Switzerland", lat: 46.2, lon: 6.14, tz: "Europe/Zurich" },
+    { name: "Rome", country: "Italy", lat: 41.9, lon: 12.5, tz: "Europe/Rome" },
+    { name: "Amsterdam", country: "Netherlands", lat: 52.37, lon: 4.9, tz: "Europe/Amsterdam" },
+    { name: "Stockholm", country: "Sweden", lat: 59.33, lon: 18.07, tz: "Europe/Stockholm" },
+    { name: "New York", country: "United States", lat: 40.71, lon: -74.01, tz: "America/New_York" },
+    { name: "Boston", country: "United States", lat: 42.36, lon: -71.06, tz: "America/New_York" },
+    { name: "Chicago", country: "United States", lat: 41.88, lon: -87.63, tz: "America/Chicago" },
+    { name: "Denver", country: "United States", lat: 39.74, lon: -104.99, tz: "America/Denver" },
+    { name: "Los Angeles", country: "United States", lat: 34.05, lon: -118.24, tz: "America/Los_Angeles" },
+    { name: "Toronto", country: "Canada", lat: 43.65, lon: -79.38, tz: "America/Toronto" },
+    { name: "Mexico City", country: "Mexico", lat: 19.43, lon: -99.13, tz: "America/Mexico_City" },
+    { name: "Bogotá", country: "Colombia", lat: 4.71, lon: -74.07, tz: "America/Bogota" },
+    { name: "Lima", country: "Peru", lat: -12.05, lon: -77.04, tz: "America/Lima" },
+    { name: "Santiago", country: "Chile", lat: -33.45, lon: -70.67, tz: "America/Santiago" },
+    { name: "Buenos Aires", country: "Argentina", lat: -34.6, lon: -58.38, tz: "America/Argentina/Buenos_Aires" },
+    { name: "São Paulo", country: "Brazil", lat: -23.55, lon: -46.63, tz: "America/Sao_Paulo" },
+    { name: "Cape Town", country: "South Africa", lat: -33.92, lon: 18.42, tz: "Africa/Johannesburg" },
+    { name: "Cairo", country: "Egypt", lat: 30.04, lon: 31.24, tz: "Africa/Cairo" },
+    { name: "Dubai", country: "UAE", lat: 25.2, lon: 55.27, tz: "Asia/Dubai" },
+    { name: "Delhi", country: "India", lat: 28.61, lon: 77.21, tz: "Asia/Kolkata" },
+    { name: "Singapore", country: "Singapore", lat: 1.35, lon: 103.82, tz: "Asia/Singapore" },
+    { name: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, tz: "Asia/Tokyo" },
+    { name: "Sydney", country: "Australia", lat: -33.87, lon: 151.21, tz: "Australia/Sydney" },
   ];
 
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -204,7 +204,7 @@
   /* ---------- The night ---------- */
 
   function computeNight(dateStr, lat, lon) {
-    const start = new Date(dateStr + "T12:00:00"); // local noon → next noon
+    const start = window.NAClock.at(dateStr, 12); // noon → next noon on the clock of the place (js/clock.js)
     const count = (24 * 60) / STEP_MIN + 1;
     const samples = [];
     for (let i = 0; i < count; i++) {

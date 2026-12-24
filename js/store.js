@@ -5,6 +5,7 @@
  */
 (function () {
   const P = window.Planner;
+  const C = window.NAClock;
   const KEY = "nightArchive.settings";
   const DATE_KEY = "nightArchive.date"; // per tab, so a new visit starts at "tonight"
 
@@ -12,11 +13,12 @@
   const toDateStr = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 
   function todayStr() {
-    // Before 6 am you are still in "last night"
-    const d = new Date();
-    if (d.getHours() < 6) d.setDate(d.getDate() - 1);
-    return toDateStr(d);
+    // Before 6 am you are still in "last night" (on the clock of the place you chose)
+    const now = new Date();
+    return C.addDays(C.dateStr(now), C.parts(now).h < 6 ? -1 : 0);
   }
+
+  const cityZone = (s) => (P.CITIES.find((c) => Math.abs(c.lat - s.lat) < 0.05 && Math.abs(c.lon - s.lon) < 0.05) || {}).tz || null;
 
   function load() {
     let s = null;
@@ -46,6 +48,8 @@
       skyDark: ["city", "suburb", "village", "dark"].includes(s.skyDark) ? s.skyDark : "suburb",
       // Sky brightness overhead at this place, from the light pollution atlas (js/skyglow.js); null = not looked up
       sqm: typeof s.sqm === "number" && isFinite(s.sqm) ? s.sqm : null,
+      // Time zone of the place, such as "America/Mexico_City" (js/clock.js); null = not known yet
+      tz: C.valid(s.tz) ? s.tz : cityZone({ lat: isFinite(s.lat) ? s.lat : city.lat, lon: isFinite(s.lon) ? s.lon : city.lon }),
       // Clock: "auto" follows the browser (24-hour in Europe), or "24" / "12"
       clock: ["auto", "24", "12"].includes(s.clock) ? s.clock : "auto",
       // Interface language
@@ -54,6 +58,8 @@
   }
 
   let settings = load();
+  const useZone = () => C.use(settings.tz || C.guess(settings.lon));
+  useZone();
   let date = null;
   try {
     date = sessionStorage.getItem(DATE_KEY);
@@ -76,20 +82,56 @@
   }
 
   function set(patch) {
+    const wasTonight = date === todayStr();
+    const moved = ("lat" in patch && patch.lat !== settings.lat) || ("lon" in patch && patch.lon !== settings.lon);
     if ("date" in patch) date = patch.date;
     // a different place has a different sky: forget the old value unless the new one comes with it
-    if (("lat" in patch && patch.lat !== settings.lat) || ("lon" in patch && patch.lon !== settings.lon)) settings.sqm = null;
-    ["lat", "lon", "place", "scope", "skyDark", "sqm", "clock", "lang"].forEach((k) => {
+    if (moved) settings.sqm = settings.tz = null;
+    ["lat", "lon", "place", "scope", "skyDark", "sqm", "tz", "clock", "lang"].forEach((k) => {
       if (k in patch) settings[k] = patch[k];
     });
+    if (moved && !settings.tz) settings.tz = cityZone(settings);
+    if (moved || "tz" in patch) {
+      useZone();
+      if (wasTonight && !("date" in patch)) date = todayStr(); // "tonight" there can be another date
+    }
     save();
     document.dispatchEvent(new CustomEvent("sky:change", { detail: get() }));
+    if (moved) findZone();
+  }
+
+  let zoneUnsure = false;
+  /** A place without a known time zone: ask for it, and redraw only if it changes something. */
+  function findZone() {
+    zoneUnsure = false;
+    if (settings.tz || typeof fetch !== "function") return;
+    const redraw = () => document.dispatchEvent(new CustomEvent("sky:change", { detail: get() }));
+    const rough = C.id() !== ""; // guessed from the longitude, not this device's own zone
+    const { lat, lon } = settings;
+    C.lookup(lat, lon).then(
+      (tz) => {
+        if (settings.lat !== lat || settings.lon !== lon || settings.tz) return;
+        const now = Date.now(), clock = () => [now, now + 182 * 86400000].map((t) => C.ahead(t)).join();
+        const wasTonight = date === todayStr(), before = clock();
+        settings.tz = tz;
+        useZone();
+        if (wasTonight) date = todayStr();
+        save();
+        if (rough || clock() !== before) redraw();
+      },
+      () => {
+        // offline: the rough zone stays, and the line under the title says so (js/ui.js)
+        if (settings.lat !== lat || settings.lon !== lon || settings.tz || !rough) return;
+        zoneUnsure = true;
+        redraw();
+      }
+    );
   }
 
   /** Everything a page needs for tonight, computed once per setting change. */
   function sky() {
     const scope = P.SCOPES.find((x) => x.id === settings.scope) || P.SCOPES[0];
-    const key = [date, settings.lat, settings.lon, settings.scope, settings.skyDark, scope.aperture, scope.focal, scope.sensorW, window.NAObs ? window.NAObs.sig() : ""].join("|");
+    const key = [date, settings.lat, settings.lon, settings.scope, settings.skyDark, scope.aperture, scope.focal, scope.sensorW, window.NAObs ? window.NAObs.sig() : "", C.id()].join("|");
     if (cache.key === key) return cache.value;
     const fov = P.scopeFov(scope);
     const night = P.computeNight(date, settings.lat, settings.lon);
@@ -116,5 +158,6 @@
     return value;
   }
 
-  window.NAStore = { get, set, sky, todayStr, toDateStr };
+  findZone();
+  window.NAStore = { get, set, sky, todayStr, toDateStr, zoneUnsure: () => zoneUnsure };
 })();

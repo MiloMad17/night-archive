@@ -28,7 +28,7 @@
   let cache = { key: "", nights: {} };
   function nightFor(date) {
     const st = S.get();
-    const key = st.lat.toFixed(2) + "," + st.lon.toFixed(2);
+    const key = st.lat.toFixed(2) + "," + st.lon.toFixed(2) + "," + window.NAClock.id();
     if (cache.key !== key) cache = { key, nights: {} };
     if (!cache.nights[date]) cache.nights[date] = P.computeNight(date, st.lat, st.lon);
     return cache.nights[date];

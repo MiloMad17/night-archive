@@ -127,6 +127,7 @@ def page(t, d):
     <script src="js/astro.js"></script>
     <script src="data/targets.js"></script>
     <script src="data/photo-credits.js"></script>
+    <script src="js/clock.js"></script>
     <script src="js/planner.js"></script>
     <script src="js/store.js"></script>
     <script src="js/ui.js"></script>
