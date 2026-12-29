@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var d=document.documentElement,s=localStorage;var w=(s.getItem("nightArchive.dark")||"").split(","),n=Date.now(),at=+s.getItem("nightArchive.modeAt")||0,m=s.getItem("nightArchive.mode"),dk=n>w[0]&&n<w[1];if(s.getItem("nightArchive.red")==="on")d.dataset.red="on";else if((m==="light"&&!(dk&&at<w[0]))||(m==="auto"&&w[1]&&!dk))d.dataset.mode="light"}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Night Archive" />
+    <title>Dark skies · Night Archive</title>
+    <meta name="description" content="How dark is the sky where you are? A light pollution map with your exact location and an estimate of the Bortle class." />
+    <!-- auto:head -->
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Night Archive" />
+    <meta property="og:title" content="Dark skies · Night Archive" />
+    <meta property="og:description" content="How dark is the sky where you are? A light pollution map with your exact location and an estimate of the Bortle class." />
+    <meta property="og:image" content="https://milomad17.github.io/night-archive/images/og/night-archive.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://milomad17.github.io/night-archive/dark-skies.html" />
+    <meta property="og:url" content="https://milomad17.github.io/night-archive/dark-skies.html" />
+    <!-- /auto:head -->
+
+    <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
+    <link rel="stylesheet" href="css/app.css?v=420df962" />
+    <link rel="stylesheet" href="css/mono.css?v=6eb9b005" />
+  </head>
+  <body>
+    <header data-site-header data-page="darkskies"></header>
+
+    <main>
+      <div class="wrap">
+        <header class="page-head">
+          <h1>Dark skies</h1>
+        </header>
+
+        <section class="ds-here" id="ds-here" aria-label="The sky where you are"></section>
+
+        <div class="ds-stage">
+          <div class="ds-map" id="ds-map" role="application" aria-label="Map of the sky brightness. Tap to read the sky anywhere."></div>
+          <button type="button" class="ds-go" id="ds-go" aria-label="Go to my location" title="Go to my location"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg></button>
+          <p class="ds-note" id="ds-note" hidden></p>
+        </div>
+        <p class="pop-hint ds-hint">Brighter colour, brighter sky. Tap the map to read any place. The <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas</a> (satellite data, 2025) gives the brightness straight up, about every 900 m. The Bortle class is our estimate from it and can be one class off. Your exact position stays in this browser.</p>
+      </div>
+    </main>
+
+    <footer data-site-footer></footer>
+
+    <script src="data/i18n-es.js?v=4dc9262e"></script>
+
+    <script src="js/i18n.js?v=18c078bd"></script>
+
+    <script src="js/astro.js?v=a8ff8121"></script>
+    <script src="data/targets.js?v=1c58d748"></script>
+    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="js/clock.js?v=f5355faf"></script>
+    <script src="js/planner.js?v=a73b9bf5"></script>
+    <script src="js/observatory.js?v=789b66bb"></script>
+    <script src="js/store.js?v=fc9c3d69"></script>
+    <script src="js/ui.js?v=81351602"></script>
+    <script src="js/skyglow.js?v=24e4caf2"></script>
+    <script src="js/map-picker.js?v=74b809cc"></script>
+    <script src="js/search.js?v=9f9353e6"></script>
+    <script src="js/page-dark-skies.js?v=57c1f409"></script>
+  </body>
+</html>

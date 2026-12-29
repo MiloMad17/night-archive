@@ -10,6 +10,8 @@
  *   NASkyglow.lookup(lat, lon)  -> Promise<{ sqm, ratio, lo, hi, text, skyDark } | null>
  *   NASkyglow.classes(sqm)      -> { lo, hi, text }
  *   NASkyglow.meter(info)       -> HTML: the 9-step scale with this place marked
+ *   NASkyglow.layer(L)          -> Leaflet layer: the same numbers as colours on a map (Dark skies page)
+ *   NASkyglow.colour(b)         -> its colour for Bortle class b (1 to 9, half steps for "5–6")
  */
 (function () {
   const YEAR = 2025;
@@ -69,26 +71,127 @@
     return (5 / 195) * (Math.exp(0.0195 * v) - 1); // artificial light ÷ natural sky
   }
 
+  /** A whole atlas tile unpacked (the stored steps, before the formula): row by row from the south-west. */
+  const grids = new Map();
+  function grid(tx, ty) {
+    const k = tx + "_" + ty;
+    if (!grids.has(k)) {
+      const p = tile(tx, ty).then((d) => {
+        const g = new Int16Array(N * N);
+        let row = 128 * d[0] + d[1];
+        for (let j = 0; j < N; j++) {
+          if (j) row += d[N * j + 1];
+          let v = row;
+          g[N * j] = v;
+          for (let i = 1; i < N; i++) g[N * j + i] = v += d[N * j + 1 + i];
+        }
+        return g;
+      });
+      p.catch(() => grids.delete(k));
+      grids.set(k, p);
+    }
+    return grids.get(k);
+  }
+  const ratioOf = (v) => Math.max(0, (5 / 195) * (Math.exp(0.0195 * v) - 1)); // artificial light ÷ natural sky
+  const sqmOf = (ratio) => 22 - 2.5 * Math.log10(1 + ratio);
+
+  /* Which tile, and where between its points: the exact spot is worked out from the 4 points around it */
+  const lonOf = (lon) => {
+    const x = (((lon + 180) % 360) + 360) % 360, t = Math.min(72, Math.floor(x / 5) + 1);
+    return { t, f: Math.max(0, Math.min(N - 1.0001, 120 * (x - 5 * (t - 1)) - 0.5)) };
+  };
+  const latOf = (lat) => {
+    const y = lat + 65, t = Math.floor(y / 5) + 1; // the atlas covers 65° S to 75° N
+    return { t: t < 1 || t > 28 ? 0 : t, f: Math.max(0, Math.min(N - 1.0001, 120 * (y - 5 * (t - 1)) - 0.5)) };
+  };
+  function between(g, fx, fy) {
+    const i = Math.floor(fx), j = Math.floor(fy), a = fx - i, b = fy - j, k = N * j + i;
+    return (g[k] * (1 - a) + g[k + 1] * a) * (1 - b) + (g[k + N] * (1 - a) + g[k + N + 1] * a) * b;
+  }
+
   async function lookup(lat, lon) {
-    const x = (((lon + 180) % 360) + 360) % 360;
-    const y = lat + 65;
-    const tx = Math.floor(x / 5) + 1, ty = Math.floor(y / 5) + 1;
-    if (ty < 1 || ty > 28) return null; // the atlas covers 65° S to 75° N
-    const clamp = (i) => Math.max(1, Math.min(N, i));
-    const ix = clamp(Math.round(120 * (x - 5 * (tx - 1) + 1 / 240)));
-    const iy = clamp(Math.round(120 * (y - 5 * (ty - 1) + 1 / 240)));
-    const ratio = Math.max(0, valueAt(await tile(tx, ty), ix, iy));
-    const sqm = 22 - 2.5 * Math.log10(1 + ratio);
+    const x = lonOf(lon), y = latOf(lat);
+    if (!y.t) return null;
+    const ratio = ratioOf(between(await grid(x.t, y.t), x.f, y.f)), sqm = sqmOf(ratio);
     return Object.assign({ sqm, ratio, skyDark: skyDark(sqm) }, classes(sqm));
   }
 
-  function meter(info) {
+  /* ---------- The map layer ---------- */
+
+  /*
+   * One warm hue from black to white, like a town's glow: brighter colour = brighter sky.
+   * 17 steps, one for every answer the page can give ("5", "5–6", "6"…), so a place on the map
+   * always has the colour of its own number.
+   */
+  function rgb(b) {
+    const f = (b - 1) / 8, L = 0.08 + 0.92 * f, C = 0.16 * Math.sin(Math.PI * Math.pow(f, 0.85)), h = (68 * Math.PI) / 180;
+    const p = C * Math.cos(h), q = C * Math.sin(h);
+    const l = Math.pow(L + 0.3963377774 * p + 0.2158037573 * q, 3), m = Math.pow(L - 0.1055613458 * p - 0.0638541728 * q, 3), s = Math.pow(L - 0.0894841775 * p - 1.291485548 * q, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+      .map((c) => Math.round(255 * Math.max(0, Math.min(1, c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055))));
+  }
+  // The map under the colours shines through, so names and roads can be read. The key uses the mix you see
+  const GLOW = 0.66, UNDER = 3; // how strong the colour is; the dark map's own land colour
+  const colour = (b) => "rgb(" + rgb(b).map((c) => Math.round(GLOW * c + (1 - GLOW) * UNDER)).join(" ") + ")";
+  let paint = null; // stored step (× 4) → colour, so a map tile is only a table look-up per pixel
+  function palette() {
+    if (paint) return paint;
+    paint = new Uint32Array(4 * 700);
+    const px = new Uint8ClampedArray(4), one = new Uint32Array(px.buffer);
+    for (let i = 0; i < paint.length; i++) {
+      const c = classes(sqmOf(ratioOf(i / 4))), k = rgb((c.lo + c.hi) / 2);
+      px.set([k[0], k[1], k[2], 255]);
+      paint[i] = one[0];
+    }
+    return paint;
+  }
+
+  function layer(L, opts) {
+    const Glow = L.GridLayer.extend({
+      createTile(coords, done) {
+        const el = document.createElement("canvas"), size = this.getTileSize().x;
+        const n = (el.width = el.height = size * (window.devicePixelRatio > 1.4 ? 2 : 1));
+        const map = this._map, xs = [], ys = [], need = new Set();
+        const at = (px, py) => map.unproject([coords.x * size + px, coords.y * size + py], coords.z);
+        for (let i = 0; i < n; i++) {
+          xs.push(lonOf(at(((i + 0.5) * size) / n, 0).lng));
+          ys.push(latOf(at(0, ((i + 0.5) * size) / n).lat));
+        }
+        const cols = [...new Set(xs.map((x) => x.t))], rows = [...new Set(ys.map((y) => y.t))].filter(Boolean);
+        cols.forEach((x) => rows.forEach((y) => need.add([x, y])));
+        const got = {};
+        Promise.all([...need].map(([x, y]) => grid(x, y).then((g) => (got[x + "_" + y] = g)))).then(
+          () => {
+            const ctx = el.getContext("2d"), img = ctx.createImageData(n, n), out = new Uint32Array(img.data.buffer), p = palette();
+            for (let j = 0; j < n; j++) {
+              const y = ys[j];
+              if (!y.t) continue;
+              let g = null, t = -1;
+              for (let i = 0; i < n; i++) {
+                const x = xs[i];
+                if (x.t !== t) g = got[(t = x.t) + "_" + y.t];
+                out[n * j + i] = p[Math.max(0, Math.min(p.length - 1, Math.round(4 * between(g, x.f, y.f))))];
+              }
+            }
+            ctx.putImageData(img, 0, 0);
+            done(null, el);
+          },
+          (err) => done(err, el)
+        );
+        return el;
+      },
+    });
+    return new Glow(Object.assign({ opacity: GLOW }, opts));
+  }
+
+  /** glow: the scale in the map's colours, so it doubles as the map's key. */
+  function meter(info, glow) {
     if (!info) return "";
     let s = "";
-    for (let b = 1; b <= 9; b++) s += '<i class="' + (b >= info.lo && b <= info.hi ? "is-on" : "") + '" style="--b:' + b + '">' + b + "</i>";
+    for (let b = 1; b <= 9; b++) s += '<i class="' + (b >= info.lo && b <= info.hi ? "is-on" : "") + '" style="--b:' + b + (glow ? ";--glow:" + colour(b) : "") + '">' + b + "</i>";
     return (
       '<span class="bortle-text"><strong>About ' + info.text + "</strong> <span>Sky overhead " + info.sqm.toFixed(1) + " mag/arcsec²</span></span>" +
-      '<span class="bortle-scale" role="img" aria-label="Bortle scale from 1, darkest, to 9, brightest. Here about ' + info.text.replace("Bortle ", "") + '">' + s + "</span>"
+      '<span class="bortle-scale' + (glow ? " is-glow" : "") + '" role="img" aria-label="Bortle scale from 1, darkest, to 9, brightest. Here about ' + info.text.replace("Bortle ", "") + '">' + s + "</span>"
     );
   }
 
@@ -111,5 +214,5 @@
     });
   }
 
-  window.NASkyglow = { lookup, classes, meter, skyDark, valueAt, YEAR };
+  window.NASkyglow = { lookup, classes, meter, skyDark, valueAt, grid, layer, colour, rgb, YEAR };
 })();

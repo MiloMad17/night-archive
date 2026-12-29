@@ -5272,8 +5272,8 @@ body.search-open { overflow: hidden; }
 .proj-backup label.btn { cursor: pointer; }
 .proj-backup .gear-note { margin: 0; flex-basis: 100%; }
 
-/* Eight menu links + four buttons need room: use the menu drawer below 1100px */
-@media (max-width: 1099px) {
+/* Eight menu links + four buttons need room: use the menu drawer below 1160px (the Spanish names are the widest) */
+@media (max-width: 1159px) {
   .nav { display: none; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-drawer:not([hidden]) { display: flex !important; }

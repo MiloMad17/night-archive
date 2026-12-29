@@ -8,6 +8,7 @@
  *
  *   NAMapPicker.open()           -> full-screen picker
  *   NAMapPicker.mount(hostEl)    -> map inside a page section
+ *   NAMapPicker.loadLeaflet(), .tiles()  -> the map library, for the Dark skies page
  */
 (function () {
   const S = window.NAStore;
@@ -56,7 +57,8 @@
       '<button type="button" class="btn btn-primary btn-sm" data-mp-use>Use this spot</button>' +
       "</div>" +
       '<p class="pop-hint mp-hint">Saved only in this browser. Map and search by OpenStreetMap. Sky brightness: <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas</a> (satellite data, 2025). ' +
-      "Bortle is judged by eye, so our estimate can be a class off.</p>";
+      "Bortle is judged by eye, so our estimate can be a class off." +
+      (document.querySelector("[data-map-inline]") ? ' <a href="dark-skies.html">See how dark it is around you</a>' : "") + "</p>";
     const coords = box.querySelector("[data-mp-coords]");
     const skyEl = box.querySelector("[data-mp-sky]");
     let glow = null; // the sky at the pin
@@ -235,5 +237,5 @@
     });
   }
 
-  window.NAMapPicker = { open, mount };
+  window.NAMapPicker = { open, mount, loadLeaflet, tiles };
 })();

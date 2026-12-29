@@ -208,7 +208,8 @@ textarea {
 }
 
 .nav a {
-  padding: 8px 16px;
+  padding: 8px 12px;
+  white-space: nowrap;
   border: 0;
   border-radius: 999px !important;
   font-size: 0.9375rem;
@@ -2696,13 +2697,11 @@ body.is-finding .toolbar { opacity: 0.4; pointer-events: none; }
 @media (max-width: 640px) { .bortle-scale { grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; } }
 
 /* ==========================================================
-   Advanced page: exoplanets, Jupiter's and Saturn's moons
+   Advanced page: Jupiter's and Saturn's moons, exoplanets
    ========================================================== */
 .ad-lead { max-width: 640px; margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .ad-section { padding-top: 32px; }
 .ad-section .section-title { margin: 0 0 8px; }
-.ad-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
-.ad-head .section-title { margin: 0; }
 .ad-time strong { font-size: 17px; font-variant-numeric: tabular-nums; }
 .ad-night strong { font-size: 20px; white-space: nowrap; }
 .ad-scene + .ad-lead { margin-top: 24px; }
@@ -2711,17 +2710,37 @@ body.is-finding .toolbar { opacity: 0.4; pointer-events: none; }
 .ad-method h3 { margin: 24px 0 8px; color: var(--text); font-size: 17px; font-weight: 500; }
 .ad-method h3:first-child { margin-top: 0; }
 .ad-method p { margin: 0 0 12px; }
-.ad-method a, .ad-more .ev-tips a { color: var(--text); }
+.ad-method a { color: var(--text); }
 
-.ad-more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.ad-curve { margin: 0; }
-.ad-curve svg { display: block; width: 100%; height: auto; }
-.ad-curve figcaption { margin-top: 8px; color: var(--faint); font-size: 12px; line-height: 1.5; }
-.ad-curve text { fill: var(--muted); font-family: var(--font-ui); font-size: 13px; font-variant-numeric: tabular-nums; }
-.ad-grid line { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
-.ad-grid .is-base { stroke-dasharray: none; stroke: var(--line); }
-.ad-dots circle { fill: var(--muted); opacity: 0.65; }
-.ad-line { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Exoplanets: the drawing, the night's steps and the next chances */
+.ax { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px 40px; align-items: start; margin-top: 24px; }
+.ax > .skeleton, .ax > .state-box { grid-column: 1 / -1; }
+.ax-art { border: 1px solid var(--line); border-radius: var(--r-md); background: #000; overflow: hidden; }
+.ax-art svg { display: block; width: 100%; height: auto; }
+.ax-planet { fill: #000; stroke: #6f6f6f; stroke-width: 1; }
+.ax-line { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ax-dots circle { fill: #8c8c8c; opacity: 0.6; }
+.ax-grid line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; stroke-dasharray: 2 4; }
+.ax-mark { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; }
+.ax-now { fill: #fff; stroke: #000; stroke-width: 2; }
+.ax-text text { fill: #a3a3a3; font-family: var(--font-ui); font-size: 13px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.ad-slider.ax-slider { margin-top: 12px; }
+.ax-say { margin: 12px 0 0; min-height: 3em; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.ax-say strong { margin-right: 4px; color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ax-night { margin: 0; color: var(--muted); font-size: 15px; }
+.ax-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; font-family: var(--font-display); font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
+.ax-name .rating { margin: 0; font-family: var(--font-ui); letter-spacing: 0; }
+.ax-why { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.ax-steps { margin: 24px 0 0; padding: 0; list-style: none; }
+.ax-steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+.ax-steps strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.ax-steps em { display: block; color: var(--muted); font-size: 13px; font-style: normal; }
+.ax-fold { border-top: 1px solid var(--line); }
+.ax-fold > summary { padding: 12px 0; color: var(--muted); font-size: 15px; cursor: pointer; }
+.ax-fold > summary:hover { color: var(--text); }
+.ax-fold .ev-tips a { color: var(--text); }
+.ax-big { margin-top: 32px; }
+.ev[aria-pressed="true"] .ev-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ad-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0 0 16px; }
 .ad-facts dt { color: var(--muted); font-size: 13px; }
 .ad-facts dd { margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -2746,9 +2765,50 @@ body.is-finding .toolbar { opacity: 0.4; pointer-events: none; }
 .ad-ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .ad-say { margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; }
 @media (max-width: 640px) {
-  .ad-more { grid-template-columns: 1fr; }
+  .ax { grid-template-columns: 1fr; }
   .ad-row { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* ==========================================================
+   Dark skies page: light pollution map with your location
+   ========================================================== */
+.bortle-scale.is-glow { gap: 6px; }
+.bortle-scale.is-glow i, .bortle-scale.is-glow i.is-on { background: var(--glow); color: #fff; }
+.bortle-scale.is-glow i:nth-child(n + 7), .bortle-scale.is-glow i.is-on:nth-child(n + 7) { color: #000; }
+.bortle-scale.is-glow i.is-on, [data-mode="light"] .bortle-scale.is-glow i.is-on { outline: 2px solid var(--text); outline-offset: 1px; box-shadow: none; }
+.ds-here { min-height: 132px; margin-bottom: 16px; }
+.ds-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 40px; }
+.ds-top .btn svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+.ds-place { margin: 0; font-size: 15px; font-weight: 500; }
+.ds-acc, .ds-planned { color: var(--muted); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ds-looks { margin: 8px 0 0; color: var(--text-2); font-size: 15px; }
+.ds-say { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.ds-stage { position: relative; isolation: isolate; }
+/* A view of the night, so it stays dark in day mode too */
+.ds-map { height: min(62vh, 600px); min-height: 360px; border: 1px solid var(--line); border-radius: var(--r-md); background: #0b0b0b; overflow: hidden; }
+:root .ds-map.leaflet-container { background: #0b0b0b; }
+.ds-base { filter: invert(1) grayscale(1) contrast(1.6) brightness(1.15); }
+.ds-go { position: absolute; top: 12px; right: 12px; z-index: 500; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 50%; background: #121212; color: #fff; cursor: pointer; }
+.ds-go:hover { background: #2a2a2a; }
+.ds-note { position: absolute; left: 50%; bottom: 32px; z-index: 500; margin: 0; padding: 8px 16px; transform: translateX(-50%); border-radius: 999px; background: #121212; color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+.ds-note[hidden] { display: none; }
+.ds-map .leaflet-bar a { border-color: rgba(255, 255, 255, 0.16); background: #121212; color: #fff; }
+.ds-map .leaflet-bar a:hover { background: #2a2a2a; }
+.ds-map .leaflet-bar a.leaflet-disabled { color: #767676; }
+.ds-stage .ds-map .leaflet-control-attribution { background: rgba(0, 0, 0, 0.7); color: #a3a3a3; }
+.ds-stage .ds-map .leaflet-control-attribution a { color: #d6d6d6; }
+.ds-you.leaflet-tooltip { padding: 4px 10px; border: 0; border-radius: 999px; background: #000; color: #fff; font-family: var(--font-ui); font-size: 13px; font-weight: 500; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.ds-you.leaflet-tooltip::before { border-top-color: #000; }
+.ds-pop .leaflet-popup-content-wrapper, .ds-pop .leaflet-popup-tip { background: #121212; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.ds-pop .leaflet-popup-content-wrapper { border-radius: var(--r-md); }
+.ds-pop .leaflet-popup-content { margin: 12px 16px; font-family: var(--font-ui); font-size: 13px; line-height: 1.5; }
+.ds-pop .leaflet-popup-content p { margin: 0; color: #a3a3a3; }
+.ds-pop .leaflet-popup-content .ds-pop-head { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 15px; }
+.ds-pop-head i { width: 14px; height: 14px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px; }
+.ds-pop-head strong { font-weight: 500; }
+.ds-pop .link-btn { margin-top: 8px; color: #fff; }
+.ds-hint { max-width: 720px; margin: 12px 0 96px; }
+.ds-hint a { color: inherit; }
 
 /* The place has another clock than this device (js/clock.js) */
 .ctx-clock { flex-basis: 100%; color: var(--muted); font-size: 13px; }

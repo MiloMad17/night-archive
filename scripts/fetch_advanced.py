@@ -6,6 +6,7 @@ Data for the Advanced page. Runs once a week on GitHub (.github/workflows/advanc
 
 1. data/exoplanets.js: transit times, periods and depths from ExoClock (exoclock.space), the
    catalogue kept up to date for ESA's Ariel mission by professionals and amateurs together.
+   Also the planet's size, its path across the star and the star's temperature, for the drawing.
 2. data/saturn-moons.js: orbits of Titan, Rhea, Dione and Tethys from JPL Horizons, one set
    every 10 days for the next 14 months.
 
@@ -48,6 +49,13 @@ def jd(date):
     return date.toordinal() + 1721424.5
 
 
+def path(x):
+    """How far from the star's centre the planet crosses, in star radii (0 = through the middle)."""
+    e, w = x["eccentricity"] or 0, math.radians(x["periastron"] or 0)
+    b = x["sma_over_rs"] * math.cos(math.radians(x["inclination"])) * (1 - e * e) / (1 + e * math.sin(w))
+    return round(min(abs(b), 1 + 0.9 * x["rp_over_rs"]), 3)  # every planet in the list does touch its star
+
+
 def exoplanets(today):
     rows, skipped = [], {"big": 0, "time": 0}
     until = jd(today) + 730
@@ -65,7 +73,8 @@ def exoplanets(today):
         name = star + " " + x["name"][-1]  # the last letter is the planet: b, c, d…
         rows.append([name, star, degrees(x["ra_j2000"], True), degrees(x["dec_j2000"]), round(x["v_mag"], 2), round(x["r_mag"], 2),
                      round(x["depth_r_mmag"], 2), round(x["duration_hours"], 3), x["t0_bjd_tdb"], x["t0_unc"], x["period_days"], x["period_unc"],
-                     round(x["min_telescope_inches"], 1), 1 if x["priority"] == "alert" else 0])
+                     round(x["min_telescope_inches"], 1), 1 if x["priority"] == "alert" else 0,
+                     round(x["rp_over_rs"], 4), path(x), int(x["teff"])])
     if len(rows) < 250:
         raise SystemExit("ExoClock: only %d usable planets, keeping the old file" % len(rows))
     rows.sort(key=lambda r: r[0].lower())

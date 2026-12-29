@@ -19,6 +19,7 @@
  *   NAExo.transits(planet, from, to)              -> [{ n, mid, start, end, sigma }]
  *   NAExo.visibility(planet, tr, lat, lon, hzAt)  -> altitudes, darkness, how much of it you can see
  *   NAExo.rate(planet, scope, alt)                -> { key: "good" | "try" | "no", snr }
+ *   NAExo.place(planet, tr, date)                 -> { x, y, covered }: the planet in front of its star
  */
 (function () {
   const AE = window.Astronomy;
@@ -34,7 +35,7 @@
   const BASE_MIN = 30; // the least that still works
 
   // data/exoplanets.js keeps rows as plain lists to stay small
-  const F = ["name", "star", "ra", "dec", "v", "r", "depth", "dur", "t0", "t0e", "p", "pe", "inch", "alert"];
+  const F = ["name", "star", "ra", "dec", "v", "r", "depth", "dur", "t0", "t0e", "p", "pe", "inch", "alert", "size", "cross", "teff"];
   const DATA = window.NIGHT_ARCHIVE_EXOPLANETS || { planets: [] };
   const PLANETS = DATA.planets.map((row) => {
     const o = {};
@@ -155,5 +156,23 @@
     return { key: big && v >= NEED ? "good" : big || v >= NEED ? "try" : "no", snr: v };
   }
 
-  window.NAExo = { PLANETS, DATA, transits, visibility, rate, snr, altAz, sunAlt, bjdToDate, lightShift, MIN_ALT, MAX_SUN, BASE, BASE_MIN, NEED };
+  /**
+   * Where the planet is at this moment, in star radii from the star's centre (y: how far above the
+   * middle it crosses), and how much of its biggest dip has happened (0 to 1). From the planet's
+   * size, its path and the transit's length in ExoClock. Which way it moves on the sky isn't known.
+   */
+  function covers(z, k) {
+    if (z >= 1 + k) return 0;
+    if (z <= 1 - k) return k * k;
+    const acos = (v) => Math.acos(Math.min(1, v)); // rounding at first touch can land a hair above 1
+    const a = acos((z * z + k * k - 1) / (2 * z * k)), b = acos((z * z + 1 - k * k) / (2 * z));
+    return (k * k * a + b - 0.5 * Math.sqrt(Math.max(0, (k + 1 - z) * (z + k - 1) * (z - k + 1) * (z + k + 1)))) / Math.PI;
+  }
+  const halfPath = (pl) => Math.sqrt(Math.pow(1 + pl.size, 2) - pl.cross * pl.cross); // centre to first touch
+  function place(pl, tr, date) {
+    const x = ((+date - +tr.mid) / ((+tr.end - +tr.start) / 2)) * halfPath(pl);
+    return { x, y: pl.cross, covered: covers(Math.hypot(x, pl.cross), pl.size) / covers(pl.cross, pl.size) };
+  }
+
+  window.NAExo = { PLANETS, DATA, transits, visibility, rate, snr, place, halfPath, altAz, sunAlt, bjdToDate, lightShift, MIN_ALT, MAX_SUN, BASE, BASE_MIN, NEED };
 })();

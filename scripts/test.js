@@ -217,6 +217,16 @@ const adv = vm.runInContext(`(() => {
   });
   const hd = X.PLANETS.find((p) => p.name === "HD 189733 b"), sun = X.PLANETS.find((p) => p.name === "WASP-52 b");
   out.count = X.PLANETS.length;
+  // The drawing: the planet touches the star at the start and end times, the dip is full in the middle,
+  // and the planet's size explains the dip (the star's darker edge makes the middle up to 1.6 times deeper)
+  out.path = X.PLANETS.map((p) => {
+    const tr = { mid: new Date(1.8e12), start: new Date(1.8e12 - p.dur * 18e5), end: new Date(1.8e12 + p.dur * 18e5) };
+    const a = X.place(p, tr, tr.start), m = X.place(p, tr, tr.mid), b = X.place(p, tr, tr.end), out = X.place(p, tr, new Date(+tr.end + 6e4));
+    const touch = (q) => Math.abs(Math.hypot(q.x, q.y) - 1 - p.size) < 1e-6;
+    return touch(a) && touch(b) && m.covered === 1 && a.covered < 1e-5 && b.covered < 1e-5 && out.covered === 0;
+  }).filter((ok) => !ok).length;
+  const sizes = X.PLANETS.filter((p) => p.cross < 0.8).map((p) => p.pct / 100 / (p.size * p.size)).sort((a, b) => a - b);
+  out.sizes = [sizes[Math.floor(sizes.length * 0.02)], sizes[Math.floor(sizes.length * 0.98)]];
   out.badSigma = X.PLANETS.filter((p) => !(p.p > 0 && p.t0 > 2.4e6 && p.dur > 0 && p.pct > 0)).length;
   out.rates = [X.rate(hd, { aperture: 50 }, 65).key, X.rate(sun, { aperture: 50 }, 65).key, X.rate(sun, { aperture: 280 }, 65).key];
   // JPL Horizons (quantity 6: arcsec east and north of the planet's centre, seen from the Earth's centre)
@@ -248,11 +258,19 @@ const adv = vm.runInContext(`(() => {
     const t = +new Date(mid), e = ev.filter((q) => q.moon.id === moon && q.kind === kind && q.start && q.end).map((q) => (+q.start + +q.end) / 2 - t).sort((p, q) => Math.abs(p) - Math.abs(q))[0];
     out.jup.push([moon + " " + kind, e === undefined ? 999 : e / 6e4]);
   });
+  // The map's colours: one for every answer, always brighter for a brighter sky
+  const lum = [], bs = [];
+  for (let q = 22; q > 16; q -= 0.01) { const c = G.classes(q), b = (c.lo + c.hi) / 2; if (b !== bs[bs.length - 1]) { bs.push(b); lum.push(G.rgb(b).reduce((x, v, i) => x + v * [0.21, 0.72, 0.07][i], 0)); } }
+  out.steps = bs.join(" ");
+  out.brighter = lum.every((v, i) => !i || v > lum[i - 1]);
   out.sky = [17.53, 21.6, 21.85].map((v) => G.classes(v)).map((c) => c.lo + "-" + c.hi);
   return out;
 })()`, ctx);
 adv.transits.forEach(([n, d]) => check("transit time of " + n + " within 2 min of Swarthmore's", Math.abs(d) < 2, d.toFixed(1) + " min"));
 check("exoplanets: a full list with sane numbers", adv.count >= 250 && adv.badSigma === 0, adv.count + " planets, " + adv.badSigma + " broken");
+check("exoplanets: the drawing touches at the start and end times and is full in the middle", adv.path === 0, adv.path + " wrong");
+check("exoplanets: planet sizes match the dips", adv.sizes[0] > 0.8 && adv.sizes[1] < 1.6, adv.sizes.map((v) => v.toFixed(2)).join(" to "));
+check("dark skies: 17 steps in order, each one a brighter colour", adv.steps === "1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9" && adv.brighter, adv.steps);
 check("exoplanets: 50 mm can only try HD 189733 b; WASP-52 b needs a big telescope", adv.rates.join() === "try,no,good", adv.rates.join());
 adv.jup.forEach(([n, d]) => check("Jupiter: middle of " + n + " within 1.5 min of JPL", Math.abs(d) < 1.5, d.toFixed(1) + " min"));
 adv.sat.forEach(([n, d]) => check("Saturn: " + n + " within 1 arcsec of JPL", d < 1, d.toFixed(2)));
@@ -295,5 +313,22 @@ check("far away: no target's window is cut at 12:00", far.out.every((c) => c.cut
 check("clock: noon in Mexico City is 18:00 UTC, in Kathmandu 06:15 UTC", far.mex === "2026-12-23T18:00:00.000Z" && far.ktm === "2026-12-23T06:15:00.000Z", far.mex + " " + far.ktm);
 check("clock: summer time and New Year in Madrid", far.spring === "2027-03-28T10:00:00.000Z,2027-03-27T11:00:00.000Z,2027-01-01,2027-01-01", far.spring);
 
-console.log(passed + " passed, " + failed + " failed");
-process.exit(failed ? 1 : 0);
+// 10. Dark skies: the unpacked atlas gives the same value as reading one point at a time
+{
+  const g = vm.runInContext(`(async () => {
+    const N = 600, d = new Int8Array(N * N + 1);
+    d[0] = 1; d[1] = 20; // made-up tile: starts at 148, then small steps
+    for (let i = 2; i < d.length; i++) d[i] = Math.round(3 * Math.sin(i * 0.7) + 2 * Math.cos(i * 0.013));
+    window.fetch = async () => ({ ok: true, arrayBuffer: async () => d.buffer });
+    const G = window.NASkyglow, all = await G.grid(1, 1), f = (v) => (5 / 195) * (Math.exp(0.0195 * v) - 1);
+    let worst = 0;
+    [[1, 1], [600, 1], [1, 600], [600, 600], [77, 431], [432, 78], [300, 301]].forEach(([x, y]) => (worst = Math.max(worst, Math.abs(f(all[N * (y - 1) + x - 1]) - G.valueAt(d, x, y)))));
+    // exactly on point (78, 432) of this tile the reading must be that point's own value
+    const here = await G.lookup(-65 + (432 - 0.5) / 120, -180 + (78 - 0.5) / 120);
+    return [worst, Math.abs(here.ratio - Math.max(0, f(all[N * 431 + 77])))];
+  })()`, ctx);
+  g.then((r) => check("dark skies: atlas unpacked right, and a place reads its own point", r[0] < 1e-9 && r[1] < 1e-6,  r.join(" ")), (e) => check("dark skies: atlas", false, e.message)).then(() => {
+    console.log(passed + " passed, " + failed + " failed");
+    process.exit(failed ? 1 : 0);
+  });
+}

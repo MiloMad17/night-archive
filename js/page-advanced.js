@@ -1,8 +1,8 @@
 /**
  * Advanced page: things that need exact timing.
- *  - Exoplanets: planets crossing their star, for your place and telescope (js/exo.js)
  *  - Jupiter, Saturn: where the big moons are through the night, and when they (or their shadows)
  *    cross the planet or disappear (js/moons.js)
+ *  - Exoplanets: the next planet crossing its star that your telescope can try (js/exo.js)
  * Rule for this page: never show a time without its error, and never promise what the telescope
  * can't do. The checks behind the numbers are in "How accurate is this?" and scripts/test.js.
  */
@@ -12,11 +12,9 @@
   const esc = U.esc;
   const DAY = 86400000, MIN = 60000;
   const tabsEl = document.getElementById("ad-tabs"), view = document.getElementById("ad-view");
-  const TABS = [["exoplanets", "Exoplanets"], ["jupiter", "Jupiter"], ["saturn", "Saturn"]];
+  const TABS = [["jupiter", "Jupiter"], ["saturn", "Saturn"], ["exoplanets", "Exoplanets"]];
 
-  let tab = TABS.some((t) => "#" + t[0] === location.hash) ? location.hash.slice(1) : "exoplanets";
-  let mine = true; // exoplanets: only what this telescope can try
-  let openKey = null;
+  let tab = TABS.some((t) => "#" + t[0] === location.hash) ? location.hash.slice(1) : "jupiter";
   let job = 0; // cancels slow lists when something changes
 
   // Moon and planet names are drawn into sentences and pictures, so they're translated here
@@ -42,19 +40,25 @@
     const d = S.get().date;
     return [C.at(d, 12), C.at(C.addDays(d, 1), 12)];
   };
-  const isTonight = () => S.get().date === S.todayStr();
   const nightTitle = () => esc(U.fmtNight(S.get().date));
   const mmOf = (inch) => Math.ceil((inch * 25.4) / 10) * 10;
   const num = (v, d) => v.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
 
   /* ======================================================
-     Exoplanets
+     Exoplanets (2026-12-28: one drawing with the next chance and its times, so a beginner sees what
+     happens and what to do; the numbers for experts are folded)
      ====================================================== */
+
+  let exo = null; // the transit in the drawing
+  let exoAt = null; // the moment it shows
+  let exoNext = [], exoBig = [];
+  let anim = 0;
+  const need = (pl) => mmOf(Math.max(5, pl.inch));
 
   function exoTag(o) {
     if (o.rate.key === "good") return ["good", "Within reach"];
-    if (o.rate.key === "try") return ["okay", "Experimental"];
-    return ["poor", "Needs " + mmOf(Math.max(5, o.pl.inch)) + " mm"];
+    if (o.rate.key === "try") return ["okay", "Difficult"];
+    return ["poor", "Needs " + need(o.pl) + " mm"];
   }
 
   /** Transits between two dates you could watch from start to end here. */
@@ -67,32 +71,51 @@
         out.push({ pl, tr, vis, rate: X.rate(pl, sc, vis.altMid), key: pl.id + tr.n });
       })
     );
-    return out;
+    return out.sort((a, b) => a.tr.start - b.tr.start);
   }
 
   const sigmaText = (s) => (s < 1 ? "±1 min" : "±" + Math.ceil(s) + " min");
+  /** "Night of 1–2 June 2027": no doubt about times after midnight. */
+  function nightText(o) {
+    const a = eveningOf(o.tr.start), b = new Date(+a + DAY), pa = C.parts(a), pb = C.parts(b);
+    if (C.dateStr(a) === S.todayStr()) return "Tonight";
+    const m = (d) => C.text(d, loc(), { month: "long" });
+    return "Night of " + pa.d + (pa.m === pb.m ? "" : " " + m(a)) + "–" + pb.d + " " + m(b) + " " + pb.y;
+  }
 
-  /** Light curve: the dip, and dots showing how your own measurements would scatter. */
-  function curve(o) {
-    const W = 560, H = 250, L = 52, R = 12, T = 16, B = 34;
-    const t0 = +o.vis.shootFrom, t1 = +o.vis.shootTo;
-    const depth = o.pl.pct, dur = o.pl.dur * 60;
-    // spread of one 5-minute dot, from the signal to noise of the whole dip
-    const sig = o.rate.snr > 0 ? depth / o.rate.snr / Math.sqrt(5 / dur + 5 / 120) : 0;
-    const lo = Math.max(depth * 1.35, depth + sig * 1.6), hi = Math.max(depth * 0.4, sig * 1.8);
-    const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
-    const y = (drop) => T + ((drop + hi) / (lo + hi)) * (H - T - B);
-    const edge = Math.min(0.2, 0.09 + depth / 100) * (+o.tr.end - +o.tr.start); // the planet slides on and off
-    const dropAt = (t) => {
-      const a = +o.tr.start, b = +o.tr.end;
-      if (t <= a || t >= b) return 0;
-      const s = Math.min(1, Math.min(t - a, b - t) / edge);
-      return depth * s * s * (3 - 2 * s);
-    };
+  /** The star's real tint, from its temperature (approximate). edge: a star looks dimmer and warmer at its rim. */
+  function starColour(teff, edge) {
+    const T = [[3000, 255, 180, 107], [4000, 255, 209, 163], [5000, 255, 228, 206], [6000, 255, 243, 239], [7000, 245, 243, 255], [8500, 221, 230, 255], [10500, 201, 215, 255]];
+    const t = Math.max(3000, Math.min(10500, teff));
+    let i = 1;
+    while (T[i][0] < t) i++;
+    const f = (t - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+    return "rgb(" + [1, 2, 3].map((c) => Math.round((T[i - 1][c] + f * (T[i][c] - T[i - 1][c])) * (edge ? [0.87, 0.81, 0.77][c - 1] : 1))).join(" ") + ")";
+  }
+
+  /**
+   * The planet crossing its star, and right below it the star's brightness on the same time axis:
+   * the planet is always exactly above its point on the curve. Star, planet and path are to scale.
+   */
+  const AW = 480, APAD = 10, CH = 132;
+  let art = null; // what moveExo needs
+  function exoArt(o) {
+    const { pl, tr, vis } = o, t0 = +vis.shootFrom, t1 = +vis.shootTo;
+    const tx = (t) => APAD + ((t - t0) / (t1 - t0)) * (AW - 2 * APAD);
+    const R = (tx(+tr.end) - tx(+tr.start)) / 2 / X.halfPath(pl); // star radius on the time axis
+    const cx = tx(+tr.mid), top = pl.cross * R; // the planet passes this far above the star's middle
+    const AH = Math.round(Math.max(170, Math.min(270, 2 * R + 24))); // very long transits show only part of the star
+    const cy = AH / 2 + Math.max(0, top + pl.size * R + 14 - AH / 2);
+    // the curve
+    const T = AH + 26, B = AH + CH - 26, depth = pl.pct;
+    const sig = o.rate.snr > 0 ? depth / o.rate.snr / Math.sqrt(5 / (pl.dur * 60) + 5 / 120) : 0; // spread of one 5-minute dot
+    const lo = Math.max(depth * 1.3, depth + sig * 1.4), hi = Math.max(depth * 0.35, sig * 1.5);
+    const y = (drop) => T + ((drop + hi) / (lo + hi)) * (B - T);
+    const dropAt = (t) => depth * X.place(pl, tr, t).covered;
     let path = "";
-    for (let i = 0; i <= 160; i++) {
-      const t = t0 + ((t1 - t0) * i) / 160;
-      path += (i ? "L" : "M") + x(t).toFixed(1) + " " + y(dropAt(t)).toFixed(1);
+    for (let i = 0; i <= 200; i++) {
+      const t = t0 + ((t1 - t0) * i) / 200;
+      path += (i ? "L" : "M") + tx(t).toFixed(1) + " " + y(dropAt(t)).toFixed(1);
     }
     let seed = 7;
     for (const c of o.key) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
@@ -100,20 +123,64 @@
     let dots = "";
     for (let t = t0 + 2.5 * MIN; t < t1; t += 5 * MIN) {
       const g = Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
-      const yy = Math.max(T, Math.min(H - B, y(dropAt(t) + g * sig)));
-      dots += '<circle cx="' + x(t).toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="2.6"/>';
+      dots += '<circle cx="' + tx(t).toFixed(1) + '" cy="' + Math.max(T - 8, Math.min(B + 8, y(dropAt(t) + g * sig))).toFixed(1) + '" r="2"/>';
     }
-    const tick = (d, anchor) => '<text x="' + x(+d).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + anchor + '">' + esc(t5(d)) + "</text>";
-    const v = (d) => '<line x1="' + x(+d).toFixed(1) + '" x2="' + x(+d).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+    const tick = (d) => '<text x="' + tx(+d).toFixed(1) + '" y="' + (AH + CH - 4) + '" text-anchor="middle">' + esc(t5(d)) + "</text>";
+    const v = (d) => '<line x1="' + tx(+d).toFixed(1) + '" x2="' + tx(+d).toFixed(1) + '" y1="' + AH + '" y2="' + (B + 8) + '"/>';
+    const r = pl.size * R;
+    art = { tx, y, dropAt, R, cx, cy };
     return (
-      '<figure class="ad-curve"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="The star\'s brightness: it drops by ' + num(depth, 1) + "% from " + esc(t5(o.tr.start)) + " to " + esc(t5(o.tr.end)) + '" data-no-i18n>' +
-      '<g class="ad-grid">' + v(o.tr.start) + v(o.tr.end) +
-      '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" class="is-base"/></g>' +
-      '<g class="ad-axis"><text x="' + (L - 8) + '" y="' + (y(0) + 4) + '" text-anchor="end">100%</text><text x="' + (L - 8) + '" y="' + (y(depth) + 4) + '" text-anchor="end">' + num(100 - depth, 1) + "%</text>" +
-      tick(o.vis.shootFrom, "start") + tick(o.tr.start, "middle") + tick(o.tr.end, "middle") + tick(o.vis.shootTo, "end") + "</g>" +
-      '<g class="ad-dots">' + dots + '</g><path class="ad-line" d="' + path + '"/></svg>' +
-      "<figcaption>Line: the brightness you should find. Dots: how your measurements would scatter, one every 5 min (simulated).</figcaption></figure>"
+      '<svg viewBox="0 0 ' + AW + " " + (AH + CH) + '" role="img" aria-label="' + esc(pl.name) + " in front of its star, and the star's brightness: it drops by " + num(depth, 1) + "% from " + esc(t5(tr.start)) + " to " + esc(t5(tr.end)) + '" data-no-i18n>' +
+      '<defs><radialGradient id="ax-star"><stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="' + starColour(pl.teff) + '"/><stop offset="1" stop-color="' + starColour(pl.teff, true) + '"/></radialGradient>' +
+      '<clipPath id="ax-sky"><rect width="' + AW + '" height="' + AH + '"/></clipPath></defs>' +
+      '<g clip-path="url(#ax-sky)"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + R.toFixed(1) + '" fill="url(#ax-star)"/>' +
+      '<circle class="ax-planet" data-planet cx="' + cx.toFixed(1) + '" cy="' + (cy - top).toFixed(1) + '" r="' + r.toFixed(1) + '"/></g>' +
+      '<g class="ax-grid">' + v(tr.start) + v(tr.end) + "</g>" +
+      '<g class="ax-text"><text x="' + APAD + '" y="' + (y(0) - 12).toFixed(1) + '">100%</text><text x="' + (cx).toFixed(1) + '" y="' + (Math.min(y(depth) + 18, B + 6)).toFixed(1) + '" text-anchor="middle">' + num(100 - depth, 1) + "%</text>" + tick(tr.start) + tick(tr.end) + "</g>" +
+      '<g class="ax-dots">' + dots + '</g><path class="ax-line" d="' + path + '"/>' +
+      '<line class="ax-mark" data-mark y1="' + (cy - top + r).toFixed(1) + '"/><circle class="ax-now" data-now-dot r="5"/></svg>'
     );
+  }
+
+  /** Move the planet and the point on the curve to one moment. */
+  function moveExo(t) {
+    const { pl, tr, vis } = exo;
+    exoAt = new Date(Math.max(+vis.shootFrom, Math.min(+vis.shootTo, +t)));
+    const x = art.tx(+exoAt).toFixed(1), y = art.y(art.dropAt(exoAt)).toFixed(1);
+    view.querySelector("[data-planet]").setAttribute("cx", x);
+    const mark = view.querySelector("[data-mark]"), dot = view.querySelector("[data-now-dot]");
+    mark.setAttribute("x1", x);
+    mark.setAttribute("x2", x);
+    mark.setAttribute("y2", y);
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", y);
+    const p = X.place(pl, tr, exoAt), before = +exoAt < +tr.mid;
+    const say =
+      p.covered <= 0 ? (before ? "The planet isn't in front yet: normal brightness." : "The planet has passed: normal brightness again.")
+      : p.covered < 0.99 ? (before ? "The planet starts to cover the star." : "The planet is leaving the star.")
+      : "The planet is in front: the star is " + num(pl.pct, 1) + "% dimmer.";
+    view.querySelector("[data-exo-time]").textContent = t5(exoAt);
+    view.querySelector("[data-exo-say]").textContent = say;
+    const sl = view.querySelector(".ax-slider");
+    sl.value = Math.round((+exoAt - +vis.shootFrom) / MIN);
+    sl.setAttribute("aria-valuetext", t5(exoAt));
+  }
+
+  /** Let the planet slide in once, so it's clear what the drawing shows. */
+  function playExo() {
+    cancelAnimationFrame(anim);
+    const { tr, vis } = exo, now = Date.now();
+    if (now >= +vis.shootFrom && now <= +vis.shootTo) return moveExo(new Date(now)); // it's happening
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) return moveExo(tr.mid);
+    const start = performance.now(), run = exo.key, len = 3200;
+    const step = (n) => {
+      if (tab !== "exoplanets" || !exo || exo.key !== run || !view.querySelector("[data-planet]")) return;
+      const f = Math.min(1, (n - start) / len), e = f * f * (3 - 2 * f);
+      moveExo(+vis.shootFrom + e * (+tr.mid - +vis.shootFrom));
+      if (f < 1) anim = requestAnimationFrame(step);
+    };
+    moveExo(vis.shootFrom);
+    anim = requestAnimationFrame(step);
   }
 
   const raText = (deg) => {
@@ -125,81 +192,123 @@
     return (deg < 0 ? "−" : "+") + Math.floor(a / 3600) + "° " + String(Math.floor((a % 3600) / 60)).padStart(2, "0") + "′ " + String(a % 60).padStart(2, "0") + "″";
   };
 
-  function exoMore(o) {
-    const { pl, tr, vis } = o, sc = scope(), mm = Math.round(sc.aperture || 50);
-    const fact = (k, v) => "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>";
+  function exoSide(o) {
+    const { pl, tr, vis } = o, mm = Math.round(scope().aperture || 50), tag = exoTag(o);
+    const fact = (k, v) => "<div><dt>" + k + "</dt><dd data-no-i18n>" + v + "</dd></div>";
+    const step = (d, title, note) => '<li><strong>' + esc(t5(d)) + "</strong><span>" + title + (note ? "<em>" + note + "</em>" : "") + "</span></li>";
     const why =
       o.rate.key === "good" ? "" :
-      o.rate.key === "try" ? "<p>On paper your " + mm + " mm lens collects enough light. ExoClock still recommends at least " + mmOf(Math.max(5, pl.inch)) + " mm, so treat this as an experiment.</p>" :
-      "<p>With " + mm + " mm the dip drowns in the noise, as the dots show. ExoClock recommends at least " + mmOf(Math.max(5, pl.inch)) + " mm for this one.</p>";
+      o.rate.key === "try" ? "Your lens is " + mm + " mm and experts recommend at least " + need(pl) + " mm. It can work, but don't count on it." :
+      "Your " + mm + " mm lens is too small for this one.";
     const tips = [
       "No filter, 10–20 s frames, and switch on saving every single frame: the stacked picture is useless here.",
-      "Keep the telescope on the star the whole time, from the first to the last minute.",
       pl.r < 8.5 ? "It's a bright star: check in the first frames that it isn't burnt out." : "",
       'Measure the frames with <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/how-to-contribute/" target="_blank" rel="noopener">EXOTIC</a> (NASA) or <a href="https://www.exoclock.space" target="_blank" rel="noopener">HOPS</a> (ExoClock). Both take amateur results.',
+      vis.kind === "short" ? "Only " + Math.min(vis.before, vis.after) + " min of normal starlight " + (vis.before < vis.after ? "before" : "after") + " the dip; an hour is better." : "",
+      pl.alert ? "ExoClock flags this planet: its times may have drifted." : "",
     ].filter(Boolean);
+    const home = window.Astronomy.Constellation(pl.ra / 15, pl.dec).name;
     return (
-      '<div class="ev-more ad-more">' + curve(o) +
-      '<div class="ev-text">' + why +
-      '<dl class="ad-facts">' +
-      fact("Shoot from", esc(t5(vis.shootFrom)) + " to " + esc(t5(vis.shootTo))) +
-      fact("Dip", esc(t5(tr.start)) + " to " + esc(t5(tr.end)) + " (" + sigmaText(tr.sigma) + ")") +
-      fact("Height", Math.round(vis.altStart) + "° → " + Math.round(vis.altMid) + "° → " + Math.round(vis.altEnd) + "°") +
+      '<p class="ax-night">' + esc(nightText(o)) + "</p>" +
+      '<h2 class="ax-name"><span data-no-i18n>' + esc(pl.name) + '</span> <span class="rating rating-' + tag[0] + '">' + tag[1] + "</span></h2>" +
+      (why ? '<p class="ax-why">' + why + "</p>" : "") +
+      '<ol class="ax-steps">' +
+      step(vis.shootFrom, "Start shooting", "Stay on this one star until the end") +
+      step(tr.start, "The star starts to dim") +
+      step(tr.end, "Back to normal") +
+      step(vis.shootTo, "Stop") + "</ol>" +
+      '<details class="ax-fold"><summary>Star position and settings</summary><dl class="ad-facts">' +
       fact("Star", esc(pl.star) + " · mag " + num(pl.v, 1)) +
+      fact("Constellation", esc(home)) +
       fact("Coordinates", raText(pl.ra) + "<br>" + decText(pl.dec)) +
-      "</dl>" +
-      (vis.kind === "short" ? "<p>Only " + Math.min(vis.before, vis.after) + " min of normal starlight " + (vis.before < vis.after ? "before" : "after") + " the dip; an hour is better.</p>" : "") +
-      (pl.alert ? "<p>ExoClock flags this planet: its times may have drifted.</p>" : "") +
-      '<ul class="ev-tips">' + tips.map((t) => "<li>" + t + "</li>").join("") + "</ul></div></div>"
+      fact("Height", Math.round(vis.altStart) + "° → " + Math.round(vis.altEnd) + "°") +
+      fact("Times can be off by", sigmaText(tr.sigma)) +
+      fact("Its year lasts", num(pl.p, 1) + (window.NA_LANG === "es" ? " días" : " days")) +
+      '</dl><ul class="ev-tips">' + tips.map((t) => "<li>" + t + "</li>").join("") + "</ul></details>"
     );
   }
 
-  function exoRow(o, withDate) {
-    const tag = exoTag(o), open = openKey === o.key;
+  function showExo(o, play) {
+    exo = o;
+    const { vis } = o, box = view.querySelector("[data-exo]");
+    box.innerHTML =
+      '<div class="ax-main"><div class="ax-art">' + exoArt(o) + "</div>" +
+      '<input type="range" class="ad-slider ax-slider" min="0" max="' + Math.round((+vis.shootTo - +vis.shootFrom) / MIN) + '" step="1" aria-label="Time of the night" />' +
+      '<div class="ad-ends"><span>' + esc(t5(vis.shootFrom)) + "</span><span>" + esc(t5(vis.shootTo)) + "</span></div>" +
+      '<p class="ax-say"><strong data-exo-time></strong> <span data-exo-say></span></p></div>' +
+      '<div class="ax-side">' + exoSide(o) + "</div>";
+    if (play) playExo();
+    else moveExo(o.tr.mid);
+    view.querySelectorAll("[data-key]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === o.key)));
+  }
+
+  function exoRow(o) {
+    const tag = exoTag(o);
     return (
-      '<li class="ev-item' + (open ? " is-open" : "") + '"><button type="button" class="ev ev-row" data-key="' + esc(o.key) + '" aria-expanded="' + open + '">' +
-      (withDate ? nightCell(o.tr.start)
-                : '<span class="ev-date ad-time"><strong>' + esc(t5(o.tr.start)) + "</strong></span>") +
+      '<li class="ev-item"><button type="button" class="ev ev-row" data-key="' + esc(o.key) + '" aria-pressed="' + !!(exo && exo.key === o.key) + '" title="Show it in the drawing">' + nightCell(o.tr.start) +
       '<span class="ev-main"><span class="ev-title" data-no-i18n>' + esc(o.pl.name) + '</span><span class="ev-meta">' +
       "Dims by " + num(o.pl.pct, 1) + "% · " + esc(t5(o.tr.start)) + "–" + esc(t5(o.tr.end)) + " · " + Math.round(o.vis.altMid) + "° high" + "</span></span>" +
-      '<span class="rating rating-' + tag[0] + '">' + tag[1] + "</span></button>" + (open ? exoMore(o) : "") + "</li>"
+      '<span class="rating rating-' + tag[0] + '">' + tag[1] + "</span></button></li>"
     );
+  }
+
+  /** The next transits with these planets, looking a few days ahead at a time (up to a year). */
+  function searchExo(planets, ok, max, done) {
+    const id = job, [from] = nightRange(), step = planets.length > 40 ? 4 : 30, out = [];
+    let d = 0;
+    const more = () => {
+      if (id !== job) return;
+      watchable(planets, new Date(+from + d * DAY), new Date(+from + Math.min(366, d + step) * DAY)).forEach((o) => {
+        if (ok(o) && !out.some((q) => q.key === o.key)) out.push(o);
+      });
+      d += step;
+      if (out.length < max && d < 366) return setTimeout(more, 0);
+      done(out.slice(0, max));
+    };
+    more();
   }
 
   function drawExo() {
-    const id = ++job, st = S.get(), sc = scope(), [from, to] = nightRange();
-    const night = watchable(X.PLANETS, from, to);
-    const rank = { good: 0, try: 1, no: 2 };
-    const can = night.filter((o) => o.rate.key !== "no");
-    const shown = (mine ? can : night).sort((a, b) => rank[a.rate.key] - rank[b.rate.key] || b.rate.snr - a.rate.snr);
-    const name = P.scopeShort(sc);
+    const id = ++job;
+    cancelAnimationFrame(anim);
+    exo = null;
+    exoNext = [];
+    exoBig = [];
+    const sc = scope(), name = P.scopeShort(sc);
     view.innerHTML =
-      '<p class="ad-lead">When a planet passes in front of its star, the star dims by 1–3% for a few hours. Measure it and you\'ve caught a planet around another sun.</p>' +
-      '<section class="ad-section"><div class="ad-head"><h2 class="section-title">' + nightTitle() + '</h2><div class="chip-row" role="group" aria-label="Which telescope">' +
-      '<button type="button" class="chip-btn" data-mine="1" aria-pressed="' + mine + '">My telescope</button><button type="button" class="chip-btn" data-mine="0" aria-pressed="' + !mine + '">Any telescope</button></div></div>' +
-      (shown.length ? '<ol class="ev-list">' + shown.map((o) => exoRow(o)).join("") + "</ol>"
-        : '<div class="state-box"><p>' + (night.length ? (isTonight() ? "None tonight for your " : "None that night for your ") + esc(name) + " (" + Math.round(sc.aperture) + " mm). " + (night.length === 1 ? "One needs" : night.length + " need") + " a bigger telescope." : "No complete transit while it's dark.") + "</p></div>") +
-      "</section>" +
-      '<section class="ad-section"><h2 class="section-title">' + "Next for your " + esc(name) + '</h2><div data-next><span class="skeleton" style="height:160px"></span></div></section>';
-    const box = view.querySelector("[data-next]");
-    // The rest of the year, only for planets this telescope can try
-    setTimeout(() => {
-      if (id !== job) return;
-      const cand = X.PLANETS.filter((p) => X.rate(p, sc, 75).key !== "no");
-      let list = [];
-      for (let d = 0; d < 365 && list.length < 10; d += 30)
-        list = list.concat(watchable(cand, new Date(+to + d * DAY), new Date(+to + Math.min(365, d + 30) * DAY)).filter((o) => o.rate.key !== "no").sort((a, b) => a.tr.start - b.tr.start));
-      nextList = list.slice(0, 10);
-      const paint = () =>
-        (box.innerHTML = nextList.length
-          ? '<ol class="ev-list">' + withMonths(nextList, (o) => eveningOf(o.tr.start), (o) => exoRow(o, true)) + "</ol>"
-          : '<div class="state-box"><p>No exoplanet is within reach of a ' + Math.round(sc.aperture) + " mm lens from here. The brightest ones need about " + (sc.aperture < 50 ? 50 : 130) + " mm.</p></div>");
-      paint();
-      repaintNext = paint;
-    }, 30);
-    lists = shown;
+      '<p class="ad-lead">These planets are too far away to see. But when one passes in front of its star, the star gets a little dimmer for a few hours, and you can measure that.</p>' +
+      '<div class="ad-scene ax" data-exo><span class="skeleton" style="height:360px"></span></div>' +
+      '<p class="ev-source">Star and planet to scale. In your telescope the star is only a dot: you see it dim, not the planet. Small dots: what your measurements could look like (simulated).</p>' +
+      '<section class="ad-section"><h2 class="section-title" data-exo-title>' + "Next for your " + esc(name) + "</h2><div data-exo-next></div></section>" +
+      '<details class="obs-fold ax-big" data-exo-big><summary><span class="obs-fold-title">With a bigger telescope</span><span class="obs-fold-value">' + nightTitle() + '</span>' + CHEV + '</summary><div class="obs-fold-body"></div></details>';
+    // What this telescope manages best: planets within reach, or else the difficult ones
+    const by = (key) => X.PLANETS.filter((p) => X.rate(p, sc, 75).key === key);
+    const show = (list, easiest) => {
+      const box = view.querySelector("[data-exo-next]");
+      if (!list.length) {
+        view.querySelector("[data-exo]").innerHTML = '<div class="state-box"><p>No planet can be followed from here this year.</p></div>';
+        view.querySelector(".ad-section").hidden = true;
+        return;
+      }
+      exoNext = list;
+      if (easiest) view.querySelector("[data-exo-title]").textContent = "The easiest one from here";
+      showExo(list[0], true);
+      box.innerHTML = '<ol class="ev-list">' + withMonths(list, (o) => eveningOf(o.tr.start), exoRow) + "</ol>";
+    };
+    const good = by("good"), hard = by("try");
+    const tryHard = () => searchExo(hard, (o) => o.rate.key !== "no", 8, (l) => (l.length ? show(l) : easiest()));
+    // Nothing for this lens: still show how it works with the easiest planet there is
+    const climbs = (p) => 90 - Math.abs(S.get().lat - p.dec) >= X.MIN_ALT + 10; // gets high enough from this latitude
+    const easiest = () => searchExo(X.PLANETS.filter(climbs).sort((a, b) => X.snr(b, sc, 60) - X.snr(a, sc, 60)).slice(0, 5), () => true, 3, (l) => show(l, true));
+    setTimeout(() => id === job && (good.length ? searchExo(good, (o) => o.rate.key === "good", 8, (l) => (l.length ? show(l) : tryHard())) : tryHard()), 30);
   }
-  let lists = [], nextList = [], repaintNext = null;
+
+  function drawBig() {
+    const box = view.querySelector("[data-exo-big] .obs-fold-body"), [from, to] = nightRange();
+    exoBig = watchable(X.PLANETS, from, to).filter((o) => o.rate.key === "no").sort((a, b) => a.pl.inch - b.pl.inch || a.tr.start - b.tr.start).slice(0, 12);
+    box.innerHTML = exoBig.length ? '<ol class="ev-list">' + exoBig.map(exoRow).join("") + "</ol>" : '<div class="state-box"><p>No complete transit while it\'s dark.</p></div>';
+  }
+  const CHEV = '<svg class="obs-fold-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
   /** Month headings between rows. */
   function withMonths(items, dateOf, row) {
@@ -443,7 +552,7 @@
     "<h3>Exoplanets</h3>" +
     '<p>Times and depths come from <a href="https://www.exoclock.space" target="_blank" rel="noopener">ExoClock</a>, the catalogue behind ESA\'s Ariel mission, updated here every week (last: ' + esc(X.DATA.updated || "") + "). Planets whose time could be off by more than 10 minutes are left out.</p>" +
     '<p>Checked on 22 December 2026: 910 transits against <a href="https://astro.swarthmore.edu/transits/" target="_blank" rel="noopener">Swarthmore\'s Transit Finder</a>, every one within a minute.</p>' +
-    '<p>"Within reach" and "Experimental" use <a href="https://arxiv.org/abs/2012.07478" target="_blank" rel="noopener">ExoClock\'s formula</a>, made stricter for colour cameras and small lenses. That part is an estimate: wind, haze or a badly focused star can still hide the dip.</p>' +
+    '<p>"Within reach" and "Difficult" use <a href="https://arxiv.org/abs/2012.07478" target="_blank" rel="noopener">ExoClock\'s formula</a>, made stricter for colour cameras and small lenses. That part is an estimate: wind, haze or a badly focused star can still hide the dip.</p>' +
     "<h3>Moons</h3>" +
     '<p>Jupiter\'s moons come from <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>, Saturn\'s from <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA\'s JPL Horizons</a>. Checked against JPL on 22 December 2026: positions within about 1″ for Jupiter and 0.3″ for Saturn over a year, and the middles of 59 Jupiter events within a minute.</p>' +
     "<p>A time is when the middle of the moon or shadow crosses the edge. A moon takes 2 to 10 minutes to cross it completely.</p>" +
@@ -470,7 +579,6 @@
     if (!b || b.dataset.tab === tab) return;
     tab = b.dataset.tab;
     when = null;
-    openKey = null;
     history.replaceState(null, "", "#" + tab);
     draw();
   });
@@ -484,19 +592,10 @@
   });
 
   view.addEventListener("click", (e) => {
-    const m = e.target.closest("[data-mine]");
-    if (m) {
-      mine = m.dataset.mine === "1";
-      return drawExo();
-    }
     const k = e.target.closest("[data-key]");
     if (k) {
-      openKey = openKey === k.dataset.key ? null : k.dataset.key;
-      const ol = view.querySelector(".ad-section .ev-list");
-      if (lists.length && ol && !ol.closest("[data-next]")) ol.innerHTML = lists.map((o) => exoRow(o)).join("");
-      if (repaintNext && nextList.length) repaintNext();
-      const again = view.querySelector('[data-key="' + (window.CSS ? CSS.escape(k.dataset.key) : k.dataset.key) + '"]');
-      if (again) again.focus({ preventScroll: true });
+      showExo(exoNext.concat(exoBig).find((o) => o.key === k.dataset.key), true);
+      view.querySelector(".ad-scene").scrollIntoView({ block: "start", behavior: "smooth" });
       return;
     }
     if (e.target.closest("[data-now]")) return setTime(new Date());
@@ -511,6 +610,7 @@
       view.querySelector(".ad-scene").scrollIntoView({ block: "start", behavior: "smooth" });
     }
   });
+  view.addEventListener("toggle", (e) => { if (e.target.matches("[data-exo-big]") && e.target.open && !exoBig.length) drawBig(); }, true);
   function setTime(t) {
     when = new Date(Math.max(+range[0], Math.min(+range[1], +t)));
     const sl = view.querySelector(".ad-slider");
@@ -519,6 +619,10 @@
   }
   view.addEventListener("input", (e) => {
     if (!e.target.classList.contains("ad-slider")) return;
+    if (tab === "exoplanets") {
+      cancelAnimationFrame(anim);
+      return moveExo(+exo.vis.shootFrom + +e.target.value * MIN);
+    }
     when = new Date(+range[0] + +e.target.value * MIN);
     drawScene(tab);
   });

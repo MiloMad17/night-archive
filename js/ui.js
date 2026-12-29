@@ -89,6 +89,7 @@
     { id: "home", href: "index.html", label: "Tonight" },
     { id: "targets", href: "targets.html", label: "Targets" },
     { id: "weather", href: "weather.html", label: "Weather" },
+    { id: "darkskies", href: "dark-skies.html", label: "Dark skies" },
     { id: "events", href: "events.html", label: "Events" },
     { id: "exposure", href: "exposure.html", label: "Exposure" },
     { id: "observatory", href: "observatory.html", label: "Observatory" },
@@ -194,7 +195,7 @@
       '<nav class="footer-nav" aria-label="Footer">' + NAV.map((n) => '<a href="' + n.href + '">' + n.label + "</a>").join("") + '<a href="#settings" data-settings-open>Settings</a></nav>' +
       '<p class="footer-credit">Photos: Wikimedia Commons · Text: Wikipedia (CC BY-SA) · Distances: Wikidata · Weather: Open-Meteo · Fonts: Funnel (OFL)</p>' +
       '<details class="footer-privacy"><summary>Privacy</summary><p>No account, no cookies, no tracking. Your settings stay in this browser and never leave it. ' +
-      "The weather service (Open-Meteo) gets your location rounded to about 1 km. The map in Observatory loads tiles from OpenStreetMap, " +
+      "The weather service (Open-Meteo) gets your location rounded to about 1 km. The maps load tiles from OpenStreetMap, " +
       "the sky brightness of a place comes from the Light Pollution Atlas (GitHub), " +
       "and the framing view loads sky images from the CDS (Strasbourg). Fonts and photos come from this site.</p></details>" +
       "</div>";

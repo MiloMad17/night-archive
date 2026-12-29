@@ -26,7 +26,7 @@ if SITE_URL and not SITE_URL.endswith("/"):
     SITE_URL += "/"
 
 # Public pages (gallery/routines/tonight/style-lab are private and gitignored).
-PAGES = ["index.html", "targets.html", "weather.html", "universe.html", "events.html", "exposure.html",
+PAGES = ["index.html", "targets.html", "weather.html", "dark-skies.html", "universe.html", "events.html", "exposure.html",
          "observatory.html", "advanced.html", "about.html", "404.html"]
 PAGES = [p for p in PAGES if os.path.exists(p)]
 DEFAULT_OG = "images/og/night-archive.jpg"
