@@ -10,6 +10,38 @@
   const SCOPES = window.NIGHT_ARCHIVE_TELESCOPES || [];
   const TYPE_LABELS = window.NIGHT_ARCHIVE_TYPE_LABELS || {};
 
+  /*
+   * Objects from the whole catalogue (js/catalogue.js) that you opened: kept in this browser, so plans,
+   * projects and links to them keep working. extra: true keeps them out of the rankings and counts.
+   */
+  const EXTRA_KEY = "nightArchive.extra";
+  const EXTRA_MAX = 200;
+  const known = (id) => TARGETS.some((t) => t.id === id);
+  const goodExtra = (t) => !!(t && /^[a-z0-9-]{3,24}$/.test(t.id) && typeof t.name === "string" && typeof t.code === "string" && TYPE_LABELS[t.type] &&
+    isFinite(t.ra) && isFinite(t.dec) && Array.isArray(t.size) && t.size.length === 2 && t.size.every((x) => isFinite(x) && x >= 0) && (t.mag == null || isFinite(t.mag)));
+  function readExtras() {
+    try {
+      const v = JSON.parse(localStorage.getItem(EXTRA_KEY));
+      return Array.isArray(v) ? v.filter(goodExtra) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  readExtras().forEach((t) => known(t.id) || TARGETS.push(Object.assign({}, t, { extra: true })));
+
+  /** Use an object from the catalogue like a normal target. True when it was saved for next time too. */
+  function addExtra(t) {
+    if (!goodExtra(t)) return false;
+    if (!known(t.id)) TARGETS.push(Object.assign({}, t, { extra: true }));
+    try {
+      const list = readExtras().filter((x) => x.id !== t.id && !TARGETS.some((y) => y.id === x.id && !y.extra));
+      localStorage.setItem(EXTRA_KEY, JSON.stringify(list.concat(t).slice(-EXTRA_MAX)));
+      return readExtras().some((x) => x.id === t.id);
+    } catch (e) {
+      return false;
+    }
+  }
+
   const STEP_MIN = 10; // sample the night every 10 minutes
   const MIN_ALT = 30; // "good altitude" threshold in degrees
 
@@ -152,6 +184,7 @@
 
   function capability(t, scope) {
     if (t.solar) return { key: "easy", label: "", why: "" };
+    if (!t.size[0]) return { key: "hard", reason: "unknown", label: "Size not known", why: "The catalogue doesn't say how big it is, so I can't tell how it fits your " + scopeShort(scope) + "." };
     const scale = (206.265 * (scope.pixel || 2.9)) / scope.focal; // arcsec per pixel
     const px = Math.round((t.size[0] * 60) / scale);
     const fov = scopeFov(scope);
@@ -247,6 +280,7 @@
   function frameFit(size, fov) {
     const L = size[0];
     const S = size[1];
+    if (!L) return { key: "small", label: "Size not known", detail: "", fits: true };
     if (L > fov.w || S > fov.h) {
       const panels = Math.ceil(L / (fov.w * 0.85)) * Math.ceil(S / (fov.h * 0.85));
       return { key: "mosaic", label: "Needs a mosaic", detail: "about " + panels + " panels", panels, fits: false };
@@ -340,6 +374,7 @@
   }
 
   window.Planner = {
+    addExtra,
     STEP_MIN,
     MIN_ALT,
     FILTER_FRIENDLY,

@@ -687,8 +687,50 @@
 
   /* ---------- Cards ---------- */
 
+  /**
+   * Objects from the whole catalogue have no photo here: a cutout of the DSS2 colour sky survey,
+   * from CDS Strasbourg, wide enough that a small object doesn't look bigger or sharper than it is.
+   */
+  function surveyFov(t) {
+    return Math.max(0.25, Math.min(6, (t.size[0] / 60) * 1.7));
+  }
+  function surveyUrl(t, w) {
+    return "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&projection=TAN&coordsys=icrs&format=jpg&width=" + w + "&height=" + Math.round(w * 0.75) +
+      "&fov=" + surveyFov(t).toFixed(3) + "&ra=" + (t.ra * 15).toFixed(4) + "&dec=" + t.dec.toFixed(4);
+  }
+  /** Where the survey picture comes from, for the credit line. */
+  function surveyCredit(t) {
+    const deg = (t.ra * 15).toFixed(4) + (t.dec < 0 ? " " : " +") + t.dec.toFixed(4);
+    return { author: "DSS2, CDS Strasbourg", source: "https://aladin.cds.unistra.fr/AladinLite/?target=" + encodeURIComponent(deg) + "&fov=" + surveyFov(t).toFixed(2) + "&survey=CDS%2FP%2FDSS2%2Fcolor" };
+  }
+  // No internet, or the survey is down: the quiet placeholder takes its place
+  document.addEventListener("error", (e) => {
+    const im = e.target;
+    const t = im && im.dataset && im.dataset.survey && P.TARGETS.concat(surveyShown).find((x) => x.id === im.dataset.survey);
+    if (t) im.outerHTML = placeholder(t, im.className, "NO PICTURE");
+  }, true);
+  const surveyShown = []; // found by a search but not opened yet: not in P.TARGETS
+
+  function placeholder(t, cls, line) {
+    const code = t.code.split(" · ")[0];
+    return (
+      '<svg class="solar-art photo-pending ' + (cls || "") + '" viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(t.name) + (line ? ", " + line.toLowerCase() : "") + '">' +
+      '<rect width="100" height="75" fill="#07070a"/>' +
+      '<circle cx="22" cy="18" r=".5" fill="#fff" opacity=".5"/><circle cx="78" cy="14" r=".4" fill="#fff" opacity=".4"/><circle cx="64" cy="58" r=".5" fill="#fff" opacity=".45"/><circle cx="14" cy="55" r=".35" fill="#fff" opacity=".35"/><circle cx="88" cy="46" r=".45" fill="#fff" opacity=".4"/>' +
+      '<text x="50" y="' + (line ? 38 : 43) + '" text-anchor="middle" fill="#ffffff" font-family="Funnel Display, Funnel Sans, sans-serif" font-size="' + (line ? 9 : Math.min(16, 112 / code.length).toFixed(1)) + '">' + esc(code) + "</text>" +
+      (line ? '<text x="50" y="47" text-anchor="middle" fill="#71717a" font-family="Inter, sans-serif" font-size="3.6" letter-spacing=".3">' + line + "</text>" : "") + "</svg>"
+    );
+  }
+
   function photo(t, cls, sizes) {
     if (t.solar && window.NASolarDraw) return window.NASolarDraw.svg(t, cls);
+    if (t.extra) {
+      const big = cls === "detail-photo";
+      // small thumbnails in a list: no request to the survey for each one
+      if (!big && parseInt(sizes, 10) < 100) return placeholder(t, cls);
+      if (!surveyShown.some((x) => x.id === t.id)) surveyShown.push(t);
+      return '<img class="' + (cls || "") + '" data-survey="' + t.id + '" src="' + surveyUrl(t, big ? 1200 : 640) + '" alt="Sky survey picture of ' + esc(t.name) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" />';
+    }
     if (t.members && !CREDITS[t.id]) {
       // A combined field: the members' photos side by side
       // members that share one photo (same source) show it once
@@ -713,14 +755,7 @@
       );
     }
     if (t.nophoto) {
-      // Photo not downloaded yet: a quiet placeholder with the catalogue code
-      return (
-        '<svg class="solar-art photo-pending ' + (cls || "") + '" viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(t.name) + ', photo coming soon">' +
-        '<rect width="100" height="75" fill="#07070a"/>' +
-        '<circle cx="22" cy="18" r=".5" fill="#fff" opacity=".5"/><circle cx="78" cy="14" r=".4" fill="#fff" opacity=".4"/><circle cx="64" cy="58" r=".5" fill="#fff" opacity=".45"/><circle cx="14" cy="55" r=".35" fill="#fff" opacity=".35"/><circle cx="88" cy="46" r=".45" fill="#fff" opacity=".4"/>' +
-        '<text x="50" y="38" text-anchor="middle" fill="#ffffff" font-family="Funnel Display, Funnel Sans, sans-serif" font-size="9">' + esc(t.code.split(" · ")[0]) + "</text>" +
-        '<text x="50" y="47" text-anchor="middle" fill="#71717a" font-family="Inter, sans-serif" font-size="3.6" letter-spacing=".3">PHOTO COMING SOON</text></svg>'
-      );
+      return placeholder(t, cls, "PHOTO COMING SOON"); // not downloaded yet
     }
     // The big detail photo keeps the full JPEG (it can be zoomed). Everywhere else a smaller JPEG
     // copy (images/cards, 640/960 px, made by scripts/make-cards.sh) is used.
@@ -854,5 +889,5 @@
   footer();
   app();
 
-  window.NAUI = { appearance, setAppearance, setRed, openSettings, esc, fmtTime, fmtHours, fmtAngle, fmtNight, ICON, moonIcon, toast, popover, select, settingsBar, card, photo, ratingChip, visibility, framing, RATING_LABEL };
+  window.NAUI = { appearance, setAppearance, setRed, openSettings, esc, fmtTime, fmtHours, fmtAngle, fmtNight, ICON, moonIcon, toast, popover, select, settingsBar, card, photo, surveyUrl, surveyCredit, ratingChip, visibility, framing, RATING_LABEL };
 })();

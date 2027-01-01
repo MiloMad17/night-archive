@@ -13,7 +13,7 @@
  *
  * VERSION and SHELL are written by scripts/build.py: run it after every change.
  */
-const VERSION = "na-b2b026fc30";
+const VERSION = "na-503e5be372";
 const SHELL_CACHE = VERSION + "-shell";
 const MEDIA_CACHE = "na-media-2"; // photos; the old "na-media" (never refreshed) is dropped on activate
 
@@ -30,6 +30,7 @@ const SHELL = [
   "js/plan-ui.js", "js/page-observatory.js", "data/exoplanets.js", "data/saturn-moons.js", "js/exo.js", "js/moons.js",
   "js/page-advanced.js", "js/page-about.js", "manifest.webmanifest", "icons/favicon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "fonts/funnel-display-latin.woff2", "fonts/funnel-sans-latin.woff2", "fonts/funnel-display-latin-ext.woff2", "fonts/funnel-sans-latin-ext.woff2", "data/target-info.js", "js/settings-ui.js",
+  "data/catalogue.js", "js/catalogue.js",
 ];
 
 self.addEventListener("install", (e) => {

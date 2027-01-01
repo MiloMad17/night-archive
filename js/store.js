@@ -128,24 +128,40 @@
     );
   }
 
+  function evaluate(t, night, scope, fov) {
+    const r = P.evaluateTarget(t, night, settings.lat, settings.lon, fov);
+    // what this telescope can really capture: the impossible ones sink in the ranking
+    r.cap = P.capability ? P.capability(t, scope) : { key: "easy" };
+    if (r.cap.key === "hard") r.score *= r.cap.reason === "small" ? 0.55 : 0.8; // a speck in the frame ranks well below a good fit
+    if (r.cap.key === "no") r.score *= 0.35;
+    if (t.lesser) r.score *= 0.9; // equally high up, the famous one goes first (the rating stays as it is)
+    return r;
+  }
+
+  /** Tonight's result for an object of the whole catalogue (js/catalogue.js), which isn't in the list. */
+  function rate(t) {
+    const s = sky();
+    if (s.night.level === "none") return null;
+    return s.byId[t.id] || (s.byId[t.id] = evaluate(t, s.night, s.scope, s.fov));
+  }
+
+  /** Objects from the catalogue that you opened: found by id (plans, projects, links), never ranked. */
+  function withExtras(v) {
+    if (v.night.level !== "none") P.TARGETS.forEach((t) => t.extra && !v.byId[t.id] && (v.byId[t.id] = evaluate(t, v.night, v.scope, v.fov)));
+    return v;
+  }
+
   /** Everything a page needs for tonight, computed once per setting change. */
   function sky() {
     const scope = P.SCOPES.find((x) => x.id === settings.scope) || P.SCOPES[0];
     const key = [date, settings.lat, settings.lon, settings.scope, settings.skyDark, scope.aperture, scope.focal, scope.sensorW, window.NAObs ? window.NAObs.sig() : "", C.id()].join("|");
-    if (cache.key === key) return cache.value;
+    if (cache.key === key) return withExtras(cache.value);
     const fov = P.scopeFov(scope);
     const night = P.computeNight(date, settings.lat, settings.lon);
     const results =
       night.level === "none"
         ? []
-        : P.TARGETS.map((t) => {
-            const r = P.evaluateTarget(t, night, settings.lat, settings.lon, fov);
-            // what this telescope can really capture: the impossible ones sink in the ranking
-            r.cap = P.capability ? P.capability(t, scope) : { key: "easy" };
-            if (r.cap.key === "hard") r.score *= r.cap.reason === "small" ? 0.55 : 0.8; // a speck in the frame ranks well below a good fit
-            if (r.cap.key === "no") r.score *= 0.35;
-            return r;
-          }).sort((a, b) => b.score - a.score);
+        : P.TARGETS.filter((t) => !t.extra).map((t) => evaluate(t, night, scope, fov)).sort((a, b) => b.score - a.score);
     // Sun, Moon and planets (solar.js): kept apart from the deep-sky list
     const solar = window.NASolar ? window.NASolar.evaluate(night, settings.lat, settings.lon, fov, date).sort((a, b) => b.score - a.score) : [];
     const value = {
@@ -155,9 +171,9 @@
       solarById: Object.fromEntries(solar.map((r) => [r.target.id, r])),
     };
     cache = { key, value };
-    return value;
+    return withExtras(value);
   }
 
   findZone();
-  window.NAStore = { get, set, sky, todayStr, toDateStr, zoneUnsure: () => zoneUnsure };
+  window.NAStore = { get, set, sky, rate, todayStr, toDateStr, zoneUnsure: () => zoneUnsure };
 })();

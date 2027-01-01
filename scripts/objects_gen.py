@@ -90,8 +90,8 @@ def page(t, d):
     text = ""
     if extract:
         text = '<p class="obj-text">%s</p>' % e(extract)
-        if info.get("url"):
-            text += '<p class="obj-source"><a href="%s" target="_blank" rel="noopener">Read more on Wikipedia</a> · text CC BY-SA 4.0</p>' % e(info["url"])
+        if info.get("wiki"):
+            text += '<p class="obj-source"><a href="%s" target="_blank" rel="noopener">Read more on Wikipedia</a> · text CC BY-SA 4.0</p>' % e(info["wiki"])
     og_image = "images/photos/%s.jpg" % pid if pid and not t.get("nophoto") else "images/og/night-archive.jpg"
     body = """<!DOCTYPE html>
 <html lang="en">
@@ -115,7 +115,7 @@ def page(t, d):
       <div class="wrap obj">
         <p class="eyebrow"><a href="targets.html">Targets</a> · {type}</p>
         <h1 class="obj-title">{name}</h1>
-        <p class="obj-actions"><a class="btn btn-primary" href="targets.html#t={id}">Plan it for tonight</a> <a class="btn btn-ghost" href="universe.html#{id}">How far is it?</a></p>
+        <p class="obj-actions"><a class="btn btn-primary" href="targets.html#t={id}">Plan it for tonight</a>{far}</p>
         {photo}
         {text}
         <dl class="obj-facts">{facts}</dl>
@@ -135,6 +135,8 @@ def page(t, d):
   </body>
 </html>
 """.format(title=e(title), desc=e(desc), type=e(type_label), name=e(t["name"]), id=tid, photo=photo, text=text,
+           # the Coathanger, Kemble's Cascade and M73 are stars at different distances
+           far='' if not ly and not t.get("members") else ' <a class="btn btn-ghost" href="universe.html#%s">How far is it?</a>' % tid,
            facts="".join("<div><dt>%s</dt><dd>%s</dd></div>" % (e(k), e(v)) for k, v in facts))
     return body, {"title": title + " · Night Archive", "desc": desc, "og": og_image, "og_size": None}
 

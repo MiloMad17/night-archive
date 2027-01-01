@@ -191,6 +191,7 @@ window.NIGHT_ARCHIVE_I18N_ES = {
   "No account and no cookies. Your settings, plans and projects never leave this device.": "Sin cuenta ni cookies. Tus ajustes, planes y proyectos nunca salen de este dispositivo.",
   "Move your projects to another device with a backup file.": "Pasa tus proyectos a otro dispositivo con un archivo de copia.",
   "Walls, trees or roofs that hide part of your sky.": "Paredes, árboles o tejados que tapan parte de tu cielo.",
+  "Searching the whole catalogue…": "Buscando en todo el catálogo…", "Size not known": "Tamaño desconocido", "Not known": "Desconocido", "The catalogue doesn't say how big it is.": "El catálogo no dice su tamaño.",
   "Find a target: M42, Orion, Andromeda, NGC 7000…": "Busca un objetivo: M42, Orión, Andrómeda, NGC 7000…", "Find a target": "Buscar un objetivo",
   "filters are paused while you search": "los filtros se pausan mientras buscas",
   "Indoors, keep it in its closed case for 1–2 h": "En casa, déjalo en su funda cerrada 1–2 h", "Never wipe ice off the lens: let it thaw in the case": "Nunca frotes el hielo de la lente: deja que se derrita en la funda",
@@ -462,6 +463,21 @@ window.NIGHT_ARCHIVE_I18N_ES = {
 
 /* Patterns for text with numbers in it */
 window.NIGHT_ARCHIVE_I18N_ES_RULES = [
+  // the whole catalogue (js/catalogue.js)
+  [/^Nothing found for “(.+)”\. Try a number like M42 or NGC 2343, or a name like Orion\.$/g, "No hay nada para «$1». Prueba con un número como M42 o NGC 2343, o un nombre como Orion."],
+  [/^“(.+)” is not in the main list, and the whole catalogue needs an internet connection\.$/g, "«$1» no está en la lista principal, y el catálogo completo necesita conexión a internet."],
+  [/^(.+) is a single star, so there is nothing to photograph\.$/g, "$1 es una sola estrella, así que no hay nada que fotografiar."],
+  [/^(.+) is just two or more stars close together, so there is little to photograph\.$/g, "$1 son solo dos o más estrellas juntas, así que hay poco que fotografiar."],
+  [/^(.+) is a mistake in the old catalogue: there is nothing at that place\.$/g, "$1 es un error del catálogo antiguo: en ese sitio no hay nada."],
+  [/^(.+) is not a nebula, a cluster or a galaxy\.$/g, "$1 no es una nebulosa, ni un cúmulo, ni una galaxia."],
+  [/^(.+) is (an? [a-z ]+?)(?: in the constellation (.+?))?\. The picture comes from a sky survey: it shows where it is, not what your telescope will get\.$/g, (m, n, k, c) =>
+    n + " es " + ({ "an emission nebula": "una nebulosa de emisión", "a reflection nebula": "una nebulosa de reflexión", "a supernova remnant": "un resto de supernova", "a planetary nebula": "una nebulosa planetaria",
+      "a galaxy": "una galaxia", "an open star cluster": "un cúmulo abierto de estrellas", "a globular star cluster": "un cúmulo globular de estrellas" }[k] || k) +
+    (c ? " en la constelación de " + c : "") + ". La imagen viene de un mapa del cielo: muestra dónde está, no lo que sacará tu telescopio."],
+  [/ · The catalogue doesn't say how big it is, so I can't tell how it fits your (.+)\.$/g, " · El catálogo no dice su tamaño, así que no sé cómo encaja en tu $1."],
+  [/^Sky survey picture of (.+)$/g, "Imagen del mapa del cielo de $1"],
+  [/^Sky survey: (.+)$/g, "Mapa del cielo: $1"],
+  [/^about mag /g, "mag aprox. "],
   [/^(.+) settings$/g, "Ajustes para $1"],
   [/^(.+) battery lasts$/g, "La batería del $1 dura"],
   [/^Battery lasts$/g, "La batería dura"],

@@ -34,7 +34,7 @@
     const f = P.scopeFov(sc);
     const scale = (206.265 * (sc.pixel || 2.9)) / sc.focal;
     const counts = { easy: 0, hard: 0, no: 0 };
-    P.TARGETS.forEach((t) => counts[P.capability(t, sc).key]++);
+    P.TARGETS.forEach((t) => t.extra || counts[P.capability(t, sc).key]++);
     const maxUntracked = Math.max(0.5, Math.round((500 / sc.focal) * 10) / 10);
     const frameTxt = sc.smart
       ? sc.maxExp ? "up to " + (sc.maxExp >= 60 ? sc.maxExp / 60 + " min" : sc.maxExp + " s") : "chosen by the app"
@@ -44,7 +44,7 @@
       '<div class="tel-stat"><span class="label">Field of view</span><strong>' + U.fmtAngle(f.w) + " × " + U.fmtAngle(f.h) + "</strong><em>The Moon is 30′ wide</em></div>" +
       '<div class="tel-stat"><span class="label">Detail</span><strong>' + scale.toFixed(1) + "″ per pixel</strong><em>" + (scale < 1.5 ? "fine: small targets OK" : scale < 3 ? "medium" : "wide-field: big targets") + "</em></div>" +
       '<div class="tel-stat"><span class="label">One frame</span><strong>' + frameTxt + "</strong><em>f/" + (sc.focal / sc.aperture).toFixed(1) + ", " + sc.aperture + " mm</em></div>" +
-      '<div class="tel-stat"><span class="label">Of the ' + P.TARGETS.length + " targets</span><strong>" + counts.easy + " suit it</strong><em>" + counts.hard + " challenging · " + counts.no + " too small or faint</em></div>" +
+      '<div class="tel-stat"><span class="label">Of the ' + P.TARGETS.filter((t) => !t.extra).length + " targets</span><strong>" + counts.easy + " suit it</strong><em>" + counts.hard + " challenging · " + counts.no + " too small or faint</em></div>" +
       "</div>"
     );
   }

@@ -30,7 +30,7 @@
 
     <link rel="stylesheet" href="css/fonts.css?v=e7d17da3" />
     <link rel="stylesheet" href="css/app.css?v=420df962" />
-    <link rel="stylesheet" href="css/mono.css?v=6eb9b005" />
+    <link rel="stylesheet" href="css/mono.css?v=22a033b4" />
   </head>
   <body>
     <header data-site-header data-page="about"></header>
@@ -58,7 +58,8 @@
             Everything is calculated in your browser: when the sky gets dark, where the Moon is, and how high each
             target climbs during the night. Targets score higher when they stay above 30° for longer, climb higher,
             and sit far from a bright Moon. Your settings stay on your device; the Weather page sends your location,
-            rounded to about 1 km, to Open-Meteo for the forecast.
+            rounded to about 1 km, to Open-Meteo for the forecast. Objects outside the main list show a picture from
+            the sky survey of CDS Strasbourg, which then sees which part of the sky you looked up.
           </p>
 
           <h2 id="credits">Photo credits</h2>
@@ -71,24 +72,30 @@
             <summary>Show all photo credits</summary>
             <ul class="credits-list" id="credits-list"></ul>
           </details>
+          <p>
+            Positions, sizes and brightness: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a>
+            by Mattia Verga (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>),
+            with star cluster and nebula sizes from NGC 2000.0, Dias and Sharpless through <a href="https://vizier.cds.unistra.fr" target="_blank" rel="noopener">VizieR</a>.
+            Sky survey pictures: Digitized Sky Survey 2 (STScI), colours by <a href="https://alasky.cds.unistra.fr" target="_blank" rel="noopener">CDS Strasbourg</a>.
+          </p>
         </div>
       </div>
     </main>
 
     <footer data-site-footer></footer>
 
-    <script src="data/i18n-es.js?v=4dc9262e"></script>
+    <script src="data/i18n-es.js?v=ac759cab"></script>
 
     <script src="js/i18n.js?v=18c078bd"></script>
 
     <script src="js/astro.js?v=a8ff8121"></script>
-    <script src="data/targets.js?v=1c58d748"></script>
-    <script src="data/photo-credits.js?v=a2911423"></script>
+    <script src="data/targets.js?v=d078867a"></script>
+    <script src="data/photo-credits.js?v=c22db892"></script>
     <script src="js/clock.js?v=f5355faf"></script>
-    <script src="js/planner.js?v=a73b9bf5"></script>
-    <script src="js/store.js?v=fc9c3d69"></script>
-    <script src="js/ui.js?v=81351602"></script>
-    <script src="js/search.js?v=9f9353e6"></script>
+    <script src="js/planner.js?v=dddc4774"></script>
+    <script src="js/store.js?v=7e532383"></script>
+    <script src="js/ui.js?v=18fb65cf"></script>
+    <script src="js/search.js?v=74329b2c"></script>
     <script src="js/solar-view.js?v=972082a7"></script>
     <script src="js/page-about.js?v=7001c669"></script>
   </body>

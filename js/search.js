@@ -1,7 +1,8 @@
 /**
  * Search, on every page: the magnifier in the header, or press "/" or ⌘K.
  * Finds targets by name, catalogue number (M16, NGC 6611, "Messier 16"),
- * type ("galaxy") or constellation ("Cygnus"), plus the Sun, Moon and planets.
+ * type ("galaxy") or constellation ("Cygnus"), plus the Sun, Moon and planets,
+ * and every other NGC, IC and Sharpless number (js/catalogue.js).
  * Enter opens the full details (on pages without them, it goes to Targets).
  */
 (function () {
@@ -38,11 +39,23 @@
     return ready;
   }
 
+  /* The whole catalogue (js/catalogue.js + data/catalogue.js, 170 KB zipped): only when someone searches */
+  let catalogueLoading = null;
+  function catalogue() {
+    if (window.NACatalogue) return Promise.resolve(window.NACatalogue);
+    if (!catalogueLoading)
+      catalogueLoading = loadScript("data/catalogue.js").then(() => loadScript("js/catalogue.js")).then(() => {
+        if (!window.NACatalogue) catalogueLoading = null; // offline: try again at the next search
+        return window.NACatalogue || null;
+      });
+    return catalogueLoading;
+  }
+
   let index = [];
   function buildIndex() {
     const TYPES = window.NIGHT_ARCHIVE_TYPE_LABELS || {};
     const INFO = window.NIGHT_ARCHIVE_TARGET_INFO || {};
-    const list = (window.NIGHT_ARCHIVE_TARGETS || []).map((t) => {
+    const list = (window.NIGHT_ARCHIVE_TARGETS || []).filter((t) => !t.extra).map((t) => {
       const ex = (INFO[t.id] && INFO[t.id].extract) || "";
       const con = /constellation(?: of)? ([A-Z][a-z]+(?: [A-Z][a-z]+)?)/.exec(ex);
       return {
@@ -147,7 +160,7 @@
   }
 
   function row(e, i, sk) {
-    const res = sk && (sk.byId[e.id] || (sk.solarById || {})[e.id]);
+    const res = sk && (e.extra ? window.NAStore.rate(e.t) : sk.byId[e.id] || (sk.solarById || {})[e.id]);
     const t = e.t || (res && res.target);
     const thumb = t ? U.photo(t, "", "96px") : "";
     const meta = [e.type, e.code, e.constellation ? "in " + e.constellation : ""].filter(Boolean).join(" · ");
@@ -155,7 +168,8 @@
       '<li class="search-item" role="option" id="sr-' + i + '" data-result="' + i + '" aria-selected="' + (i === active) + '">' +
       '<span class="search-thumb">' + thumb + "</span>" +
       '<span class="search-text"><strong>' + esc(e.name) + "</strong><span>" + esc(meta) + "</span></span>" +
-      (res ? U.ratingChip(res.rating, res.daytime) : "") +
+      // a speck in your telescope isn't "Great tonight", however high it stands
+      (res ? (e.extra && res.cap && res.cap.key === "no" ? '<span class="rating rating-poor">' + esc(res.cap.label) + "</span>" : U.ratingChip(res.rating, res.daytime)) : "") +
       "</li>"
     );
   }
@@ -172,16 +186,21 @@
         best.map((e, i) => row(e, i, sk)).join("");
       return;
     }
+    const C = window.NACatalogue;
+    const found = C ? C.find(q, 6) : { exact: [], more: [], ids: [], note: null };
+    const TYPES = window.NIGHT_ARCHIVE_TYPE_LABELS || {};
+    const extra = (t, s) => ({ s, e: { id: t.id, t, extra: true, name: t.name, code: t.code === t.name ? "" : t.code, type: TYPES[t.type] || t.type, constellation: t.con } });
     results = index
-      .map((e) => ({ e, s: score(e, q) }))
+      .map((e) => ({ e, s: found.ids.includes(e.id) ? 110 : score(e, q) })) // 110: that very number
       .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s || a.e.name.localeCompare(b.e.name))
+      .concat(found.exact.map((t) => extra(t, 105)), found.more.map((t) => extra(t, 20)))
+      .sort((a, b) => b.s - a.s || (a.e.extra && b.e.extra ? 0 : a.e.name.localeCompare(b.e.name)))
       .slice(0, 12)
       .map((x) => x.e);
     active = 0;
-    list.innerHTML = results.length
-      ? results.map((e, i) => row(e, i, sk)).join("")
-      : '<li class="search-hint">Nothing called “' + esc(q) + '” yet. Try a catalogue number (M16, NGC 7000) or a type (galaxy).</li>';
+    const note = found.note && !found.exact.length && !found.ids.length ? '<li class="search-hint">' + esc(C.noteText(found.note)) + "</li>" : "";
+    list.innerHTML = note + results.map((e, i) => row(e, i, sk)).join("") ||
+      '<li class="search-hint">' + (C || !catalogueLoading ? "Nothing found for “" + esc(q) + "”. Try a number like M42 or NGC 2343, or a name like Orion." : "Searching the whole catalogue…") + "</li>";
     input.setAttribute("aria-activedescendant", results.length ? "sr-0" : "");
   }
 
@@ -200,6 +219,7 @@
     const e = results[i];
     if (!e) return;
     close(true);
+    if (e.extra && window.Planner && window.Planner.addExtra) window.Planner.addExtra(e.t);
     if (picker) {
       const cb = picker;
       picker = null;
@@ -236,6 +256,9 @@
     list.innerHTML = '<li class="search-hint">Loading…</li>';
     await ensureData();
     draw();
+    catalogue().then(() => {
+      if (!box.hidden && input.value.trim()) draw();
+    });
   }
 
   function close(keepFocus) {
@@ -260,5 +283,5 @@
     }
   });
 
-  window.NASearch = { open, close, pick };
+  window.NASearch = { open, close, pick, catalogue };
 })();

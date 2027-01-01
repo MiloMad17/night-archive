@@ -149,30 +149,56 @@
     // every word must appear; "m42", "ngc7000" and "ngc 7000" all work
     return words.every((w) => hay.includes(w) || hayC.includes(compact(w)));
   }
+  // The whole catalogue joins in once you stop typing for a moment (each result has a picture to fetch)
+  let wide = null; // { q, exact, more, ids, note } from js/catalogue.js
+  let wideTimer = 0;
+  function searchWide() {
+    clearTimeout(wideTimer);
+    const text = q.trim();
+    if (!text || !window.NASearch || !window.NASearch.catalogue) return;
+    wideTimer = setTimeout(() => {
+      window.NASearch.catalogue().then((C) => {
+        if (q.trim() !== text) return;
+        wide = Object.assign({ q: text, offline: !C }, C ? C.find(text, 8) : { exact: [], more: [], ids: [], note: null });
+        render();
+      });
+    }, 300);
+  }
+
   function renderFind(sky, grid, count) {
+    const W = wide && wide.q === q.trim() ? wide : { waiting: true, exact: [], more: [], ids: [], note: null };
     // While searching, every target counts: filters and type are paused
     const all = sky.results.concat(sky.solar || []);
     // exact catalogue number or name first, then names starting with it, then the rest by tonight's score
     const cq = compact(q);
     const rank = (t) => {
-      const exact = (t.code || "").split("·").some((c) => compact(c) === cq) || compact(t.name) === cq;
+      const exact = W.ids.includes(t.id) || (t.code || "").split("·").some((c) => compact(c) === cq) || compact(t.name) === cq;
       if (exact) return t.members ? 1 : 0; // the object itself before a combined field that contains it
       return compact(t.name).startsWith(cq) ? 2 : 3;
     };
     const list = all
-      .filter((r) => matches(r.target, P.TYPE_LABELS[r.target.type] || r.target.type))
+      .filter((r) => W.ids.includes(r.target.id) || matches(r.target, P.TYPE_LABELS[r.target.type] || r.target.type))
       .sort((a, b) => rank(a.target) - rank(b.target) || b.score - a.score);
+    // from the whole catalogue: the exact number right after the site's own exact match, the rest at the end
+    const rated = (l) => (sky.results.length ? l.map((t) => S.rate(t)).filter(Boolean) : []);
+    const firsts = list.filter((r) => rank(r.target) < 2).length;
+    list.splice(firsts, 0, ...rated(W.exact));
+    list.push(...rated(W.more));
+    const note = W.note && !W.exact.length && !W.ids.length ? '<p class="find-note" style="grid-column:1/-1">' + U.esc(window.NACatalogue.noteText(W.note)) + "</p>" : "";
     count.textContent = list.length
       ? list.length + (list.length === 1 ? " match" : " matches") + " for “" + q.trim() + "” · filters are paused while you search"
       : "";
-    grid.innerHTML = list.length
-      ? list.map((r) => U.card(r, sky.night)).join("")
-      : '<div class="empty" style="grid-column:1/-1">No target called “' + U.esc(q.trim()) + "”. Try a catalogue number like M42 or NGC 7000.</div>";
+    grid.innerHTML = note + list.map((r) => U.card(r, sky.night)).join("") ||
+      '<div class="empty" style="grid-column:1/-1">' +
+        (W.waiting ? "Searching the whole catalogue…"
+          : W.offline ? "“" + U.esc(q.trim()) + "” is not in the main list, and the whole catalogue needs an internet connection."
+          : "Nothing found for “" + U.esc(q.trim()) + "”. Try a number like M42 or NGC 2343, or a name like Orion.") + "</div>";
   }
   if (findEl) {
     findEl.addEventListener("input", () => {
       q = findEl.value;
       render();
+      searchWide();
     });
     findEl.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && findEl.value) {

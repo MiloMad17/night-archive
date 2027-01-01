@@ -981,11 +981,11 @@ window.NIGHT_ARCHIVE_PHOTO_CREDITS = {
     "title": "NGC4559_-_SDSS_DR14_(panorama).jpg"
   },
   "seagull": {
-    "author": "ESO",
+    "author": "ESO/Digitized Sky Survey 2",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Seagull_Nebula.jpg",
-    "title": "Seagull_Nebula.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Seagull_Nebula_(IC_2177).jpg",
+    "title": "Seagull Nebula (IC 2177).jpg"
   },
   "thorshelmet": {
     "author": "Kudoipenguin",
@@ -1065,11 +1065,11 @@ window.NIGHT_ARCHIVE_PHOTO_CREDITS = {
     "title": "IC_4592_Blue_Horsehead_Nebula.jpg"
   },
   "rhooph": {
-    "author": "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rho_Ophiuchi_cloud_complex_(weic2316a).jpg",
-    "title": "Rho_Ophiuchi_cloud_complex_(weic2316a).jpg"
+    "author": "Christian Gloor from Wakatobi Dive Resort, Indonesia (cropped)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rho_Ophiucchi_-_Flickr_-_Christian_Gloor.jpg",
+    "title": "Rho Ophiucchi - Flickr - Christian Gloor.jpg"
   },
   "ngc3344": {
     "author": "ESA/Hubble, NASA",
@@ -1310,11 +1310,11 @@ window.NIGHT_ARCHIVE_PHOTO_CREDITS = {
     "title": "IC 1848 and IC 1805 - The Soul and Heart Nebulae - Flickr - gjdonatiello.jpg"
   },
   "veilloop": {
-      "author": "Sebas FL",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_(Cygnus_Loop).jpg",
-      "title": "Veil Nebula (Cygnus Loop).jpg"
+    "author": "Sebas FL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Veil_Nebula_(Cygnus_Loop).jpg",
+    "title": "Veil Nebula (Cygnus Loop).jpg"
   },
   "flamingtadpoles": {
     "author": "Carsten Frenzl from Deutschland",
@@ -1448,5 +1448,978 @@ window.NIGHT_ARCHIVE_PHOTO_CREDITS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:NGC1931HunterWilson.jpg",
     "title": "NGC1931HunterWilson.jpg"
+  },
+  "ngc2343": {
+    "author": "Roberto Mura",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2343.jpg",
+    "title": "NGC 2343.jpg"
+  },
+  "ngc2281": {
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2281_Broken_Heart.png",
+    "title": "NGC 2281 Broken Heart.png"
+  },
+  "ngc2301": {
+    "author": "X-ray: NASA/CXC/Penn State Univ/K. Getman; Optical/IR: PanSTARRS; Image Processi",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA_Finds_Young_Stars_Dim_in_X-rays_Surprisingly_Quickly_(NGC_2301).jpg",
+    "title": "NASA Finds Young Stars Dim in X-rays Surprisingly Quickly (NGC 2301).jpg"
+  },
+  "ngc1528": {
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1528_amd_Nebula.png",
+    "title": "NGC 1528 amd Nebula.png"
+  },
+  "ngc7243": {
+    "author": "Egres73",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_7243_.jpg",
+    "title": "NGC 7243 .jpg"
+  },
+  "ngc654": {
+    "author": "Antonio F. Sánchez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_654,VdB6,LDN_1332,1334,1337_(Cassiopeia).jpg",
+    "title": "NGC 654,VdB6,LDN 1332,1334,1337 (Cassiopeia).jpg"
+  },
+  "ngc225": {
+    "author": "Hewholooks",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC225HunterWilson.jpg",
+    "title": "NGC225HunterWilson.jpg"
+  },
+  "ngc2353": {
+    "author": "X-ray: NASA/CXC/Penn State Univ/K. Getman; Optical/IR: PanSTARRS; Image Processi",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA_Finds_Young_Stars_Dim_in_X-rays_Surprisingly_Quickly_(NGC_2353).jpg",
+    "title": "NASA Finds Young Stars Dim in X-rays Surprisingly Quickly (NGC 2353).jpg"
+  },
+  "ngc2506": {
+    "author": "YayLol123",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2506_composite.png",
+    "title": "NGC 2506 composite.png"
+  },
+  "ngc6819": {
+    "author": "Tom Wildoner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6819_%E2%80%93_An_Open_Cluster_in_the_Constellation_Cygnus.jpg",
+    "title": "NGC 6819 – An Open Cluster in the Constellation Cygnus.jpg"
+  },
+  "ngc1502": {
+    "author": "Wayne Young from Thatcham, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kemble%27s_Cascade_(8198810480).jpg",
+    "title": "Kemble's Cascade (8198810480).jpg"
+  },
+  "ngc1664": {
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kite_Clust_NGC_1664.png",
+    "title": "Kite Clust NGC 1664.png"
+  },
+  "ic4756": {
+    "author": "Giuseppe Donatiello",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:IC_4756_(55485794486).jpg",
+    "title": "IC 4756 (55485794486).jpg"
+  },
+  "coathanger": {
+    "author": "gjdonatiello",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CR399_-_Brocchi%27s_Cluster_(29449085766).png",
+    "title": "CR399 - Brocchi's Cluster (29449085766).png"
+  },
+  "ngc6520": {
+    "author": "International Gemini Observatory",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Starry_Dandelion_and_the_Cosmic_Gecko_NGC_6520_(gemini-20070806-ngc6520gem-clnflattrim).tiff",
+    "title": "The Starry Dandelion and the Cosmic Gecko NGC 6520 (gemini-20070806-ngc6520gem-clnflattrim).tiff"
+  },
+  "ngc3532": {
+    "author": "ESO/G. Beccari",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eso1439a.jpg",
+    "title": "Eso1439a.jpg"
+  },
+  "jewelbox": {
+    "author": "ESO/Y. Beletsky",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Snapshot_of_the_Jewel_Box_cluster_with_the_ESO_VLT.jpg",
+    "title": "A Snapshot of the Jewel Box cluster with the ESO VLT.jpg"
+  },
+  "ic2602": {
+    "author": "Tel Lekatsas",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Southern_Pleiades_(IC_2602).jpg",
+    "title": "The Southern Pleiades (IC 2602).jpg"
+  },
+  "ngc2516": {
+    "author": "G Furtado",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2516.jpg",
+    "title": "NGC 2516.jpg"
+  },
+  "ic2391": {
+    "author": "YayLol123",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:O_Velorum_Cluster_iTelescope.png",
+    "title": "O Velorum Cluster iTelescope.png"
+  },
+  "ngc2158": {
+    "author": "KPNO/NOIRLab/NSF/AURA/Neil Jacobstein/Adam Block",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2158_(noao-n2158jacobstein).jpg",
+    "title": "NGC 2158 (noao-n2158jacobstein).jpg"
+  },
+  "ngc1907": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1907_PanS.jpg",
+    "title": "NGC 1907 PanS.jpg"
+  },
+  "ngc1851": {
+    "author": "NASA Hubble Space Telescope",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldwell_73_(50291856937).jpg",
+    "title": "Caldwell 73 (50291856937).jpg"
+  },
+  "ngc2419": {
+    "author": "NASA Hubble",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldwell_25.jpg",
+    "title": "Caldwell 25.jpg"
+  },
+  "ngc2808": {
+    "author": "NASA, ESA, A. Sarajedini (University of Florida) and G. Piotto (University of Pa",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2808_HST.jpg",
+    "title": "NGC 2808 HST.jpg"
+  },
+  "ngc5897": {
+    "author": "San Esteban",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC5897-NRGBhi.jpg",
+    "title": "NGC5897-NRGBhi.jpg"
+  },
+  "ngc6397": {
+    "author": "NASA/ESA and the Hubble Heritage Team (AURA/STScI)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:P0321a.jpg",
+    "title": "P0321a.jpg"
+  },
+  "ngc6541": {
+    "author": "NASA Hubble Space Telescope",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldwell_78_(50291821361).jpg",
+    "title": "Caldwell 78 (50291821361).jpg"
+  },
+  "ngc6723": {
+    "author": "ESA/Hubble & NASA, A. Sarajedini, G. Piotto",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starry_chandelier_(potm2606a).jpg",
+    "title": "Starry chandelier (potm2606a).jpg"
+  },
+  "ngc6752": {
+    "author": "en:NASA, en:STScI, en:WikiSky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6752_Hubble_WikiSky.jpg",
+    "title": "NGC 6752 Hubble WikiSky.jpg"
+  },
+  "ngc6934": {
+    "author": "en:NASA, en:STScI, en:WikiSky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6934_Hubble_WikiSky.jpg",
+    "title": "NGC 6934 Hubble WikiSky.jpg"
+  },
+  "m32": {
+    "author": "Fabrizio Francione",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M32_Francione_inverted.jpg",
+    "title": "M32 Francione inverted.jpg"
+  },
+  "ngc1023": {
+    "author": "NASA, ESA, and G. Sivakoff (University of Alberta); Image processing: G. Kober (",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_Space_Telescope_image_of_NGC_1023.jpg",
+    "title": "Hubble Space Telescope image of NGC 1023.jpg"
+  },
+  "ngc55": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irregular_Galaxy_NGC_55_(ESO_0914a).jpg",
+    "title": "Irregular Galaxy NGC 55 (ESO 0914a).jpg"
+  },
+  "ngc300": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_the_southern_spiral_NGC_300.jpg",
+    "title": "View of the southern spiral NGC 300.jpg"
+  },
+  "ngc4945": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spiral_Galaxy_NGC_4945.jpg",
+    "title": "Spiral Galaxy NGC 4945.jpg"
+  },
+  "ngc1097": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC1097_-_ESO_-_eso0438d.jpg",
+    "title": "NGC1097 - ESO - eso0438d.jpg"
+  },
+  "ngc1365": {
+    "author": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: Travis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_the_Great_Barred_Spiral.jpg",
+    "title": "Portrait of the Great Barred Spiral.jpg"
+  },
+  "fornaxa": {
+    "author": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fornax_A_(1532654).tiff",
+    "title": "Fornax A (1532654).tiff"
+  },
+  "ngc3184": {
+    "author": "Sloan Digital Sky Survey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC3184_-_SDSS_DR14_(panorama).jpg",
+    "title": "NGC3184 - SDSS DR14 (panorama).jpg"
+  },
+  "ngc3198": {
+    "author": "Credit: KPNO/NOIRLab/NSF/AURA. Acknowledgments: PI: M T. Patterson (New Mexico S",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC3198_-_Iotw2035a.jpg",
+    "title": "NGC3198 - Iotw2035a.jpg"
+  },
+  "ngc925": {
+    "author": "Jschulman555",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC925.jpg",
+    "title": "NGC925.jpg"
+  },
+  "ngc772": {
+    "author": "Credit: International Gemini Observatory/NOIRLab/NSF/AURA Image processing: T.A.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC772_-_Noirlab2209a.jpg",
+    "title": "NGC772 - Noirlab2209a.jpg"
+  },
+  "ngc1232": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1232.jpg",
+    "title": "NGC 1232.jpg"
+  },
+  "ngc1398": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribbons_and_pearls_NGC_1398.jpg",
+    "title": "Ribbons and pearls NGC 1398.jpg"
+  },
+  "ngc2976": {
+    "author": "Fabian RRRR",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC2976-hst-R814G606B475.jpg",
+    "title": "NGC2976-hst-R814G606B475.jpg"
+  },
+  "ngc4214": {
+    "author": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration Ack",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_4214.jpg",
+    "title": "NGC 4214.jpg"
+  },
+  "ngc4395": {
+    "author": "Credit Line and Copyright Adam Block/Mount Lemmon SkyCenter/University of Arizon",
+    "license": "CC BY-SA 3.0 us",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:N4395s.jpg",
+    "title": "N4395s.jpg"
+  },
+  "ngc4535": {
+    "author": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_4535_imaged_by_the_Vera_C._Rubin_Observatory.png",
+    "title": "NGC 4535 imaged by the Vera C. Rubin Observatory.png"
+  },
+  "ngc6503": {
+    "author": "NASA, ESA, D. Calzetti (University of Massachusetts), H. Ford (Johns Hopkins Uni",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6503_(2015-06-10).jpg",
+    "title": "NGC 6503 (2015-06-10).jpg"
+  },
+  "ngc6744": {
+    "author": "ESO",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wide_Field_Imager_view_of_a_Milky_Way_look-alike_NGC_6744.jpg",
+    "title": "Wide Field Imager view of a Milky Way look-alike NGC 6744.jpg"
+  },
+  "ic10": {
+    "author": "Credit: KPNO/NOIRLab/NSF/AURA Data obtained and processed by: P. Massey (Lowell ",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IC10_-_Noirlab2013a.jpg",
+    "title": "IC10 - Noirlab2013a.jpg"
+  },
+  "ic1613": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dwarf_galaxy_IC_1613.jpg",
+    "title": "Dwarf galaxy IC 1613.jpg"
+  },
+  "ngc3718": {
+    "author": "Safiy14",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_3718_with_NGC_3729.jpg",
+    "title": "NGC 3718 with NGC 3729.jpg"
+  },
+  "ngc3621": {
+    "author": "ESO and Joe DePasquale",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_3621.jpg",
+    "title": "NGC 3621.jpg"
+  },
+  "ngc5746": {
+    "author": "Göran Nilsson & The Liverpool Telescope",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC5746_by_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg",
+    "title": "NGC5746 by Goran Nilsson & The Liverpool Telescope.jpg"
+  },
+  "dracotrio": {
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Draco-Triplet.png",
+    "title": "Draco-Triplet.png"
+  },
+  "ngc1055": {
+    "author": "Credit: ESO / Acknowledgement: Flickr user Josh Barrington",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1055_-_Eso1707a.tiff",
+    "title": "NGC 1055 - Eso1707a.tiff"
+  },
+  "markarian": {
+    "author": "Chuck Ayoub",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:M84_and_M86.png",
+    "title": "M84 and M86.png"
+  },
+  "ngc660": {
+    "author": "Gemini Observatory, AURA, NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_660_Polar_Galaxy_Gemini_Observatory.jpg",
+    "title": "NGC 660 Polar Galaxy Gemini Observatory.jpg"
+  },
+  "ngc2146": {
+    "author": "ESA/Hubble & NASA",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2146_HST.jpg",
+    "title": "NGC 2146 HST.jpg"
+  },
+  "ngc1569": {
+    "author": "Credit for Advanced Camera Data: NASA, ESA, A. Aloisi (STScI/ESA), J. Mack and A",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Starburst_galaxy_NGC_1569_(opo0838a).jpg",
+    "title": "Starburst galaxy NGC 1569 (opo0838a).jpg"
+  },
+  "ngc7479": {
+    "author": "NASA Hubble",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldwell_44.jpg",
+    "title": "Caldwell 44.jpg"
+  },
+  "smc": {
+    "author": "ESA/Hubble and Digitized Sky Survey 2",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Magellanic_Cloud_(Digitized_Sky_Survey_2).jpg",
+    "title": "Small Magellanic Cloud (Digitized Sky Survey 2).jpg"
+  },
+  "spider": {
+    "author": "Carsten Frenzl",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IC_417.png",
+    "title": "IC 417.png"
+  },
+  "fishhead": {
+    "author": "Carsten Frenzl from Obernburg, Deutschland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_Head_Nebula_-_Flickr_-_cfaobam.jpg",
+    "title": "Fish Head Nebula - Flickr - cfaobam.jpg"
+  },
+  "ngc6559": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_star_formation_region_NGC_6559.jpg",
+    "title": "The star formation region NGC 6559.jpg"
+  },
+  "prawn": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Detailed_view_of_the_Prawn_Nebula_from_ESO%E2%80%99s_VST.jpg",
+    "title": "Detailed view of the Prawn Nebula from ESO’s VST.jpg"
+  },
+  "ngc6188": {
+    "author": "Rbarba",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rgb-ngc6193.jpg",
+    "title": "Rgb-ngc6193.jpg"
+  },
+  "ngc3576": {
+    "author": "Dylan O'Donnell",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC3576_-_%22Statue_of_Liberty%22_Nebula.jpg",
+    "title": "NGC3576 - \"Statue of Liberty\" Nebula.jpg"
+  },
+  "ngc2467": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2467_and_Surroundings.jpg",
+    "title": "NGC 2467 and Surroundings.jpg"
+  },
+  "ngc1788": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ESO-NGC1788.jpg",
+    "title": "ESO-NGC1788.jpg"
+  },
+  "dolphin": {
+    "author": "Simbiosisgroup",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SH2-308_Wide.jpg",
+    "title": "SH2-308 Wide.jpg"
+  },
+  "spaghetti": {
+    "author": "Georges Attard",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:S147_SH2-240_GeorgesAttard_Apod1012020.jpg",
+    "title": "S147 SH2-240 GeorgesAttard Apod1012020.jpg"
+  },
+  "lion": {
+    "author": "Ram samudrala",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lion_nebula.jpg",
+    "title": "The Lion nebula.jpg"
+  },
+  "lobsterclaw": {
+    "author": "g.barbarino",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SH2-157_Lobster_claw_nebula_(Giovanni_Barbarino).jpg",
+    "title": "SH2-157 Lobster claw nebula (Giovanni Barbarino).jpg"
+  },
+  "flyingbat": {
+    "author": "Kropernic",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Squid_Nebula_(Ou4)_and_Flying_Bat_Nebula_(Sh2-129)_by_Arnaud_Geoffroy.jpg",
+    "title": "Squid Nebula (Ou4) and Flying Bat Nebula (Sh2-129) by Arnaud Geoffroy.jpg"
+  },
+  "medusa": {
+    "author": "Outten Astrophotography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Medusa_Nebula.png",
+    "title": "Medusa Nebula.png"
+  },
+  "shark": {
+    "author": "Manolo Gómez from Berlin, Deutschland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LDN1235,_The_shark_nebula_(Explored%5E)_-_Flickr_-_Tupolev_und_seine_Kamera.jpg",
+    "title": "LDN1235, The shark nebula (Explored^) - Flickr - Tupolev und seine Kamera.jpg"
+  },
+  "boogeyman": {
+    "author": "KPNO/NOIRLab/NSF/AURA/T. A. Rector Image processing: T.A. Rector (University of ",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dark_Shrouds_in_Orion_(iotw2325a).jpg",
+    "title": "Dark Shrouds in Orion (iotw2325a).jpg"
+  },
+  "ghostnebula": {
+    "author": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sh2136s.jpg",
+    "title": "Sh2136s.jpg"
+  },
+  "wolfscave": {
+    "author": "Gianni.lacroce",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wolf%27s_Cave_Nebula_lbn_528.jpg",
+    "title": "Wolf's Cave Nebula lbn 528.jpg"
+  },
+  "sadr": {
+    "author": "Giuseppe Donatiello from Oria (Brindisi), Italy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Gamma_Cygni_(Sadr)_2020-2021_-_Flickr_-_gjdonatiello.jpg",
+    "title": "Gamma Cygni (Sadr) 2020-2021 - Flickr - gjdonatiello.jpg"
+  },
+  "jonesemberson": {
+    "author": "Outten Astrophotography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jones-Emberson_1.jpg",
+    "title": "Jones-Emberson 1.jpg"
+  },
+  "robinsegg": {
+    "author": "Ngc1535",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC1360_Planetary_Nebula_from_the_Mount_Lemmon_SkyCenter_Schulman_Telescope_courtesy_Adam_Block.jpg",
+    "title": "NGC1360 Planetary Nebula from the Mount Lemmon SkyCenter Schulman Telescope courtesy Adam Block.jpg"
+  },
+  "ngc7008": {
+    "author": "Outten Astrophotography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_7008_ArHO.png",
+    "title": "NGC 7008 ArHO.png"
+  },
+  "southernring": {
+    "author": "Image: National Aeronautics and Space Administration (a U.S. federal government ",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Southern_Ring_Nebula_(NIRCam_Image).png",
+    "title": "Southern Ring Nebula (NIRCam Image).png"
+  },
+  "bug": {
+    "author": "NASA, ESA and the Hubble SM4 ERO Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6302_Hubble_2009.full.jpg",
+    "title": "NGC 6302 Hubble 2009.full.jpg"
+  },
+  "vela": {
+    "author": "(Credit) ESO/TIMER survey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vela_supernova_-_VST_-_Eso2214a.jpg",
+    "title": "Vela supernova - VST - Eso2214a.jpg"
+  },
+  "ngc3324": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_star_formation_region_NGC_3324.jpg",
+    "title": "The star formation region NGC 3324.jpg"
+  },
+  "ngc1624": {
+    "author": "The INT Galactic Plane Survey (IGAPS) & Melina Thévenot",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1624_IGAPS_g,_r,_ha,_i_smooth.jpg",
+    "title": "NGC 1624 IGAPS g, r, ha, i smooth.jpg"
+  },
+  "sh2115": {
+    "author": "Carsten Frenzl from Deutschland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sh2-115_(53350284501).jpg",
+    "title": "Sh2-115 (53350284501).jpg"
+  },
+  "lowers": {
+    "author": "g.barbarino",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SH2-261_Lower_s_nebula_183_lights_x_300_sec_circa_(15H)_(Giovanni_Barbarino).jpg",
+    "title": "SH2-261 Lower s nebula 183 lights x 300 sec circa (15H) (Giovanni Barbarino).jpg"
+  },
+  "ngc2232": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2232_PanS.jpg",
+    "title": "NGC 2232 PanS.jpg"
+  },
+  "ngc1647": {
+    "author": "C messier",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1647_21f_GraXpert.jpg",
+    "title": "NGC 1647 21f GraXpert.jpg"
+  },
+  "ngc1342": {
+    "author": "Yu-Hang Kuo",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1342.jpg",
+    "title": "NGC 1342.jpg"
+  },
+  "ngc6940": {
+    "author": "C messier",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6940_12-9_GraXpert.jpg",
+    "title": "NGC 6940 12-9 GraXpert.jpg"
+  },
+  "ngc129": {
+    "author": "IGAPS & Melina Thévenot",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_129_IGAPS.jpg",
+    "title": "NGC 129 IGAPS.jpg"
+  },
+  "ngc2360": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2360_PanS.jpg",
+    "title": "NGC 2360 PanS.jpg"
+  },
+  "ngc2539": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2539_PanS.jpg",
+    "title": "NGC 2539 PanS.jpg"
+  },
+  "ngc6709": {
+    "author": "Roberto Mura",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6709.jpg",
+    "title": "NGC 6709.jpg"
+  },
+  "ngc6811": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6811_PanS.jpg",
+    "title": "NGC 6811 PanS.jpg"
+  },
+  "ngc1817": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_1817_PanS.jpg",
+    "title": "NGC 1817 PanS.jpg"
+  },
+  "m24": {
+    "author": "Stephen Rahn from Macon, GA, USA",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Messier_24_-_The_Sagittarius_Star_Cloud_(50317633856).jpg",
+    "title": "Messier 24 - The Sagittarius Star Cloud (50317633856).jpg"
+  },
+  "ngc6910": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6910_PanS.jpg",
+    "title": "NGC 6910 PanS.jpg"
+  },
+  "ngc6866": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6866_PanS.jpg",
+    "title": "NGC 6866 PanS.jpg"
+  },
+  "ngc6871": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_6871_PanS.jpg",
+    "title": "NGC 6871 PanS.jpg"
+  },
+  "ngc2477": {
+    "author": "ESO/J.Pérez (cropped)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2477_(perez-ngc_2477).jpg",
+    "title": "NGC 2477 (perez-ngc 2477).jpg"
+  },
+  "ngc2451": {
+    "author": "Jpineirov (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_2451_Jesus_Pi%C3%B1eiro_V.jpg",
+    "title": "NGC 2451 Jesus Piñeiro V.jpg"
+  },
+  "ngc6231": {
+    "author": "KPNO/NOIRLab/NSF/AURA/Adam Block (cropped)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IC_4628_and_NGC_6321_(noao-zetascoblock).jpg",
+    "title": "IC 4628 and NGC 6321 (noao-zetascoblock).jpg"
+  },
+  "ngc188": {
+    "author": "WIYN/NOIRLab/NSF",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_Cluster_NGC_188,_Caldwell_1.jpg",
+    "title": "Open Cluster NGC 188, Caldwell 1.jpg"
+  },
+  "ngc6791": {
+    "author": "NASA, ESA, DSS, and L. Bedin (STScI)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Ground-based_telescopic_view_of_NGC_6791_(opo0825b).jpg",
+    "title": "Ground-based telescopic view of NGC 6791 (opo0825b).jpg"
+  },
+  "ngc1245": {
+    "author": "NiKo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC1245_for_Wikipedia.png",
+    "title": "NGC1245 for Wikipedia.png"
+  },
+  "m73": {
+    "author": "REU program/NOIRLab/NSF/AURA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M73,_NGC_6994_(noao-m73).jpg",
+    "title": "M73, NGC 6994 (noao-m73).jpg"
+  },
+  "ngc288": {
+    "author": "whale05",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC288_globular_star_cluster.jpg",
+    "title": "NGC288 globular star cluster.jpg"
+  },
+  "ngc362": {
+    "author": "Kevin M. Gill",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_362_(Caldwell_104)_(46714202622).jpg",
+    "title": "NGC 362 (Caldwell 104) (46714202622).jpg"
+  },
+  "ngc3201": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Globular_Cluster_NGC_3201.jpg",
+    "title": "The Globular Cluster NGC 3201.jpg"
+  },
+  "ngc5466": {
+    "author": "Jschulman555",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC5466.jpg",
+    "title": "NGC5466.jpg"
+  },
+  "ngc5053": {
+    "author": "Donald Pelletier (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_5053_SDSS2.jpg",
+    "title": "NGC 5053 SDSS2.jpg"
+  },
+  "m110": {
+    "author": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_205_(M110)_(noao-n205block).jpg",
+    "title": "NGC 205 (M110) (noao-n205block).jpg"
+  },
+  "ngc185": {
+    "author": "Thedarksideobservatory (cropped)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galaxy_NGC185_in_Cassiopeia.jpg",
+    "title": "Galaxy NGC185 in Cassiopeia.jpg"
+  },
+  "ngc147": {
+    "author": "Roberto Mura",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_147.jpg",
+    "title": "NGC 147.jpg"
+  },
+  "centaurusa": {
+    "author": "ESO/IDA/Danish 1.5 m/R. Gendler, J.-E. Ovaldsen & S. Guisard (ESO)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Centaurus_A_(captured_by_ESO%27s_1.5-metre_Danish_telescope).jpg",
+    "title": "Centaurus A (captured by ESO's 1.5-metre Danish telescope).jpg"
+  },
+  "ngc7793": {
+    "author": "ESO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Phot-14b-09-fullres_2.JPG",
+    "title": "Phot-14b-09-fullres 2.JPG"
+  },
+  "ngc2997": {
+    "author": "https://www.adamblockphotos.com/ngc-2997.html",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC2997_from_ChileScope_courtesy_Adam_Block.jpg",
+    "title": "NGC2997 from ChileScope courtesy Adam Block.jpg"
+  },
+  "ngc3077": {
+    "author": "NOIRLab/NSF/AURA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_3077_in_Ursa_Major_(noao-02336).jpg",
+    "title": "NGC 3077 in Ursa Major (noao-02336).jpg"
+  },
+  "ngc3079": {
+    "author": "KPNO/NOIRLab/NSF/AURA/Jeff Hapeman/Adam Block",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Noao-n3079hapeman_2.jpg",
+    "title": "Noao-n3079hapeman 2.jpg"
+  },
+  "ngc4762": {
+    "author": "Sloan Digital Sky Survey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC4762_-_SDSS_DR14.jpg",
+    "title": "NGC4762 - SDSS DR14.jpg"
+  },
+  "ngc5248": {
+    "author": "Sloan Digital Sky Survey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC5248_-_SDSS_DR14_(panorama).jpg",
+    "title": "NGC5248 - SDSS DR14 (panorama).jpg"
+  },
+  "lmc": {
+    "author": "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deepest,_widest_view_of_the_Large_Magellanic_Cloud_from_SMASH.jpg",
+    "title": "Deepest, widest view of the Large Magellanic Cloud from SMASH.jpg"
+  },
+  "catspaw": {
+    "author": "Dylan O'Donnell, deography.com",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Cats_Paw_Nebula_NGC_6334.jpg",
+    "title": "Cats Paw Nebula NGC 6334.jpg"
+  },
+  "lobster": {
+    "author": "Stephen Rahn from Acworth, GA, USA",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lobster_Nebula_(51373602679).jpg",
+    "title": "The Lobster Nebula (51373602679).jpg"
+  },
+  "runningchicken": {
+    "author": "Ivan Bok",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Running_Chicken_Nebula.jpg",
+    "title": "The Running Chicken Nebula.jpg"
+  },
+  "ngc2170": {
+    "author": "Jschulman555",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC2170.jpg",
+    "title": "NGC2170.jpg"
+  },
+  "coronaaustralis": {
+    "author": "Dylan O'Donnell (deography.com)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldwell_68_Corona_Australis_Dark_Molecular_Cloud.jpg",
+    "title": "Caldwell 68 Corona Australis Dark Molecular Cloud.jpg"
+  },
+  "barnardsloop": {
+    "author": "Rogelio Bernal Andreo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orion_Head_to_Toe.jpg",
+    "title": "Orion Head to Toe.jpg"
+  },
+  "angelfish": {
+    "author": "Giuseppe Donatiello from Oria (Brindisi), Italy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Lambda_Orionis,_new.jpg",
+    "title": "Lambda Orionis, new.jpg"
+  },
+  "skull": {
+    "author": "International Gemini Observatory",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skull_Nebula_NGC_246_(gemini0603a).jpg",
+    "title": "Skull Nebula NGC 246 (gemini0603a).jpg"
+  },
+  "ngc7538": {
+    "author": "KPNO/NOIRLab/NSF/AURA/Fred Calvert/Adam Block",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NGC_7538_(noao-n7538calvert).jpg",
+    "title": "NGC 7538 (noao-n7538calvert).jpg"
   }
 };

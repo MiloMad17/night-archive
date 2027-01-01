@@ -74,23 +74,32 @@
     );
   }
 
+  /** Who made the picture: the photographer, or the sky survey for an object from the whole catalogue. */
+  const creditOf = (t) => (t.extra ? U.surveyCredit(t) : CREDITS[t.id]);
+
+  /** An object from the whole catalogue: one sentence from its facts. */
+  function extraText(t) {
+    const an = { emission: "an emission nebula", reflection: "a reflection nebula", snr: "a supernova remnant", planetary: "a planetary nebula", galaxy: "a galaxy", open: "an open star cluster", globular: "a globular star cluster" }[t.type];
+    return '<p class="d-extra">' + esc(t.name) + " is " + an + (t.con ? " in the constellation " + esc(t.con) : "") + ". The picture comes from a sky survey: it shows where it is, not what your telescope will get.</p>";
+  }
+
   function overview(t) {
     const info = (window.NIGHT_ARCHIVE_TARGET_INFO || {})[t.id];
-    const c = CREDITS[t.id];
+    const c = creditOf(t);
     return (
       (t.members ? membersBlock(t) : "") +
-      (info && info.extract ? '<p class="d-text">' + esc(info.extract) + "</p>" : "") +
+      (t.extra ? extraText(t) : info && info.extract ? '<p class="d-text">' + esc(info.extract) + "</p>" : "") +
       yearBlock(t) +
       '<dl class="d-facts">' +
       "<div><dt>Type</dt><dd>" + esc(P.TYPE_LABELS[t.type]) + "</dd></div>" +
-      "<div><dt>Apparent size</dt><dd>" + U.fmtAngle(t.size[0]) + " × " + U.fmtAngle(t.size[1]) + "</dd></div>" +
+      "<div><dt>Apparent size</dt><dd>" + (t.size[0] ? U.fmtAngle(t.size[0]) + " × " + U.fmtAngle(t.size[1]) : "Not known") + "</dd></div>" +
       "<div><dt>Right ascension</dt><dd>" + fmtRA(t.ra) + "</dd></div>" +
       "<div><dt>Declination</dt><dd>" + fmtDec(t.dec) + "</dd></div>" +
-      (t.mag != null ? "<div><dt>Brightness</dt><dd>mag " + t.mag.toFixed(1) + (t.mag <= 6 ? " · visible to the eye" : t.mag <= 9 ? " · binoculars" : " · telescope only") + "</dd></div>" : "") +
+      (t.mag != null ? "<div><dt>Brightness</dt><dd>" + (t.magEst ? "about " : "") + "mag " + t.mag.toFixed(1) + (t.mag <= 6 ? " · visible to the eye" : t.mag <= 9 ? " · binoculars" : " · telescope only") + "</dd></div>" : "") +
       "</dl>" +
       '<p class="d-links">' +
       (info && info.wiki ? '<a href="' + esc(info.wiki) + '" target="_blank" rel="noopener">Read more on Wikipedia</a>' : "") +
-      (c ? '<a href="' + esc(c.source) + '" target="_blank" rel="noopener">Photo: ' + esc(c.author) + " · " + esc(c.license) + "</a>" : "") +
+      (c ? '<a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + (t.extra ? "Sky survey: " : "Photo: ") + esc(c.author) + (c.license ? " · " + esc(c.license) : "") + "</a>" : "") +
       "</p>"
     );
   }
@@ -196,6 +205,7 @@
       '<p class="d-fit d-fit-' + fit.key + '">' + fit.label + "</p>" +
       '<p class="d-muted">' +
       (fit.key === "mosaic" ? mosaicTip(t, sky.scope, fit) :
+        !t.size[0] ? "The catalogue doesn't say how big it is." :
         fit.key === "small" ? "It fills a small part of the frame. Plan to crop the final image." :
         fit.key === "tight" ? "It only just fits. Centre it carefully." : "It sits nicely inside one frame.") +
       "</p>" +
@@ -769,7 +779,7 @@
     const res = sky.byId[current] || solarRes;
     const t = P.TARGETS.find((x) => x.id === current) || (solarRes && solarRes.target);
     if (!t) return;
-    const c = CREDITS[t.id];
+    const c = creditOf(t);
     const media = modal.querySelector(".detail-media");
     if (t.solar || t.nophoto || (t.members && !CREDITS[t.id])) {
       const key = t.id + "|" + sky.settings.date + "|" + sky.settings.lat;
@@ -792,7 +802,7 @@
         '<button type="button" data-zoom="full" class="zoom-full" aria-label="Full screen" aria-pressed="' + modal.classList.contains("is-zoomed") + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
         "</div>" +
-        (c ? '<a class="photo-credit" href="' + esc(c.source) + '" target="_blank" rel="noopener">© ' + esc(c.author) + "</a>" : "") +
+        (c ? '<a class="photo-credit" href="' + esc(c.source) + '" target="_blank" rel="noopener">' + (t.extra ? "Sky survey: " : "© ") + esc(c.author) + "</a>" : "") +
         "";
       const level = media.querySelector(".zoom-level");
       const resetBtn = media.querySelector(".zoom-reset");
@@ -895,7 +905,19 @@
     return '<p class="d-dist"><a href="universe.html">' + far + "</a></p>";
   }
 
+  /** A link or a search result from the whole catalogue: look it up, keep it, then open it. */
+  function openFromCatalogue(id, startTab) {
+    if (!window.NASearch || !window.NASearch.catalogue) return;
+    window.NASearch.catalogue().then((C) => {
+      const t = C && C.get(id);
+      if (!t) return;
+      P.addExtra(t);
+      open(id, startTab);
+    });
+  }
+
   function open(id, startTab) {
+    if (!P.TARGETS.some((t) => t.id === id) && !(window.NASolar && window.NASolar.BODIES.some((b) => b.id === id))) return openFromCatalogue(id, startTab);
     if (!modal) build();
     order = [...new Set([...document.querySelectorAll("[data-target]")].filter((el) => !modal.contains(el)).map((el) => el.dataset.target))];
     lastFocus = document.activeElement;

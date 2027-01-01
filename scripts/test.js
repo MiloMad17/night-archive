@@ -8,6 +8,7 @@
  *    well-tested library (js/vendor), for star altitudes, the Sun and the Moon.
  * 3. The planner gives sane answers: darkness times, M42 well placed in winter from Madrid,
  *    "Plan my night" returns back-to-back blocks inside the dark hours.
+ * 4. Every target has its text, photo, credit and distance, and any NGC / IC number gets an answer.
  */
 const fs = require("fs");
 const path = require("path");
@@ -312,6 +313,55 @@ check("far away: dusk and dawn within one 10-minute step of Astronomy Engine", f
 check("far away: no target's window is cut at 12:00", far.out.every((c) => c.cut === 0), far.out.filter((c) => c.cut).map((c) => c.name + " " + c.cut).join());
 check("clock: noon in Mexico City is 18:00 UTC, in Kathmandu 06:15 UTC", far.mex === "2026-12-23T18:00:00.000Z" && far.ktm === "2026-12-23T06:15:00.000Z", far.mex + " " + far.ktm);
 check("clock: summer time and New Year in Madrid", far.spring === "2027-03-28T10:00:00.000Z,2027-03-27T11:00:00.000Z,2027-01-01,2027-01-01", far.spring);
+
+// 11. Every target is complete, and the whole catalogue answers (2027-01-01: NGC 2343 gave "No target called…")
+["data/target-info.js", "data/photo-credits.js", "data/distances.js", "data/catalogue.js", "js/catalogue.js"].forEach(load);
+const cat = vm.runInContext(`(() => {
+  const T = window.NIGHT_ARCHIVE_TARGETS, C = window.NACatalogue, P = window.Planner;
+  const singles = T.filter((t) => !t.members);
+  const answers = (q) => { const r = C.find(q, 6); return r.ids.length || r.exact.length || r.note; };
+  const range = (pre, n) => Array.from({ length: n }, (_, i) => pre + (i + 1)).filter((q) => !answers(q));
+  const first = (q) => { const r = C.find(q, 6); return r.ids[0] || (r.exact[0] || {}).id || (r.note || {}).kind || ""; };
+  const before = window.NAStore.sky().results.length;
+  const extra = C.get("ngc2335");
+  const saved = P.addExtra(extra);
+  const sky = window.NAStore.sky(), rated = window.NAStore.rate(extra);
+  return {
+    ids: T.map((t) => t.id), singles: singles.map((t) => t.id),
+    bad: singles.filter((t) => !(t.ra >= 0 && t.ra < 24 && t.dec >= -90 && t.dec <= 90 && t.size[0] >= t.size[1] && t.size[1] > 0 && t.code && t.name && !t.extra)).map((t) => t.id),
+    noInfo: singles.filter((t) => !((window.NIGHT_ARCHIVE_TARGET_INFO[t.id] || {}).extract || "").trim()).map((t) => t.id),
+    noCredit: singles.filter((t) => { const c = window.NIGHT_ARCHIVE_PHOTO_CREDITS[t.id]; return !(c && c.author && c.license && /^https:/.test(c.source)); }).map((t) => t.id),
+    // the Coathanger, Kemble's Cascade and M73 are stars that only look close together
+    noDistance: singles.filter((t) => !(window.NIGHT_ARCHIVE_DISTANCES[t.id] > 0) && !["coathanger", "ngc1502", "m73"].includes(t.id)).map((t) => t.id),
+    missing: [range("NGC ", 7840), range("IC ", 5386), range("M ", 110), range("Sh2-", 313)].map((x) => x.slice(0, 5).join()),
+    first: ["NGc 2343", "ngc2335", "NGC 1976", "messier 42", "Sharpless 101", "ngc 224", "IC 2343", "M40"].map(first).join(),
+    junk: answers("zzzz") || answers("NGC 9999"), count: C.count, extra, saved,
+    wrong: (() => { // an object that is on the site must lead there, not to a second copy of it
+      const own = new Set(singles.flatMap((t) => (t.code.match(/(NGC|IC) \\d+/g) || [])));
+      return [...own].filter((n) => !C.find(n, 1).ids.length);
+    })(),
+    top: (() => { // equally high up, the famous objects come before the lesser-known ones
+      window.NAStore.set({ lat: 19.36, lon: -99.35, date: "2027-01-01" });
+      const r = window.NAStore.sky().results.slice(0, 8).map((x) => x.target);
+      window.NAStore.set({ lat: 40.42, lon: -3.7, date: "2026-12-04" });
+      return [r[0].id, r.filter((t) => t.lesser).map((t) => t.id).join()];
+    })(),
+    ranked: sky.results.length - before, rated: !!(rated && rated.rating), known: !!sky.byId.ngc2335,
+  };
+})()`, ctx);
+const noFile = (dir, end) => cat.singles.filter((id) => !fs.existsSync(path.join(ROOT, dir, id + end)));
+check("targets: every id is used once", new Set(cat.ids).size === cat.ids.length);
+check("targets: " + cat.singles.length + " with a position, a size, a name and a number", cat.bad.length === 0, cat.bad.join());
+check("targets: every one has a text", cat.noInfo.length === 0, cat.noInfo.join());
+check("targets: every photo has its author, licence and source", cat.noCredit.length === 0, cat.noCredit.join());
+check("targets: every one has a distance", cat.noDistance.length === 0, cat.noDistance.join());
+[["images/photos", ".jpg"], ["images/cards", "-640.jpg"], ["images/cards", "-960.jpg"], ["images/thumbs", ".jpg"], ["objects", ".html"]].forEach(([d, e]) => check("targets: every one has " + d + "/…" + e, noFile(d, e).length === 0, noFile(d, e).join()));
+check("targets: the famous ones lead on a January night in Mexico", cat.top[0] === "m45" && !cat.top[1], cat.top.join(" "));
+check("catalogue: every NGC, IC, Messier and Sharpless number gets an answer", cat.missing.join("") === "", cat.missing.join(" | "));
+check("catalogue: numbers lead to the right object", cat.first === "ngc2343,ngc2335,m42,m42,tulip,m31,s,d", cat.first);
+check("catalogue: what is on the site is not listed twice", cat.wrong.length === 0, cat.wrong.join());
+check("catalogue: nonsense finds nothing", !cat.junk);
+check("catalogue: an extra object is rated but stays out of the rankings", cat.saved && cat.rated && cat.known && cat.ranked === 0, JSON.stringify([cat.saved, cat.rated, cat.known, cat.ranked]));
 
 // 10. Dark skies: the unpacked atlas gives the same value as reading one point at a time
 {

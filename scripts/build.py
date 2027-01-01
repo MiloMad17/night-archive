@@ -133,7 +133,7 @@ def main():
               "css/fonts.css", "fonts/funnel-display-latin.woff2", "fonts/funnel-sans-latin.woff2",
               "fonts/funnel-display-latin-ext.woff2", "fonts/funnel-sans-latin-ext.woff2"]
     # js/* loaded later on demand
-    shell += [f for f in ["data/target-info.js", "js/settings-ui.js"] if os.path.exists(f)]
+    shell += [f for f in ["data/target-info.js", "js/settings-ui.js", "data/catalogue.js", "js/catalogue.js"] if os.path.exists(f)]
     seen, ordered = set(), []
     for f in shell:
         if f not in seen:

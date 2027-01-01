@@ -29,7 +29,20 @@
   let shared = null;
   let shareFallback = null; // the link, shown in a box when copying isn't allowed
   try {
-    shared = SS && SS.decode(new URLSearchParams(location.search).get("plan"));
+    const plan = new URLSearchParams(location.search).get("plan");
+    shared = SS && SS.decode(plan);
+    // A friend's plan can hold an object from the whole catalogue: fetch it, then show the plan
+    const P = window.Planner;
+    const unknown = String(plan || "").split(",").slice(1).map((x) => x.split("~")[0]).filter((id) => id && !P.TARGETS.some((t) => t.id === id));
+    if (SS && unknown.length && window.NASearch && window.NASearch.catalogue)
+      window.NASearch.catalogue().then((C) => {
+        const found = unknown.map((id) => C && C.get(id)).filter(Boolean);
+        found.forEach(P.addExtra);
+        if (found.length && (shared = SS.decode(plan)) && sessionHost) {
+          renderSession();
+          sessionHost.scrollIntoView({ block: "start" });
+        }
+      });
   } catch (e) {}
 
   const todayStr = () => window.NAClock.dateStr(new Date());

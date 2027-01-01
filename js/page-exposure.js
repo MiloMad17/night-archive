@@ -113,7 +113,8 @@
       cur = null; // new height: redraw without gliding
       drawChart();
     };
-    img.src = "images/cards/" + id + "-640.jpg";
+    if (t.extra) img.crossOrigin = "anonymous"; // the sky survey allows it, and the canvas has to read the pixels
+    img.src = t.extra ? window.NAUI.surveyUrl(t, 640) : "images/cards/" + id + "-640.jpg";
   }
 
   /**

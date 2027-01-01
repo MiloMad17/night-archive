@@ -9,7 +9,7 @@
   const U = window.NAUI;
 
   // Bright targets: short total time is enough, and some have cores that burn out
-  const BRIGHT = { m42: 1, m8: 1, m17: 1, m16: 1, m20: 1, m45: 1, m27: 1, m57: 1, m31: 1, carina: 1, tarantula: 1, omegacen: 1, "47tuc": 1, m13: 1, doublecluster: 1, m44: 1, m35: 1, m11: 1, m3: 1, m92: 1 };
+  const BRIGHT = { m42: 1, m8: 1, m17: 1, m16: 1, m20: 1, m45: 1, m27: 1, m57: 1, m31: 1, carina: 1, tarantula: 1, omegacen: 1, "47tuc": 1, m13: 1, doublecluster: 1, m44: 1, m35: 1, m11: 1, m3: 1, m92: 1, jewelbox: 1, ic2602: 1, ngc3532: 1, ngc6397: 1, ngc6752: 1, lmc: 1, smc: 1 };
   const BRIGHT_CORE = { m42: "the Trapezium core", m31: "the galaxy's core", carina: "the bright centre", tarantula: "the bright centre" };
   // Emission objects: they glow in Hα and OIII, exactly what a dual-band filter lets through
   const LINE_EMITTERS = { emission: true, snr: true, planetary: true };
@@ -35,8 +35,10 @@
     cave: "E", horsehead: "E", ngc1333: "E", ghostcas: "E", ngc7822: "E", conenebula: "E", ngc6914: "E",
     jellyfish: "E", bluehorsehead: "E", northerntrifid: "E", ngc6820: "E",
     witchhead: "F", rhooph: "F",
+    // added 2027-01-01
+    catspaw: "D", lobster: "D", spider: "E", fishhead: "D", ngc6559: "D", prawn: "D", ngc6188: "E", ngc3576: "D", runningchicken: "D", ngc2467: "D", ngc1788: "E", ngc2170: "E", coronaaustralis: "E", dolphin: "F", spaghetti: "F", lion: "E", lobsterclaw: "E", flyingbat: "F", barnardsloop: "F", angelfish: "F", shark: "F", boogeyman: "F", ghostnebula: "F", wolfscave: "F", sadr: "D", vela: "F", ngc3324: "D", ngc7538: "D", ngc1624: "D", sh2115: "E", lowers: "E",
   };
-  const LEVEL_OVERRIDE = { m31: "D" }; // Andromeda: its bright core shows fast, the dust lanes need hours
+  const LEVEL_OVERRIDE = { m31: "D", lmc: "D", smc: "D" }; // the Magellanic Clouds are spread out, but their bars are bright; Andromeda: its bright core shows fast, the dust lanes need hours
 
   const sbOf = (t) => (t.mag == null ? null : t.mag + 2.5 * Math.log10((Math.PI / 4) * t.size[0] * t.size[1] * 3600)); // mag per arcsec²
 

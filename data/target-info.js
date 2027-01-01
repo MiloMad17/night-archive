@@ -333,7 +333,7 @@ window.NIGHT_ARCHIVE_TARGET_INFO = {
     "wiki": "https://en.wikipedia.org/wiki/Messier_48"
   },
   "m49": {
-    "extract": "Messier 49 (also known as M49 or NGC 4472) is a giant elliptical galaxy about 56 million light-years away in the equatorial constellation of Virgo. This galaxy was discovered by astronomer Charles Messier in 1777.\n\nAs an elliptical galaxy, Messier 49 has the physical form of a radio galaxy, but it only has the radio emission of a normal galaxy. From the detected radio emission, the core region has roughly 1053 erg (1046 J or 1022 YJ) of synchrotron energy. The nucleus of this galaxy is emitting X-rays, suggesting the likely presence of a supermassive black hole with an estimated mass of 5.65 × 108 solar masses, or 565 million times the mass of the Sun (M☉).",
+    "extract": "Messier 49 (also known as M49 or NGC 4472) is a giant elliptical galaxy about 56 million light-years away in the equatorial constellation of Virgo. This galaxy was discovered by astronomer Charles Messier in 1777.\n\nAs an elliptical galaxy, Messier 49 has the physical form of a radio galaxy, but it only has the radio emission of a normal galaxy. From the detected radio emission, the core region has roughly 1053 erg (1046 J or 1022 YJ) of synchrotron energy. The nucleus of this galaxy is emitting X-rays, suggesting the likely presence of a supermassive black hole with an estimated mass of 5.65 × 10⁸ solar masses, or 565 million times the mass of the Sun (M☉).",
     "wiki": "https://en.wikipedia.org/wiki/Messier_49"
   },
   "m50": {
@@ -377,7 +377,7 @@ window.NIGHT_ARCHIVE_TARGET_INFO = {
     "wiki": "https://en.wikipedia.org/wiki/Messier_61"
   },
   "m62": {
-    "extract": "Messier 62 or M62, also known as NGC 6266 or the Flickering Globular Cluster, is a globular cluster of stars located in the south of the constellation of Ophiuchus. The cluster was discovered on 7 June 1771 by Charles Messier, who listed it as the 62nd entry in his catalogue published eight years later.\n\nM62 is about 21.5 kly from Earth and 5.5 kly from the Galactic Center. It is among the most massive and luminous globular clusters in the Milky Way: its estimated mass is 1.22×106 M☉, its integrated absolute magnitude in the V band is −9.18., and therefore the mass-to-light ratio is 2.05±0.04. It has a projected ellipticity of 0.01, meaning it is essentially spherical.",
+    "extract": "Messier 62 or M62, also known as NGC 6266 or the Flickering Globular Cluster, is a globular cluster of stars located in the south of the constellation of Ophiuchus. The cluster was discovered on 7 June 1771 by Charles Messier, who listed it as the 62nd entry in his catalogue published eight years later.\n\nM62 is about 21.5 kly from Earth and 5.5 kly from the Galactic Center. It is among the most massive and luminous globular clusters in the Milky Way: its estimated mass is 1.22× 10⁶ M☉, its integrated absolute magnitude in the V band is −9.18., and therefore the mass-to-light ratio is 2.05±0.04. It has a projected ellipticity of 0.01, meaning it is essentially spherical.",
     "wiki": "https://en.wikipedia.org/wiki/Messier_62"
   },
   "m67": {
@@ -429,7 +429,7 @@ window.NIGHT_ARCHIVE_TARGET_INFO = {
     "wiki": "https://en.wikipedia.org/wiki/Messier_80"
   },
   "m84": {
-    "extract": "Messier 84 or M84, also known as NGC 4374, is a giant elliptical or lenticular galaxy in the constellation Virgo. Charles Messier discovered the object in 1781 in a systematic search for \"nebulous objects\" in the night sky. It is the 84th object in the Messier Catalogue and in the heavily populated core of the Virgo Cluster of galaxies, part of the local supercluster.\n\nThis galaxy has morphological classification E1, denoting it has flattening of about 10%. The extinction-corrected total luminosity in the visual band is about 7.64×1010 L☉. The central mass-to-light ratio is 6.5, which, to a limit, steadily increases away from the core.",
+    "extract": "Messier 84 or M84, also known as NGC 4374, is a giant elliptical or lenticular galaxy in the constellation Virgo. Charles Messier discovered the object in 1781 in a systematic search for \"nebulous objects\" in the night sky. It is the 84th object in the Messier Catalogue and in the heavily populated core of the Virgo Cluster of galaxies, part of the local supercluster.\n\nThis galaxy has morphological classification E1, denoting it has flattening of about 10%. The extinction-corrected total luminosity in the visual band is about 7.64× 10¹⁰ L☉. The central mass-to-light ratio is 6.5, which, to a limit, steadily increases away from the core.",
     "wiki": "https://en.wikipedia.org/wiki/Messier_84"
   },
   "m85": {
@@ -681,7 +681,7 @@ window.NIGHT_ARCHIVE_TARGET_INFO = {
     "wiki": "https://en.wikipedia.org/wiki/Rho_Ophiuchi_cloud_complex"
   },
   "tulip": {
-    "extract": "Sharpless 101 (Sh 2-101) is a H II region emission nebula located in the constellation Cygnus. It is sometimes also called the Tulip Nebula because it appears to resemble the outline of a tulip when imaged photographically. It was catalogued by astronomer Stewart Sharpless in his 1959 catalog of nebulae. It lies at a distance of about 6,000 light-years (5.7×1016 km; 3.5×1016 mi) from Earth.\n\nSh 2-101, at least in the field seen from Earth, is in close proximity to microquasar Cygnus X-1, site of one of the first suspected black holes. Cygnus X-1 is located about 15′ west of Sh 2-101.",
+    "extract": "Sharpless 101 (Sh 2-101) is a H II region emission nebula located in the constellation Cygnus. It is sometimes also called the Tulip Nebula because it appears to resemble the outline of a tulip when imaged photographically. It was catalogued by astronomer Stewart Sharpless in his 1959 catalog of nebulae. It lies at a distance of about 6,000 light-years (5.7× 10¹⁶ km; 3.5× 10¹⁶ mi) from Earth.\n\nSh 2-101, at least in the field seen from Earth, is in close proximity to microquasar Cygnus X-1, site of one of the first suspected black holes. Cygnus X-1 is located about 15′ west of Sh 2-101.",
     "wiki": "https://en.wikipedia.org/wiki/Sh_2-101"
   },
   "ngc3344": {
@@ -791,5 +791,552 @@ window.NIGHT_ARCHIVE_TARGET_INFO = {
   "ngc1931": {
     "extract": "NGC 1931, also known as the Fly Nebula, is a reflection and emission nebula wrapped around a young star cluster in the constellation Auriga. The nebula shares similarities to the Orion Nebula as it is a mixed emission-reflection nebula that also contains a small Trapezium of hot young stars. At around 2 million years of age, most of the ongoing star formation in the star cluster is hidden away in the nebula. It is believed that the main ionizing source for the dusty molecular cloud is a single, hot B-type star. The distance from Earth is estimated at 7500 light years.",
     "wiki": "https://en.wikipedia.org/wiki/NGC_1931"
+  },
+  "ngc2343": {
+    "extract": "NGC 2343 is a small open star cluster in the constellation Monoceros, right next to the Seagull Nebula. Its brightest stars are easy to pick out with binoculars. In a wide frame you can catch the cluster together with the red clouds of the Seagull."
+  },
+  "ngc2281": {
+    "extract": "NGC 2281, also known as the Broken Heart Cluster, is an open cluster of stars in the northern constellation of Auriga. It was discovered by English astronomer William Herschel on March 4, 1788, and described as a, \"cluster of coarsely scattered pretty [bright] stars, pretty rich\". The Trumpler class for NGC 2281 is I3p, indicating a poor (p) but compact (I) grouping with a wide range of brightness (3). It is located at a distance of approximately 1,720 ly from the Sun and is 630–661 million years old.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2281"
+  },
+  "ngc2301": {
+    "extract": "NGC 2301, also known as Hagrid's Dragon, is an open cluster of stars in the constellation of Monoceros. It was discovered by German-English astronomer William Herschel in 1786. This formation is visible through 7x50 binoculars and it is considered the best open cluster for small telescopes in the constellation. It is located 5° WNW of Delta Monocerotis and 2° SSE of 18 Monocerotis. The brightest star of the cluster is an orange G8 subgiant star of 8.0 magnitude, but it is possible that it is a foreground star. The cluster contains also blue giants. The brightest main sequence star is a B9 star with magnitude 9.1.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2301"
+  },
+  "ngc1528": {
+    "extract": "NGC 1528 is an open cluster of stars in the northern constellation of Perseus. It was discovered by the German-British astronomer William Herschel in 1790. This cluster is located in the north-eastern part of the constellation, just under 3 degrees north of μ Persei. Less than 1.5° to the southeast is the open cluster NGC 1545 (m = 6.2). NGC 1528 is clearly visible with 10x50 binoculars. 165 stars are recognised as members of NGC 1528, the brightest of which has apparent magnitude 8.7.\n\nTogether with NGC 1545, it forms the M&M Double Cluster.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1528"
+  },
+  "ngc7243": {
+    "extract": "NGC 7243 is an open cluster of stars in the northern constellation of Lacerta. Alternatively, it has the designation Caldwell 16 from the Caldwell catalogue. This cluster was discovered on September 26, 1788, by German-English astronomer William Herschel. It shines at magnitude +6.4, and is located near the naked-eye stars Alpha Lacertae, 4 Lacertae, an A-class double star, and planetary nebula IC 5217. NGC 7243 lies at a distance of approximately 2,864 light-years (878.0 pc).\n\nThis cluster has a Trumpler class of II 2m, indicating moderate dispersion, average brightness, and average richness of stars. A 2003 study found a combined mass in the range of 348 to 522 M☉, with 211 candidate members identified down to magnitude 15.5.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_7243"
+  },
+  "ngc654": {
+    "extract": "NGC 654 is an open cluster of stars in the northern constellation of Cassiopeia. It was discovered by William Herschel in 1787. With apparent magnitude 6.5, it can be observed by binoculars. It is located 2,5° northeast of the star Delta Cassiopeiae. In the same low power field can also be seen the open clusters NGC 663 and NGC 659. It surrounds a 7th magnitude yellowish star, an F5Ia supergiant, which is a possible member of the group.\n\nIt is 2,400 parsec away. It is a very young cluster, aged approximately 15 million years, but it could be as old as 40 million years, with a time spread of star formation of at least ~20 Myr. The central region of the cluster shows less reddening than the rest of the cluster.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_654"
+  },
+  "ngc225": {
+    "extract": "NGC 225 is an open cluster in the constellation Cassiopeia. It is located roughly 2,200 light-years from Earth. It is about 100 to 150 million years old.\n\nThe binary fraction, or the fraction of stars that are multiple stars, is 0.52.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_225"
+  },
+  "ngc2353": {
+    "extract": "NGC 2353, also known as Avery's Island, is an open cluster of stars located in the constellation of Monoceros. It has an apparent magnitude of 7.1 and an approximate size of 18 arc-minutes. The cluster is dominated by the magnitude 6.0 star HIP 34999, which lies at the southern edge of the cluster.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2353"
+  },
+  "ngc2506": {
+    "extract": "NGC 2506 (also known as Caldwell 54) is a mildly-elongated open cluster of stars in the equatorial constellation of Monoceros, located at a distance of 12.7 kly from the Sun near the Galactic anti-center. It was discovered by William Herschel in 1791. The cluster lies around 10,000 ly from the Galactic Center and about 1,600 ly above the Galactic plane. It is of intermediate age, estimated at around two billion years. The cluster has an angular radius of 12′ and a core radius of 4.8′.\n\nAt least 94 probable members have been identified within the field of NGC 2506 based upon their radial velocities. Compared to the Sun, the cluster is moderately metal-poor with an iron abundance of [Fe/H] = –0.3 dex.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2506"
+  },
+  "ngc6819": {
+    "extract": "NGC 6819, also known as The Foxhead, Fox Head Cluster, or Octopus Cluster, is an open cluster (commonly known as an \"open star cluster\") located 7,200 light years away in the constellation Cygnus. It was discovered by Caroline Herschel on 12 May 1784.\n\nSituated on the boundary of Cygnus and Lyra, NGC 6819 contains roughly two dozen stars of magnitude 10 to 12, with many more lower magnitude members.\n\nThe age of NGC 6819 is estimated here to be ~ 2.5 ± 0.5 Gyr. Its distance is calculated to be 2.16 ± 0.57 kpc.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6819"
+  },
+  "ngc1502": {
+    "extract": "Kemble's Cascade (designated Kemble 1) is an asterism located in the constellation Camelopardalis. It is an apparent straight line of more than 20 colourful 5th to 10th magnitude stars over a distance of approximately 3 degrees (five moon diameters) of the night sky. It appears to \"flow\" into the compact open cluster NGC 1502, which can be found at one end.",
+    "wiki": "https://en.wikipedia.org/wiki/Kemble%27s_Cascade"
+  },
+  "ngc1664": {
+    "extract": "NGC 1664 is an open cluster in the constellation of Auriga. It contains stars with a total of around 640 solar masses with a tidal radius of 43 ly (13.2 pc).\n\nNGC 1664 is a somewhat young cluster, with an age of 675 ± 50 Myr, and is dynamically relaxed. It is located some 4,200 light-years away, or about 1.3 kpc. Born outside of the solar circle, it orbits the center of the Milky Way every 244 million years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1664"
+  },
+  "ic4756": {
+    "extract": "IC 4756 is a large bright open cluster in the constellation Serpens. Also known as Graff's Cluster, it is bright enough to be seen with the naked eye and considered a fine cluster for binoculars or small telescopes.\n\nIC 4756 is also known as the Tweedledee Cluster (paired with NGC 6633 as Tweedledum), also as the Secret Garden Cluster.\n\nMetallicity of IC 4756 is similar to the Sun, at −0.02±0.01 dex.\n\nIt was discovered by Solon Bailey, and independently by Kasimir Graff in 1922.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_4756"
+  },
+  "coathanger": {
+    "extract": "Brocchi's Cluster (also known as Collinder 399, Cr 399 or Al-Sufi's Cluster) is an asterism of ten stars. Six of the stars appear in a row, across 1.3° of the night sky. The cluster is in the south of the constellation Vulpecula, near the border with Sagitta. Its nickname is the Coathanger. None of these ten stars are believed to be gravitationally bound to each other, thus they are not a star cluster, a fact established by measurements taken by the Hipparcos satellite in 1997. An additional 30 or so much fainter stars are considered by some to be part of the asterism.",
+    "wiki": "https://en.wikipedia.org/wiki/Brocchi%27s_Cluster"
+  },
+  "ngc6520": {
+    "extract": "NGC 6520 is an open cluster of stars in the southern constellation of Sagittarius, about 4° to the east of the Galactic Center. Alternatively, it is called the Castaway Cluster or Dead Man's Chest by Stephen James O'Meara. With an apparent visual magnitude of 7.6 and an angular size of 6.0′, it can be viewed with binoculars or a small telescope. Just to the west of this cluster is the dark nebula Barnard 86, dubbed the Ink Spot. Both features are viewed against the dense stary background of the Large Sagittarius Star Cloud. This cluster is located at a distance of approximately 5,235 ly from the Sun.\n\nThis is a young open cluster of stars with age estimates yielding a values of 150 to 190 million years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6520"
+  },
+  "ngc3532": {
+    "extract": "NGC 3532 is an open cluster of stars in the southern constellation of Carina. Alternatively, it is known as Caldwell 91, the Pincushion Cluster, Football Cluster, the Black Arrow Cluster, or the Wishing Well Cluster. This formation is located at a distance of some 1,321 light-years (405 pc) parsecs from Earth. Its population of approximately 150 stars of 7th magnitude or fainter includes seven red giants and seven white dwarfs.\n\nOn 20 May 1990 it became the first target ever observed by the Hubble Space Telescope. A line from Beta Crucis through Delta Crucis passes somewhat to the north of NGC 3532. The cluster lies between the constellation Crux and the larger but fainter \"False Cross\" asterism.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3532"
+  },
+  "jewelbox": {
+    "extract": "The Jewel Box is a young open cluster of stars in the southern constellation of Crux. Alternatively, it is known as the Kappa Crucis cluster, NGC 4755, or Caldwell 94. It was originally discovered by Nicolas Louis de Lacaille in 1751–1752. This cluster was later named the Jewel Box by John Herschel when he described its telescopic appearance as \"... a superb piece of fancy jewellery\". It is easily visible to the naked eye as a hazy star some 1.0° southeast of the first-magnitude star Mimosa (Beta Crucis). This hazy star was given the Bayer star designation \"Kappa Crucis\", from which the cluster takes one of its common names. The modern designation Kappa Crucis has been assigned to one of the stars in the base of the A-shaped asterism of the cluster.",
+    "wiki": "https://en.wikipedia.org/wiki/Jewel_Box_(star_cluster)"
+  },
+  "ic2602": {
+    "extract": "IC 2602 (also known as the Southern Pleiades, Theta Carinae Cluster, or Caldwell 102) is an open cluster in the constellation Carina. Discovered by Abbe Lacaille in 1751 from South Africa, the cluster is easily visible to the unaided eye, and is one of the nearest star clusters, centred about 149 parsecs (486 light-years) away from Earth.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_2602"
+  },
+  "ngc2516": {
+    "extract": "NGC 2516 is an open cluster of stars in the southern constellation of Carina. Alternatively, it is called Southern Beehive or the Sprinter, and is catalogued as Caldwell 96. This formation was discovered by French astronomer Abbe Lacaille in 1751-1752.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2516"
+  },
+  "ic2391": {
+    "extract": "IC 2391 (also known as the Omicron Velorum Cluster or Caldwell 85) is an open cluster in the constellation Vela consisting of hot, young, blueish stars, some of which are binaries and one of which is a quadruple. Persian astronomer Abd al-Rahman al-Sufi first described it as \"a nebulous star\" in c. 964. It was re-found by Abbe Lacaille and cataloged as Lac II 5.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_2391"
+  },
+  "ngc2158": {
+    "extract": "NGC 2158 is an open cluster of stars in the constellation of Gemini. Alternatively, it may be identified as OCL 468, Lund 206 or Melotte 40. This cluster is located around 11,000 light years (3600 ±400 pc) from Earth. It is about 2 billion years old, making it an intermediate age cluster. The cluster is populous with stars, containing some 3000 ±69 stars within a radius of about 8 light years.\n\nIt is, in angle, immediately southwest of open cluster Messier 35. The two clusters are unrelated, as the subject is around 9,000 light years further away.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2158"
+  },
+  "ngc1907": {
+    "extract": "NGC 1907 is an open star cluster around 5,200 light years from Earth. It contains around 300 stars and is around 500 million years old. With a magnitude of 8.2, it is visible in the constellation Auriga.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1907"
+  },
+  "ngc1851": {
+    "extract": "NGC 1851 (also known as Caldwell 73) is a relatively massive globular cluster located in the southern constellation of Columba. Astronomer John Dreyer described it as not very bright but very large, round, well resolved, and clearly consisting of stars. It is located 39.5 kilolight-years from the Sun, and 54.1 kilolight-years from the Galactic Center. The cluster is following a highly eccentric orbit through the galaxy, with an eccentricity of about 0.7.\n\nThis object has a Shapley–Sawyer Concentration Class of II, indicating a dense central concentration. It has one of the highest concentrations known for Galactic globular clusters.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1851"
+  },
+  "ngc2419": {
+    "extract": "NGC 2419 is a globular cluster of stars in the constellation Lynx. Alternatively, it is known as Caldwell 25. It was discovered by German-British astronomer William Herschel on December 31, 1788. NGC 2419 is at a distance of about 300,000 light years from the Solar System and at the same distance from the Galactic Center.\n\nNGC 2419 bears the nickname \"the Intergalactic Wanderer,\" which was bestowed when it was erroneously thought not to be in orbit around the Milky Way. Its orbit takes it farther away from the galactic center than the Magellanic Clouds, but it can (with qualifications) be considered as part of the Milky Way. At this great distance it takes three billion years to make one trip around the galaxy.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2419"
+  },
+  "ngc2808": {
+    "extract": "NGC 2808 is a globular cluster of stars in the southern constellation of Carina. The cluster currently belongs to the Milky Way, although it was likely stolen from a dwarf galaxy that collided with the Milky Way. NGC 2808 is one of the Milky Way's most massive clusters, containing more than a million stars. It is estimated to be 12.5 billion years old.\n\nThe cluster is being disrupted by the galactic tide, trailing a long tidal tail.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2808"
+  },
+  "ngc5897": {
+    "extract": "NGC 5897 is a globular cluster of stars in the constellation of Libra. Alternatively, it is known as the Ghost Globular Cluster. It was discovered by German-born British astronomer William Herschel by March 10, 1785. This satellite of the Milky Way, which is quite remote (located about 41,000 light years away), has a diameter of over 170 light years. With its Shapley–Sawyer Concentration Class of XI, it has very low star density even in its center.\n\nThe stars of the cluster have only 0.91% of the Sun's metallicity, while the abundance of elements produced by the alpha process is roughly 5 times larger. This means that the cluster formed in a time before the galaxy formed a disk and spiral arms.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5897"
+  },
+  "ngc6397": {
+    "extract": "NGC 6397 (also known as Caldwell 86) is a globular cluster in the constellation Ara that was discovered by French astronomer Nicolas-Louis de Lacaille in 1752. It is located about 7,800 light-years from Earth, making it one of the two nearest globular clusters to Earth (the other one being Messier 4). The cluster contains around 400,000 stars, and can be seen with the naked eye under good observing conditions.\n\nNGC 6397 is one of at least 20 globular clusters of the Milky Way Galaxy that have undergone a core collapse, meaning that the core has contracted to a very dense stellar agglomeration.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6397"
+  },
+  "ngc6541": {
+    "extract": "NGC 6541 (also known as Caldwell 78 or the Cacciatore Cluster) is a globular cluster of stars in the southern constellation of Corona Australis. The globular cluster was discovered by Niccolò Cacciatore at the Palermo Astronomical Observatory, Sicily, on March 19, 1826. It was independently found by James Dunlop on July 3, 1826. The cluster has an apparent visual magnitude of 6.3 and an angular diameter of 15′. It is visible with binoculars or a small telescope.\n\nLocated at a distance of 24.8 kly (7.6 kpc) from the Sun, it is orbiting within the central region of the Milky Way about 7.2 kly (2.2 kpc) from the Galactic Center. It is considered a metal-poor inner halo cluster, being the third most metal-poor globular cluster within 9.8 kly (3 kpc) of the center.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6541"
+  },
+  "ngc6723": {
+    "extract": "NGC 6723 (also known as the Chandelier Cluster) is a globular cluster in the constellation Sagittarius. It was discovered by British astronomer James Dunlop on 2 June 1826. Its magnitude is given as between 6 and 6.8, and its diameter is between 7 and 11 arcminutes. It is a class VII cluster with stars of magnitude 14 and dimmer. It is near the border of Sagittarius and Corona Australis.\n\nUnlike common globular clusters, NGC 6723 has an enhanced metallicity and a large fraction of younger stars, with primordial stars accounting for only 0.363±0.017 % of the total.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6723"
+  },
+  "ngc6752": {
+    "extract": "NGC 6752 (also known as Caldwell 93 and nicknamed the Great Peacock Globular) is a globular cluster in the constellation Pavo. It is the fourth-brightest globular cluster in the sky, after Omega Centauri, 47 Tucanae and Messier 22, respectively. It is best seen from June to October in the Southern Hemisphere. It is also known as NGC 6777, though this identification is uncertain.\n\nNGC 6752 was first identified by one James Dunlop of Parramatta on 30 June 1826, who described it as an irregular bright nebula which could be resolved into a cluster of many stars, highly compressed at the centre. This corresponds with a core region densely populated with stars around 1.3 light-years in diameter, which indicates it has undergone core collapse.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6752"
+  },
+  "ngc6934": {
+    "extract": "NGC 6934 (also known as Caldwell 47) is a globular cluster of stars in the northern constellation of Delphinus, about 52 kilolight-years distant from the Sun. It was discovered by the German-born astronomer William Herschel on 24 September 1785. The cluster is following a highly eccentric orbit (with an eccentricity of 0.81) through the Milky Way along an orbital plane that is inclined by 73° to the galactic plane. It may share a common dynamic origin with NGC 5466. As of 2018, it has been poorly studied.\n\nThis appears to be a Oosterhoff type I cluster with an intermediate metallicity. It has an Shapley–Sawyer Concentration Class of VIII, with a core radius of 15″ and a half-light radius of 36″. The estimated mass is 295,000 times the mass of the Sun.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6934"
+  },
+  "m32": {
+    "extract": "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda. M32 is a satellite galaxy of the Andromeda Galaxy (M31) and was discovered by Guillaume Le Gentil in 1749.\n\nThe galaxy is a prototype of the relatively rare compact elliptical (cE) class. Half the stars are concentrated within the inner core, which has an effective radius of 330 light-years (100 pc). Densities in the central stellar cusp increase steeply, exceeding 3× 10⁷ M☉ pc−3 (30 million solar masses per cubic parsec) at the smallest sub-radii resolved by Hubble Space Telescope, and the half-light radius of this central star cluster is around 6 pc (20 light-years).",
+    "wiki": "https://en.wikipedia.org/wiki/Messier_32"
+  },
+  "ngc1023": {
+    "extract": "NGC 1023 is a barred lenticular galaxy in the northern constellation of Perseus. Alternatively, it is known as the Perseus Lenticular Galaxy. Distance measurements vary from 9.3 to 19.7 million parsecs (30 to 64 million light-years), where it is a member of the NGC 1023 group of galaxies in the Local Supercluster. NGC 1023 is included in Halton Arp's Atlas of Peculiar Galaxies, under the category \"Galaxies with Nearby Fragments\" under the number 135.\n\nNGC 1023 has been estimated to have about 490 globular clusters, consistent with similar early-type galaxies. There is a supermassive black hole at the core with a mass of (4.4±0.5)× 10⁷ M☉. The black hole was discovered by analyzing the dynamics of the galaxy.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1023"
+  },
+  "ngc55": {
+    "extract": "NGC 55, also known as the String of Pearls Galaxy, is a Magellanic type barred spiral galaxy located about 6.5 million light-years away in the constellation Sculptor. It was discovered on 7 July 1826 by Scottish astronomer James Dunlop. Along with its neighbor NGC 300, it is one of the closest galaxies to the Local Group, probably lying between the Milky Way and the Sculptor Group. It has an estimated mass of (2.0 ± 0.4) × 10¹⁰ M☉.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_55"
+  },
+  "ngc300": {
+    "extract": "NGC 300 (also known as Caldwell 70 or the Sculptor Pinwheel Galaxy) is a spiral galaxy in the constellation Sculptor. It was discovered on 5 August 1826 by Scottish astronomer James Dunlop. It is one of the closest galaxies to the Local Group, and it most likely lies between the latter and the Sculptor Group. It is the brightest of the five main spirals in the direction of the Sculptor Group. It is inclined at an angle of 42° when viewed from Earth and shares many characteristics of the Triangulum Galaxy. It is about 94,000 light-years in diameter, somewhat smaller than the Milky Way, and has an estimated mass of (2.9 ± 0.2) × 10¹⁰ M☉.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_300"
+  },
+  "ngc4945": {
+    "extract": "NGC 4945, also known as the Gold Dollar Galaxy or Tweezers Galaxy, is a widely-studied barred spiral galaxy in the constellation Centaurus, visible near the optical double star Xi Centauri. It is also known as Caldwell 83. The galaxy was discovered by Scottish astronomer James Dunlop in 1826. It is located at a distance of approximately 11.0 million light-years (3.36 Mpc) from the Milky Way. NGC 4945 hosts one of the closest active galactic nuclei to Earth and is classified as a Seyfert 2 galaxy.\n\nNGC 4945 is one of the brightest galaxies of the Centaurus A/M83 Group, a large, nearby group of galaxies. The galaxy is the second brightest galaxy in the subgroup centered on Centaurus A.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_4945"
+  },
+  "ngc1097": {
+    "extract": "NGC 1097 (also known as Caldwell 67) is a barred spiral galaxy about 45 million light years away in the constellation Fornax. It was discovered by William Herschel on 9 October 1790. It is a severely interacting galaxy with obvious tidal debris and distortions caused by interaction with the companion galaxy NGC 1097A.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1097"
+  },
+  "ngc1365": {
+    "extract": "NGC 1365, also known as the Fornax Propeller Galaxy or the Great Barred Spiral Galaxy, is a double-barred spiral galaxy about 56 million light-years away in the constellation Fornax. It was discovered by Scottish astronomer James Dunlop on 2 September 1826.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1365"
+  },
+  "fornaxa": {
+    "extract": "NGC 1316 (also known as Fornax A) is a lenticular galaxy about 60 million light-years (18.4 million parsecs) away in the constellation Fornax. It is a radio galaxy and at 1400 MHz the fourth-brightest radio source in the sky. It was discovered by Scottish astronomer James Dunlop on 2 September 1826.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1316"
+  },
+  "ngc3184": {
+    "extract": "NGC 3184, also known as The Little Pinwheel Galaxy, is an unbarred spiral galaxy approximately 40 million light-years away in the constellation Ursa Major. Its name comes from its resemblance to the Pinwheel Galaxy. It was discovered by German-British astronomer William Herschel on 18 March 1787. It has two HII regions named NGC 3180 and NGC 3181.\n\nNGC 3184 houses a high abundance of heavy elements. The blue color of its spiral arms comes mostly from relatively few bright young blue stars. The bright stars that highlight the arms were created in huge density waves that circle the center.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3184"
+  },
+  "ngc3198": {
+    "extract": "NGC 3198, also known as Herschel 146 is a barred spiral galaxy in the constellation Ursa Major. It was discovered by German-British astronomer William Herschel on 15 January 1788. NGC 3198 is located in the Leo Spur, which is part of the Virgo Supercluster, and is approximately 47 million light years away.\n\nNGC 3198 was one of 18 galaxies targeted by the Hubble Space Telescope (HST) Key Project on the Extragalactic Distance Scale, which aimed to calibrate various secondary distance indicators and determine the Hubble constant to an accuracy of 10%. The type and orientation of NGC 3198 made it suitable for these measurements.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3198"
+  },
+  "ngc925": {
+    "extract": "NGC 925 is a barred spiral galaxy located about 30 million light-years away in the constellation Triangulum. German-British astronomer William Herschel discovered this galaxy on 13 September 1784.\n\nThe morphological classification of this galaxy is SB(s)d, indicating that it has a bar structure and loosely wound spiral arms with no ring. The spiral arm to the south is stronger than the northern arm, with the latter appearing flocculent and less coherent. The bar is offset from the center of the galaxy and is the site of star formation all along its length. Both of these morphological traits—a dominant spiral arm and the offset bar—are typically characteristics of a Magellanic spiral galaxy.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_925"
+  },
+  "ngc772": {
+    "extract": "NGC 772 is a large unbarred spiral galaxy approximately 106 million light-years away in the constellation Aries. Alternatively, it is known as Arp 78 or the Fiddlehead Galaxy. It was discovered by German-British astronomer William Herschel on 29 November 1785.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_772"
+  },
+  "ngc1232": {
+    "extract": "NGC 1232, also known as the Eye of God Galaxy is an intermediate spiral galaxy about 50 million light-years away in the constellation Eridanus. It was discovered by German-British astronomer William Herschel on 20 October 1784.\n\nIt is dominated by millions of bright stars and dark dust, in spiral arms rotating about the center. Open clusters containing bright blue stars are sprinkled along these spiral arms, with dark lanes of dense interstellar dust between. Less visible are dimmer stars and interstellar gas, comprising such a high mass that they dominate the dynamics of the inner galaxy. Not visible is matter of unknown form called dark matter, needed to explain the motions of the visible material in the outer galaxy. The galaxy is approximately 150,000 light-years across.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1232"
+  },
+  "ngc1398": {
+    "extract": "NGC 1398 is an isolated barred spiral galaxy exhibiting a double ring structure. It is located 65 million light years from the Earth, in the constellation of Fornax. The galaxy, with a diameter of approximately 135,000 light years, is bigger than the Milky Way. Over 100 billion stars are in the galaxy. The discovery credit for NGC 1398 is often given to Friedrich Winnecke of Karlsruhe, Germany, who observed it on 17 December 1868, while he was searching for comets. German astronomer Wilhelm Tempel had first observed it on 9 October 1861, but he did not publish his observation until 1882.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1398"
+  },
+  "ngc2976": {
+    "extract": "NGC 2976 is a peculiar dwarf galaxy in the northern constellation of Ursa Major. It was discovered by German-born astronomer William Herschel on November 8, 1801, and catalogued as H I.285. J. L. E. Dreyer described it as, \"bright, very large, much extended 152°, star involved\". It is a member of the M81 Group and lies 1° 20′ to the southwest of Messier 81. The projected separation of this galaxy from the M81 Group is 190 kpc.\n\nThe morphological classification of this galaxy is SAa, which matches an unbarred spiral galaxy (SA) with very tightly wound spiral arms (a). The actual visual form of the galaxy is a pure disk with no spiral arms or bulge. The luminosity and size of this galaxy is mid-way between the Large and Small Magellanic Clouds.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2976"
+  },
+  "ngc4214": {
+    "extract": "NGC 4214 is a dwarf barred irregular galaxy located around 10 million light-years away in the constellation Canes Venatici. It was discovered on 28 April 1785 by German-British astronomer William Herschel. NGC 4214 is a member of the M94 Group.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_4214"
+  },
+  "ngc4395": {
+    "extract": "NGC 4395 is a nearby low surface brightness spiral galaxy located about 14 million light-years (or 4.3 Mpc) from Earth in the constellation Canes Venatici. It was discovered by German-British astronomer William Herschel on 2 January 1786. The nucleus of NGC 4395 is active and the galaxy is classified as a Seyfert Type I, known for its very low-mass supermassive black hole.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_4395"
+  },
+  "ngc4535": {
+    "extract": "NGC 4535 is a barred spiral galaxy located some 54 million light years from Earth in the constellation Virgo. It was discovered by German-British astronomer William Herschel on 28 December 1785. Due to its low surface brightness, it has been called \"The Lost Galaxy.\"\n\nNGC 4535 and NGC 4535A are listed together as Holm 420 in Erik Holmberg's A Study of Double and Multiple Galaxies Together with Inquiries into some General Metagalactic Problems, published in 1937. However, at a distance of about 369.6 Mly (113.33 Mpc), NGC 4535A is about seven times further away, so the grouping is purely an optical alignment.\n\nNGC 4535 is a member of the Virgo Cluster of galaxies and is located 4.3° from Messier 87.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_4535"
+  },
+  "ngc6503": {
+    "extract": "NGC 6503, also known as the Lost-In-Space Galaxy, is a field dwarf spiral galaxy in the northern constellation of Draco. It was discovered by German astronomer Arthur von Auwers on July 22, 1854. The galaxy has an angular size of 7.1′ × 2.4′ and an apparent visual magnitude of 10.2. It is located at the distance of 18 million light years away from the Milky Way galaxy. NGC 6503 may form the remote tip of a long chain of galaxies that extends out into the Local Void, forming a galaxy filament spanning 26 million light-years (8 Mpc).\n\nThe galactic plane of this galaxy is inclined at an angle of 78°±3° to the plane of the sky, with the major axis of its oval profile being aligned along a position angle of 121°. The morphological classification of NGC 6503 is SAB:(s)bc.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6503"
+  },
+  "ngc6744": {
+    "extract": "NGC 6744 (also known as Caldwell 101 or the Pavo Galaxy) is an intermediate spiral galaxy in the constellation Pavo (Peacock). Its velocity with respect to the cosmic microwave background is 802 ± 3 km/s, which corresponds to a Hubble distance of 38.6 ± 2.7 Mly (11.82 ± 0.83 Mpc). However, 21 non redshift measurements give a distance of 23.63 ± 1.68 Mly (7.244 ± 0.514 Mpc). It was discovered on 30 June 1826 by Scottish astronomer James Dunlop, observing from Parramatta, Australia. It has a mass of 5.92× 10¹⁰ M☉.\n\nOne of the largest spiral galaxies in the local universe, NGC 6744 is considered a Milky Way mimic in the immediate vicinity, displaying remarkable star formation, flocculent (fluffy) arms, and an elongated core.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6744"
+  },
+  "ic10": {
+    "extract": "IC 10 is an irregular galaxy in the constellation Cassiopeia. It was discovered by American astronomer Lewis Swift on 8 October 1887. In 1935 Nicholas Mayall became the first to suggest that the object is extragalactic. Edwin Hubble suspected it might belong to the Local Group of galaxies, but its status remained uncertain for decades. The radial velocity of IC 10 was measured in 1962, and it was found to be approaching the Milky Way at approximately 350 km/s, strengthening the evidence for its membership in the Local Group.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_10"
+  },
+  "ic1613": {
+    "extract": "IC 1613 (also known as Caldwell 51) is an irregular dwarf galaxy located on the outskirts of the Local group around 730 kiloparsecs from Earth in the constellation of Cetus near the star 26 Ceti. It has a low mass with its mass only being around 108 solar masses. It has played an important role in the calibration of the Cepheid variable period–luminosity relation for estimating distances. Other than the Magellanic Clouds, it is one of the few Local Group dwarf irregular galaxy where RR Lyrae-type variables have been observed; this factor, along with an unusually low abundance of interstellar dust both within IC 1613 and along the line of sight enable especially accurate distance estimates. IC 1613 was discovered in 1906 by Max Wolf, and is approaching Earth at 234 km/s.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_1613"
+  },
+  "ngc3718": {
+    "extract": "NGC 3718, also called Arp 214, is a galaxy located approximately 52 million light years from Earth in the constellation Ursa Major. Near NGC 3718 is the galaxy NGC 3729, a peculiar barred spiral galaxy. It is either a lenticular or spiral galaxy.\n\nNGC 3718 exhibits a warped, S-shape similar to NGC 6872, and has a prominent dust lane obscuring the central bulge. The innermost disc of gas follows the dust lane has a polar orbit around NGC 3718's center, making it a polar-ring galaxy. NGC 3718 is thought to represent an early stage in the evolution of polar-ring galaxies. The unique morphology may be a result of gravitational interaction with NGC 3729, another spiral galaxy located 150,000 light-years away.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3718"
+  },
+  "ngc3621": {
+    "extract": "NGC 3621, also known as the Frame Galaxy or Southern Cross Galaxy, is a disk spiral galaxy about 21.7 million light-years (6.64 Mpc) away in the equatorial constellation of Hydra. It was discovered by German-British astronomer William Herschel on 17 February 1790.\n\nNGC 3621 is comparatively bright and can be well seen in moderate-sized telescopes. The galaxy is around 216,900 ly (66,500 pc) across and is inclined at an angle of 66° from being viewed face on. It shines with a luminosity equal to 13 billion times that of the Sun. The morphological classification is SA(s)d, which indicates this is an ordinary spiral with loosely wound arms. There is no evidence for a bulge. Although it appears to be isolated, NGC 3621 belongs to the Leo spur.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3621"
+  },
+  "ngc5746": {
+    "extract": "NGC 5746 is a barred spiral galaxy located in the eastern part of the constellation of Virgo. Alternatively, it is known as the Mini Sombrero Galaxy or the Blade and Pearl Galaxy. It was discovered on 24 February 1786 by German-British astronomer William Herschel. NGC 5746 is the lead member of the NGC 5746 Group of galaxies (also known as LGG 386), itself one of the Virgo III Groups strung out to the east of the Virgo Supercluster of galaxies.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5746"
+  },
+  "dracotrio": {
+    "extract": "NGC 5985 is a spiral galaxy located in the northern constellation Draco. NGC 5985 was discovered by William Herschel in 1788.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5985"
+  },
+  "ngc1055": {
+    "extract": "NGC 1055 is an edge-on spiral galaxy located in the constellation Cetus. The galaxy has a prominent nuclear bulge crossed by a wide, knotty, dark lane of dust and gas. The spiral arm structure appears to be elevated above the galaxy's plane and obscures the upper half of the bulge. It was discovered by German-British astronomer William Herschel on December 18, 1783, from his home in Slough, England.\n\nNGC 1055 is a binary system together with the bright spiral galaxy M77 (NGC 1068). These two are the largest galaxies of a small galaxy group that also includes NGC 1073, and five other small irregular galaxies.\n\nNGC 1087, NGC 1090, and NGC 1094 appear close, but they simply appear in the field of view and are background galaxies.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1055"
+  },
+  "markarian": {
+    "extract": "Markarian's Chain is a stretch of galaxies that forms part of the Virgo Cluster. When viewed from Earth, the galaxies lie along a smoothly curved line. Charles Messier first discovered two of the galaxies, M84 and M86, in 1781. The other galaxies seen in the chain were discovered by William Herschel and are now known primarily by their catalog numbers in John Louis Emil Dreyer's New General Catalogue, published in 1888. It was ultimately named after the Armenian astrophysicist, Benjamin Markarian, who discovered their common motion in the early 1960s. Member galaxies include M84 (NGC 4374), M86 (NGC 4406), NGC 4477, NGC 4473, NGC 4461, NGC 4458, NGC 4438 and NGC 4435. It is located at RA 12h 27m and Dec +13° 10′.",
+    "wiki": "https://en.wikipedia.org/wiki/Markarian%27s_Chain"
+  },
+  "ngc660": {
+    "extract": "NGC 660 is a peculiar and unique polar-ring galaxy located approximately 45 million light-years from Earth in the constellation Pisces. It is the only such galaxy having, as its host, a \"late-type lenticular galaxy\". It was probably formed when two galaxies collided a billion years ago. However, it may have first started as a disk galaxy that captured matter from a passing galaxy. This material could have, over time, become \"strung out\" to form a rotating ring. NGC 660 is known to host an active galactic nucleus, with a Seyfert II nucleus.\n\nThe ring is not actually polar, but rather has an inclination from the plane of the host disk of approximately 45 degrees.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_660"
+  },
+  "ngc2146": {
+    "extract": "NGC 2146 (also known as the Dusty Hand Galaxy) is a barred spiral galaxy type SB(s)ab pec in the constellation Camelopardalis. The galaxy was discovered in 1876 by Friedrich August Theodor Winnecke.\n\nNGC 2146 has an isophotal diameter of 38.3 kiloparsecs (125,000 light-years), slightly larger than the Milky Way. The galaxy's most conspicuous feature is the dusty lanes of a spiral arm lying across the core of the galaxy as seen from Earth, the arm having been bent 45 degrees by a close encounter with a smaller galaxy, possibly NGC 2146A, about 0.8 billion years ago. This close encounter is credited with the relatively high rates of star formation that qualify NGC 2146 as a starburst galaxy.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2146"
+  },
+  "ngc1569": {
+    "extract": "NGC 1569 is a dwarf irregular galaxy in Camelopardalis. The galaxy is relatively nearby, and consequently, the Hubble Space Telescope can easily resolve the stars within the galaxy. The distance to the galaxy was previously believed to be only 2.4 Mpc (7.8 Mly). However, in 2008 scientists studying images from Hubble calculated the galaxy's distance at nearly 11 million light-years away, about 4 million light-years farther than previously thought, meaning it is a member of the IC 342 group of galaxies.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1569"
+  },
+  "ngc7479": {
+    "extract": "NGC 7479 is a barred spiral galaxy about 105 million light-years away in the constellation of Pegasus. Alternatively, it is known as Caldwell 44 or the Superman Galaxy. German-born British astronomer William Herschel discovered it in 1784. It has an apparent visual magnitude of 11.6 and spans an angular size of 4.1′ × 3.1′.\n\nThe morphological classification of NGC 7479 is SB(s)c, which indicates a barred spiral structure (SB) with no inner ring (s) and somewhat loosely-wound spiral arms (c). Its disk is inclined at an angle of 45° to the plane of the sky, with the long axis along a position angle of 25°.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_7479"
+  },
+  "smc": {
+    "extract": "The Small Magellanic Cloud (SMC) is a dwarf galaxy near the Milky Way. Classified as a dwarf irregular galaxy, the SMC has a D25 isophotal diameter of about 5.78 kiloparsecs (18,900 light-years), and contains several hundred million stars. It has a total mass of approximately 7 billion solar masses. At a distance of about 200,000 light-years, the SMC is among the nearest intergalactic neighbors of the Milky Way and is one of the most distant objects visible to the naked eye.\n\nThe SMC is visible from the entire Southern Hemisphere and can be fully glimpsed low above the southern horizon from latitudes south of about 15° north. The galaxy is located across the constellation of Tucana and part of Hydrus, appearing as a faint, hazy patch resembling a detached piece of the Milky Way.",
+    "wiki": "https://en.wikipedia.org/wiki/Small_Magellanic_Cloud"
+  },
+  "spider": {
+    "extract": "IC 417, also known as the Spider Nebula, is an emission nebula in Auriga. It is part of the Aur OB2 association, located nearby to NGC 1931. It is located on the near side of the Perseus Arm of the Milky Way galaxy.\n\nIt has an estimated age of 10 million years. The nebula is home to 710 potential young stellar objects. It is thought that it truly contains hundreds of thousands of newly-formed stars.\n\nIt was discovered by Max Wolf on 25 September, 1892. IC 417 is visually nearby to the open cluster Stock 8, which it surrounds.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_417"
+  },
+  "fishhead": {
+    "extract": "The Fish Head Nebula, IC 1795, is an emission nebula in Cassiopeia, at the edge of the much bigger Heart Nebula. Its brightest knot has a number of its own, NGC 896, because it was the first part of the whole region to be discovered. Dark lanes of dust draw the eye and the mouth of the fish."
+  },
+  "ngc6559": {
+    "extract": "NGC 6559 is a star-forming region located at a distance of about 5000 light-years from Earth, in the constellation of Sagittarius, showing both emission (red) and reflection (bluish) regions. NGC 6559 is relatively small at only a few lightyears across. The nebula is found within Sharpless 29, an irregular H II region.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6559"
+  },
+  "prawn": {
+    "extract": "Prawn Nebula, also known as IC 4628, is an emission nebula located in the Sagittarius Arm of the Milky Way, around 6,000 light-years from Earth in the constellation Scorpius. It forms part of the tail of the \"False Comet\" anchored by the bright open cluster NGC 6231.",
+    "wiki": "https://en.wikipedia.org/wiki/Prawn_Nebula"
+  },
+  "ngc6188": {
+    "extract": "NGC 6188, also known as the Firebird Nebula, is an emission nebula located about 4,000 light years away in the constellation Ara. The bright open cluster NGC 6193, visible to the naked eye, is responsible for a region of reflection nebulosity within NGC 6188.\n\nNGC 6188 is a star forming nebula, and is sculpted by the massive, young stars that have recently formed there – some are only a few million years old. This spark of formation was probably caused when the last batch of stars went supernova.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6188"
+  },
+  "ngc3576": {
+    "extract": "NGC 3576 (also known as the Statue of Liberty Nebula) is a bright emission nebula and star-forming region in the southern constellation of Carina. It was discovered by John Frederick William Herschel on 16 March 1834. Distance estimates for this complex range from 7.8 to 9.8 thousand light-years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3576"
+  },
+  "ngc2467": {
+    "extract": "NGC 2467, nicknamed the \"Skull and Crossbones Nebula\", is a star-forming region whose appearance has occasionally also been likened to that of a colorful mandrill. It includes areas where large clouds of hydrogen gas incubate new stars. This region was one of the areas featured in the book Hubble's Universe: Greatest Discoveries and Latest Images by Terence Dickinson.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2467"
+  },
+  "ngc1788": {
+    "extract": "NGC 1788, also known as the Cosmic Bat Nebula or Foxface Nebula, is a reflection nebula in the constellation of Orion. It is rather sharply defined on its southwest perimeter where it is flanked by the dark nebula known as LDN 1616 (or Lynds 1616). LDN 1616 is apparently part of NGC 1788. The brightest involved star is 10th magnitude and lies in the northwest sector.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1788"
+  },
+  "dolphin": {
+    "extract": "Sh 2-308, also designated as Sharpless 308, RCW 11, or LBN 1052, and commonly known as the Dolphin-Head Nebula, is an H II region located near the center of the constellation Canis Major, composed of ionised hydrogen. It is about 8 degrees south of Sirius, the brightest star in the night sky. The nebula is bubble-like and surrounds a Wolf–Rayet star named EZ Canis Majoris. This star is in the brief, pre-supernova phase of its stellar evolution. The nebula is about 4,530 light-years (1,389 parsecs) away from Earth, but some sources indicate that both the star and the nebula are up to 5,870 ly (1,800 pc) away. Yet others indicate the nebula is as close as 1,875 ly (575 pc) from Earth.",
+    "wiki": "https://en.wikipedia.org/wiki/Sh_2-308"
+  },
+  "spaghetti": {
+    "extract": "Simeis 147, also known as the Spaghetti Nebula, SNR G180.0-01.7 or Sharpless 2-240, is a supernova remnant (SNR) in the Milky Way, straddling the border between the constellations Auriga and Taurus. It was discovered in 1952 at the Crimean Astrophysical Observatory by Grigory Shajn and his team using a Schmidt camera and a narrowband filter close to the Hydrogen Alpha transmission line. It is difficult to observe due to its extremely low surface brightness. This discovery was part of a survey conducted between 1945 and 1955, most likely using captured German equipment, as the observatory was practically destroyed during WWII. The Schmidt camera had a field of view of 175'.",
+    "wiki": "https://en.wikipedia.org/wiki/Simeis_147"
+  },
+  "lion": {
+    "extract": "The Lion Nebula, Sh2-132, is a faint emission nebula on the border of Cepheus and Lacerta. Very hot, massive stars make its gas glow: red from hydrogen and blue-green from oxygen, which together draw the head and the mane of the lion. A dual-band filter helps a lot here."
+  },
+  "lobsterclaw": {
+    "extract": "The Lobster Claw Nebula, Sh2-157, is a large emission nebula in Cassiopeia, close to the Bubble Nebula and the star cluster M52. A long arc of glowing hydrogen ends in the shape of a claw."
+  },
+  "flyingbat": {
+    "extract": "The Flying Bat Nebula, Sh2-129, is a big and faint cloud of glowing hydrogen in Cepheus. Inside it hides the Squid Nebula, Ou4, a blue-green cloud so faint that it was only found in 2011, by the French astrophotographer Nicolas Outters. The bat needs many hours; the squid needs even more."
+  },
+  "medusa": {
+    "extract": "The Medusa Nebula is a planetary nebula in the constellation of Gemini. It is also known as Abell 21 and Sharpless 2-274. It was originally discovered in 1955 by University of California, Los Angeles astronomer George O. Abell, who classified it as an old planetary nebula. With the computation of expansion velocities and the thermal character of the radio emission, Soviet astronomers in 1971 concluded that it was most likely a planetary nebula. As the nebula is so large, its surface brightness is very low, with surface magnitudes of between +15.99 and +25 reported.\n\nThe central star of the planetary nebula is a PG 1159 star.",
+    "wiki": "https://en.wikipedia.org/wiki/Medusa_Nebula"
+  },
+  "shark": {
+    "extract": "The Shark Nebula, LDN 1235, is a cloud of dust in Cepheus, lit softly by the stars around it. It makes no light of its own, so filters don't help: it needs a really dark sky and many hours."
+  },
+  "boogeyman": {
+    "extract": "LDN 1622 (also known as Boogeyman Nebula) is a dark nebula and is part of Barnard's loop in the Orion Molecular Cloud Complex located in the constellation of Orion. It is a dense molecular cloud of cold gas and dust that obscures light from background stars and emission regions.",
+    "wiki": "https://en.wikipedia.org/wiki/LDN_1622"
+  },
+  "ghostnebula": {
+    "extract": "The Ghost Nebula (designated Sh 2-136, VdB 141) is a reflection nebula located in the constellation Cepheus.\n\nIt lies near the cluster NGC 7023. Looking at the adjacent image, the nebula's name is easily understood. The Ghost Nebula is referred to as a globule (catalogued CB230) and over 2 light-years across. There are several stars embedded, whose reflected light make the nebula appear a yellowish-brown colour.",
+    "wiki": "https://en.wikipedia.org/wiki/Ghost_Nebula"
+  },
+  "wolfscave": {
+    "extract": "The Wolf's Cave Nebula is a long, dark ribbon of dust in Cepheus, Barnard 175, with the small blue reflection nebula vdB 152 at its tip, where a star lights the dust. It needs a dark sky and many hours."
+  },
+  "sadr": {
+    "extract": "IC 1318 (also known as Gamma Cygni Nebula) is the diffuse emission nebula and a H II region surrounding the star Sadr (γ Cygni) at the center of Cygnus's cross thus getting a nickname Sadr Region. The Sadr Region is one of the surrounding nebulous regions; others include the Butterfly Nebula and the Crescent Nebula. It contains many dark nebulae in addition to the emission diffuse nebulae.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_1318"
+  },
+  "jonesemberson": {
+    "extract": "Jones-Emberson 1 (PK 164+31.1), also known as the Headphone Nebula, is a 14th magnitude planetary nebula in the constellation Lynx at a distance of 1600 light years. It is a larger planetary with low surface brightness. The 16.8-magnitude central star is a very blue white dwarf.",
+    "wiki": "https://en.wikipedia.org/wiki/Jones-Emberson_1"
+  },
+  "robinsegg": {
+    "extract": "NGC 1360, also known as the Comet Planetary Nebula or Robin's Egg Nebula, is a planetary nebula in the constellation of Fornax. It was identified as a planetary nebula due to its strong radiation in the OIII (oxygen) bands. Reddish matter, believed to have been ejected from the original star before its final collapse, is visible in images. It is slightly fainter than IC 2003.\n\nThe central star of the system was suspected to be binary since 1977, but was only confirmed in 2017. The central source consists of a low-mass O-type star and a white dwarf, with masses of 0.555 M☉ and 0.679 M☉ respectively.\n\nNGC 1360 was discovered in January 1868 by the German astronomer Friedrich August Theodor Winnecke.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1360"
+  },
+  "ngc7008": {
+    "extract": "NGC 7008 (PK 93+5.2), also known as the Coat Button Nebula or Fetus Nebula, is a planetary nebula with a diameter of approximately 1 light-year located at a distance of 2800 light years in northern Cygnus. It was discovered by William Herschel in 1787, in Slough, England. NGC 7008 (H I-192) is included in the Astronomical League's Herschel 400 observing program. NGC 7008 is that its intricate and delicate structures make it a fascinating target for both amateur and professional astronomers studying the late stages of stellar evolution and the formation of planetary nebulae.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_7008"
+  },
+  "southernring": {
+    "extract": "NGC 3132 is a bright and extensively studied planetary nebula in the constellation Vela. Alternatively, it is known as the Eight-Burst Nebula, the Southern Ring Nebula, or Caldwell 74. Its distance from Earth is estimated at 613 pc or 2,000 light-years. From Earth, it appears to have a strongly elliptical shape. Three-dimensional modeling of the nebula has found that NGC 3132 is a bipolar nebula, with its major axis inclined about twenty degrees from the line of sight. It can only been seen from the Southern Hemisphere. Despite this however, it can be seen as north as Virginia. This central low-density cavity is surrounded by multiple ring-like structures.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3132"
+  },
+  "bug": {
+    "extract": "NGC 6302 (also known as the Bug Nebula, Butterfly Nebula, or Caldwell 69) is a bipolar type planetary nebula in the constellation Scorpius. The structure in this planetary nebula is among the most complex ever seen in any planetary nebulae. The spectrum of Butterfly Nebula shows that its central star is one of the hottest stars known, with a surface temperature in excess of 250,000 degrees Celsius. This implies that the star from which it formed must have been very large in order to become this hot. \n\nThe central star, a white dwarf, was identified in 2009, using the upgraded Wide Field Camera 3 on board the Hubble Space Telescope. The star has a current mass of around 0.64 solar masses. The star is surrounded by a dense equatorial disc composed of gas and dust.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6302"
+  },
+  "vela": {
+    "extract": "The Vela supernova remnant (Vela SNR) is a supernova remnant in the southern constellation Vela. Its source Type II supernova exploded approximately 11,000 years ago (and was about 900 light-years away). The association of the Vela supernova remnant with the Vela Pulsar was made by astronomers at the University of Sydney in 1968; this, along with the Crab Pulsar, was among the first direct observational evidence that supernovae form neutron stars.\n\nThe Vela supernova remnant includes NGC 2736. Viewed from Earth, the Vela supernova remnant overlaps the Puppis A supernova remnant, which is four times more distant. Both the Puppis and Vela remnants are among the largest and brightest features in the X-ray sky.",
+    "wiki": "https://en.wikipedia.org/wiki/Vela_supernova_remnant"
+  },
+  "ngc3324": {
+    "extract": "NGC 3324 is an open cluster in the southern constellation of Carina, located northwest of the Carina Nebula (NGC 3372) at a distance of 9,100 ly (2,800 pc) from Earth. It is closely associated with the emission nebula IC 2599, also known as Gum 31. The two are often confused as a single object, and together have been nicknamed the \"Gabriela Mistral Nebula\" due to its resemblance to the Chilean poet. NGC 3324 was first catalogued by James Dunlop in 1826.\n\nThe Hubble Space Telescope observed a western section of NGC 3324 in detail, and the same section was among the first observations of the James Webb Space Telescope for comparison in 2022, and then of the Nancy Grace Roman Space Telescope in 2026.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3324"
+  },
+  "ngc1624": {
+    "extract": "NGC 1624, also known as Sh 2-212 in the Sharpless catalog, is a very young open cluster in the constellation Perseus inside an emission nebula. It was discovered by German-British astronomer William Herschel in December 1790. Together with the nearby nebula Sh 2-211, it forms part of the region nicknamed the Tribble Nebulae.\n\nNGC 1624 is located approximately 20,000 ly (6,000 pc) from Earth, and latest estimates give it an age of less than 4 million years. Its apparent magnitude is 11.8, and apparent diameter is about 3.0 arc minutes. Its celestial location is right ascension (α) 04h 40m 36.0s and declination (δ) +50° 27′ 42″, which is toward the Galactic anticenter. It is potentially an area of massive star formation.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1624"
+  },
+  "sh2115": {
+    "extract": "Sh2-115 is a large emission nebula in Cygnus, near the bright star Deneb. Right next to it lies the tiny, round planetary nebula Abell 71."
+  },
+  "lowers": {
+    "extract": "Lower's Nebula, Sh2-261, is an emission nebula in the north of Orion, close to Gemini. It is named after Harold and Charles Lower, the amateur astronomers, father and son, who photographed it in 1939."
+  },
+  "ngc2232": {
+    "extract": "NGC 2232 is a bright open star cluster in the equatorial constellation of Monoceros, centered on the star 10 Monocerotis. It is located in the Gould Belt close to the Orion Nebula cluster, at a mean distance of 1,060 ly from the Sun. The average radial velocity of the cluster members is 26.6±0.77 km/s. This is one of the nearest open clusters to the Sun, which makes it a potentially useful target for studying young stars and their transition to the main sequence.\n\nThe cluster has an angular radius of 36′ and a core angular radius of 7.2′. It is a sparse cluster with twenty high–probability members. This is considered a super-solar cluster, with the components generally having a higher abundance of iron compared to the Sun.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2232"
+  },
+  "ngc1647": {
+    "extract": "NGC 1647, also known as the Pirate Moon Cluster, is an open cluster of stars in the constellation of Taurus. It contains nearly 90 stars and it lies at a distance of 550 parsec. This cluster is visible with binoculars close to Aldebaran. It was discovered by German-English astronomer William Herschel in 1784. NGC 1647 is located behind the Taurus dark nebula complex which is approximately 160 parsec away. The brightest main sequence stars are of spectral type B7. Its age is estimated to be about 200 million years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1647"
+  },
+  "ngc1342": {
+    "extract": "NGC 1342 is an open cluster of stars in the northern constellation of Perseus. Alternatively, it is known as the Stingray Cluster, or the Little Scorpion Cluster, due to a visual resemblance to the constellation Scorpius. Another less commonly used name for the cluster is the Sea Robin Cluster.\n\nNGC 1342 cluster was discovered by William Herschel on 28 December 1799. It is located in the south of the constellation, almost halfway between Algol (β Persei) and ζ Persei, away from the plane of the Milky Way. NGC 1342 has an apparent size of 17' and an apparent magnitude of 6.7, marginally visible by naked eye. \n\nIn 1962, Beverly Turner Lynds discovered LDN 1434, located nearby NGC 1342. In 1994, Peña, J. H. and Peniche, R.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1342"
+  },
+  "ngc6940": {
+    "extract": "NGC 6940 is an open cluster in the constellation Vulpecula. It was discovered by William Herschel in 1784. The cluster is nearly a billion years old and it is located 2,500 light years away. It is considered the finest open cluster in the constellation.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6940"
+  },
+  "ngc129": {
+    "extract": "NGC 129 is an open cluster stars in the northern constellation of Cassiopeia. It was discovered by William Herschel in 1788. It is located almost exactly halfway between the bright stars Caph (β Cassiopeiae) and γ Cassiopeiae. It is large but not dense and can be observed by binoculars, through which the most obvious component is a small triangle of stars of magnitude 8 and 9, located in the center of the cluster.\n\nNGC 129 contains several giant stars. The brightest member of the cluster is DL Cassiopeiae, a binary system which contains a Cepheid variable with a 8,00 day period. Using the fluctuations of the brightness of DL Cassiopeia from 8,7 to 9,28, Gieren et al.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_129"
+  },
+  "ngc2360": {
+    "extract": "NGC 2360 is an open cluster of stars in the constellation of Canis Major. Alternatively, it is known as Caroline's Cluster or Caldwell 58. It was discovered on 26 February 1783 by Caroline Herschel, who described it as a \"beautiful cluster of pretty compressed stars near 1/2 degree in diameter\". Her notes were overlooked until her brother William included the cluster in his 1786 catalogue of 1000 clusters and nebulae and acknowledged her as the discoverer. The cluster lies 3.5 degrees east of Gamma Canis Majoris and less than one degree northwest of the eclipsing binary star R Canis Majoris; it has a combined apparent magnitude of 7.2. It is 13 arc minutes in diameter. By the western edge of the cluster is the unrelated star, 5.5-magnitude HD 56405.\n\nAmerican astronomer Olin J.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2360"
+  },
+  "ngc2539": {
+    "extract": "NGC 2539, also known as the Dish Cluster, is an open cluster of stars in the constellation of Puppis, located at the north edge of the constellation. It was discovered by German-British astronomer William Herschel on January 31, 1785. It is a moderately rich cluster and with little central concentration, having a Trumpler class of II1m.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2539"
+  },
+  "ngc6709": {
+    "extract": "NGC 6709 is an open cluster of stars in the equatorial constellation of Aquila, some 5° to the southwest of the star Zeta Aquilae. It is situated toward the center of the galaxy at a distance of 3,510 light-years.\n\nThis cluster has a Trumpler class of IV 2 m, and is considered moderately rich with 305 member stars. It is around 141 million years old; about the same as the Pleiades. The core radius of NGC 6709 is 2.2 ly (0.68 pc) and the tidal radius 26.4 ly (8.08 pc). It contains two Be stars and one of them is a shell star. There is one candidate red giant member.\n\nOn the evening of November 13, 1984, David H. Levy discovered his first comet less than a degree from this cluster.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6709"
+  },
+  "ngc6811": {
+    "extract": "NGC 6811, also known as the Smoke Ring Cluster or the Reliquary Cluster, is an open cluster in the constellation of Cygnus, near the constellation of Lyra. It has an angular size half that of the full Moon and includes about 1000 stars of roughly similar magnitude. It has also been called \"The Hole in the Cluster\" or \"Hole in a Cluster\" because of its dark center.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6811"
+  },
+  "ngc1817": {
+    "extract": "NGC 1817 is an open cluster of stars in the constellation of Taurus. It was discovered by German-English astronomer William Herschel in February 1784. With an apparent magnitude of 7.7 and spanning 20 arc minutes across the sky, it is separated from the NGC 1807 cluster by just 25 arc minutes. Indeed, the two may actually be parts of a single extended cluster.\n\nThe NGC 1817 cluster is around the same age as the Hyades, or perhaps a little younger at 0.8−1.2 billion years. The turnoff point for this cluster—where stars above a certain mass are evolving through the red giant stage—is twice the mass of the Sun.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1817"
+  },
+  "m24": {
+    "extract": "The Small Sagittarius Star Cloud (also known as Messier 24 and IC 4715) is a star cloud in the constellation of Sagittarius approximately 600 light years wide, which was catalogued by Charles Messier in 1764. It should not be confused with the nearby Large Sagittarius Star Cloud which lies about 10° to the south.\n\nMessier described the cloud as \"a large nebulosity in which there are many stars of different magnitudes\" and gave its dimensions as being some 1.5° across. Some sources, improperly, identify M24 as the small open cluster NGC 6603. The location of the Small Sagittarius Star Cloud is near the Omega Nebula (also known as M17) and open cluster Messier 18, both north of M24.",
+    "wiki": "https://en.wikipedia.org/wiki/Small_Sagittarius_Star_Cloud"
+  },
+  "ngc6910": {
+    "extract": "NGC 6910, also known as the Inchworn Cluster, is an open cluster in the constellation Cygnus. It was discovered by William Herschel on October 17, 1786. The cluster was also observed by John Herschel on September 18, 1828. It is a poor cluster with prominent central concentration and Trumpler class I2p. \n\nNGC 6910 is the core cluster of the stellar association Cygnus OB9.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6910"
+  },
+  "ngc6866": {
+    "extract": "NGC 6866, also known as the Kite Cluster or Frigate Bird Cluster, is a young open cluster of stars in the northern constellation Cygnus. It was discovered by German astronomer Caroline Herschel on 23 July 1783. This cluster is located at an estimated distance of 4.35 ± 0.53 thousand light-years from the Sun, and is circling the Galactic Center with a slight orbital eccentricity of 0.12. It shows a heliocentric radial velocity of 12.18±1.14 km/s.\n\nThe angular radius of the cluster is estimated as about 21′±3′, while the core radius is 10.3′±1.8′. A total of 1,357 main sequence stars are determined to be likely cluster members. The combined mass of member stars is estimated as 1,274.52 M☉. It shows a loss rate of 1.92 stars per million years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6866"
+  },
+  "ngc6871": {
+    "extract": "NGC 6871 is a small, young open cluster in the constellation of Cygnus. The cluster has fewer than 50 members, most of which are blue and white stars. It is located 5135 light-years from Earth.\n\nNGC 6871 was born in the same giant molecular cloud with at least six other open clusters. The other open clusters are not gravitationally associated with NGC 6871. NGC 6871 itself also seems to be disintegrating.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6871"
+  },
+  "ngc2477": {
+    "extract": "NGC 2477 is an open cluster of stars in the constellation of Puppis. Alternatively, it is known as Caldwell 71 or the Termite Hole Cluster. It was discovered by Abbé Lacaille in 1751. This cluster contains about 300 stars, and its age has been estimated at 1.0 billion years.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2477"
+  },
+  "ngc2451": {
+    "extract": "NGC 2451, also known as the Stinging Scorpion, is an open cluster of stars in the constellation Puppis, probably discovered by Giovanni Battista Hodierna before 1654 and John Herschel in 1835. In 1994, it was postulated that this was actually two open clusters that lie along the same line of sight. This was confirmed in 1996. The respective clusters are labeled NGC 2451 A and NGC 2451 B, and they are located at distances of 600 and 1,200 light-years, respectively.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2451"
+  },
+  "ngc6231": {
+    "extract": "NGC 6231 (also known as Caldwell 76, the Baby Scorpion Cluster, or the Crocodile Cluster) is an open cluster in the southern sky located half a degrees north of Zeta Scorpii. NGC 6231 is part of a swath of young, bluish stars in the constellation Scorpius known as the Scorpius OB1 association. The star Zeta1 (HR 6262) is a member of this association, while its brighter apparent partner, Zeta2 (HR 6271), is only 150 ly from Earth and so is not a member.\n\nThis cluster is estimated to be about 2–7 million years old, and is approaching the Solar System at 22 km/s. The cluster and association lie in the neighboring Sagittarius Arm of the Milky Way.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6231"
+  },
+  "ngc188": {
+    "extract": "NGC 188 (also known as Caldwell 1 or the Polarissima Cluster) is an open cluster in the constellation Cepheus. It was discovered by John Herschel in 1831.\n\nUnlike most open clusters that drift apart after a few million years because of the gravitational interaction of our Milky Way galaxy, NGC 188 lies far above the plane of the galaxy and is one of the most ancient of open clusters known, at approximately 6.8 billion years old.\n\nNGC 188 is very close to the North Celestial Pole, under five degrees away, and in the constellation of Cepheus at an estimated 6,000 light-years' distance, this puts it slightly above the Milky Way's disc and further from the center of the galaxy than the Sun.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_188"
+  },
+  "ngc6791": {
+    "extract": "NGC 6791 is an open star cluster in the constellation Lyra. It was discovered by Friedrich August Theodor Winnecke in 1853. At roughly 8 billion years old, and with an iron to hydrogen abundance ratio that is more than twice that of the Sun, it is one of the oldest and most metal-rich clusters in the Milky Way. This is contrary to the typical rule-of-thumb where older means more metal-poor. Compounded with the fact that it has an unusually high population of stars, NGC 6791 is among the most studied clusters in the sky.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6791"
+  },
+  "ngc1245": {
+    "extract": "NGC 1245, also known as the Patrick Starfish Cluster, is an open cluster of stars in the northern constellation of Perseus. It was discovered by William Herschel on 11 December 1786. It is located 3° southwest of alpha Persei and can be spotted with 10x50 binoculars. The cluster is nearly 1 billion years old. NGC 1245 has about 200 members the brightest of which are of 12th magnitude. The cluster shows evidence of mass segregation and it is possible that it has lost its lower mass members. Lying at a distance of 3kpc, the cluster is estimated to be 27 light years across.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_1245"
+  },
+  "m73": {
+    "extract": "Messier 73 (M73, also known as NGC 6994) is an asterism of four stars in the constellation Aquarius which was long thought to be a small open cluster. It lies several arcminutes east of globular cluster M72. According to Gaia EDR3, the stars are 1030±9, 1249±10, 2170±22, and 2290±24 light-years from the Sun, with the second being a binary star.",
+    "wiki": "https://en.wikipedia.org/wiki/Messier_73"
+  },
+  "ngc288": {
+    "extract": "NGC 288 is a globular cluster in the constellation Sculptor. Its visual appearance was described by John Dreyer in 1888. It is located about 1.8° southeast of the galaxy NGC 253, 37′ north-northeast of the South Galactic Pole, 15′ south-southeast of a 9th magnitude star, and encompassed by a half-circular chain of stars that opens on its southwest side. It can be observed through binoculars. It is not very concentrated and has a well resolved, large 3′ dense core that is surrounded by a much more diffuse and irregular 9′ diameter ring. Peripheral members extend farther outward towards the south and especially southwest.\n\nNGC 288 is located in our galaxy’s Galactic halo and exhibits both leading and trailing tails.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_288"
+  },
+  "ngc362": {
+    "extract": "NGC 362 (also known as Caldwell 104) is a globular cluster located in the constellation Tucana in the Southern Hemisphere, slightly north of the Small Magellanic Cloud, to which it is completely unrelated. It was discovered on August 1, 1826, by James Dunlop. It is visible to the naked eye in dark skies, and is an impressive sight in a telescope, although it is somewhat overshadowed by its larger and brighter neighbour 47 Tucanae.\n\nThe stars of NGC 362 have an average metallicity higher than the stars in most globulars. This implies that NGC 362 is a relatively young globular cluster. It also has an overabundance of binary stars, and an exceptionally tight core 13 light-years in diameter.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_362"
+  },
+  "ngc3201": {
+    "extract": "NGC 3201 (also known as Caldwell 79) is a low galactic latitude globular cluster in the southern constellation of Vela. It has a very low central concentration of stars. This cluster was discovered by James Dunlop on May 28, 1826 and listed in his 1827 catalogue. He described it as \"a pretty large pretty bright round nebula, 4′ or 5′ diameter, very gradually condensed towards the centre, easily resolved into stars; the figure is rather irregular, and the stars are considerably scattered on the south\".\n\nThe radial velocity of this cluster is unusually high at 490 km/s, larger than any other cluster known. This corresponds to a peculiar velocity of 240 km/s. While high, this is lower than the escape velocity of the Milky Way galaxy.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3201"
+  },
+  "ngc5466": {
+    "extract": "NGC 5466, also known as the Snowglobe Cluster, is a globular cluster of stars in the constellation Boötes. It was discovered by German-British astronomer William Herschel on May 17, 1784, and catalogued as H VI.9. This large, dim cluster has an apparent visual magnitude of 9.2 and spans an angular size of 9.0′. It is relatively distant from the Sun, about 52 thousand light-years (16.0 kpc) away, and 53 thousand light-years (16.3 kpc) from the Galactic Center.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5466"
+  },
+  "ngc5053": {
+    "extract": "NGC 5053 is a globular cluster in the northern constellation of Coma Berenices. It was discovered by German-British astronomer William Herschel on March 14, 1784 and cataloged as VI-7. In his abbreviated notation, he described it as \"an extremely faint cluster of extremely small stars with resolvable nebula 8 or 10′ diameter, verified by a power of 240, beyond doubt\". Danish-Irish astronomer John Louis Emil Dreyer reported in 1888 that the cluster appeared, \"very faint, pretty large, irregular round shape, growing very gradually brighter at the middle\".\n\nThis is a metal-poor cluster, meaning the stars have a low abundance of elements other than hydrogen and helium—what astronomers term metallicity.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5053"
+  },
+  "m110": {
+    "extract": "Messier 110, or M110, also known as NGC 205, is a dwarf elliptical galaxy that is a satellite of the Andromeda Galaxy in the Local Group.",
+    "wiki": "https://en.wikipedia.org/wiki/Messier_110"
+  },
+  "ngc185": {
+    "extract": "NGC 185 (also known as Caldwell 18) is a dwarf spheroidal galaxy located 2.08 million light-years from Earth, appearing in the constellation Cassiopeia. It is a member of the Local Group, and is a satellite of the Andromeda Galaxy (M31). NGC 185 was discovered by William Herschel on November 30, 1787, and he cataloged it \"H II.707\". John Herschel observed the object again in 1833 when he cataloged it as \"h 35\", and then in 1864 when he cataloged it as \"GC 90\" within his General Catalogue of Nebulae and Clusters. NGC 185 was first photographed between 1898 and 1900 by James Edward Keeler with the Crossley Reflector of Lick Observatory. Unlike most dwarf elliptical galaxies, NGC 185 contains young stellar clusters, and star formation proceeded at a low rate until the recent past.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_185"
+  },
+  "ngc147": {
+    "extract": "NGC 147 (also known as DDO3 or Caldwell 17) is a dwarf spheroidal galaxy about 2.58 Mly away in the constellation Cassiopeia. NGC 147 is a member of the Local Group of galaxies and a satellite galaxy of the Andromeda Galaxy (M31). It forms a physical pair with the nearby galaxy NGC 185,\n\nanother remote satellite of M31. It was discovered by John Herschel in September 1829. Visually it is both fainter and slightly larger than NGC 185 (and therefore has a considerably lower surface brightness). This means that NGC 147 is more difficult to see than NGC 185, which is visible in small telescopes.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_147"
+  },
+  "centaurusa": {
+    "extract": "Centaurus A (also known as NGC 5128 or Caldwell 77) is a galaxy in the constellation of Centaurus. It was discovered in 1826 by Scottish astronomer James Dunlop from his home in Parramatta, in New South Wales, Australia. There is considerable debate in the literature regarding the galaxy's fundamental properties such as its Hubble type (lenticular galaxy or a giant elliptical galaxy) and distance (11–13 million light-years). It is the closest radio galaxy to Earth, as well as the closest BL Lac object, so its active galactic nucleus has been extensively studied by professional astronomers. The galaxy is also the fifth-brightest in the sky, making it an ideal amateur astronomy target. It is only visible from the southern hemisphere and low northern latitudes.",
+    "wiki": "https://en.wikipedia.org/wiki/Centaurus_A"
+  },
+  "ngc7793": {
+    "extract": "NGC 7793, also known as Bond's Galaxy, is a flocculent spiral galaxy in the southern constellation of Sculptor. It was discovered on July 14, 1826, by Scottish astronomer James Dunlop. The galaxy is located at a distance of 12.2 million light years and is receding with a heliocentric radial velocity of 227 km/s. \n\nNGC 7793 is one of the five brightest galaxies within the Sculptor Group. It is once thought to part of a group known as LGG 4, which has 7 core members, which are NGC 55, NGC 300, ESO 349-31, ESO 351-30, ESO 295-29 and ESO 352-2.\n\nThe morphological class of NGC 7793 is SA(s)d, indicating it is unbarred spiral galaxy (SA) with no inner ring structure (s) and the arms are loosely wound and disorganized (d).",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_7793"
+  },
+  "ngc2997": {
+    "extract": "NGC 2997 is a face-on unbarred spiral galaxy about 40 million light-years away in the faint southern constellation of Antlia. It was discovered by German-born astronomer William Herschel on 4 March 1793. J. L. E. Dreyer described it as, \"a remarkable object, very faint, very large, very gradually then very suddenly bright middle and 4 arcsec nucleus. This is the brightest galaxy of the NGC 2997 group of galaxies, and was featured on the cover of the first edition of Galactic Dynamics by James Binney and Scott Tremaine.\n\nThis is a grand-design galaxy with a symmetrical, two-armed form. The morphological classification of NGC 2997 is SAB(rs)c, indicating a weakly-barred spiral galaxy (SAB) with an incomplete ring around the bar (rs) and loosely-wound spiral arms (c).",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2997"
+  },
+  "ngc3077": {
+    "extract": "NGC 3077 is a small disrupted elliptical galaxy, a member of the M81 Group, which is located in the northern constellation of Ursa Major. Despite being similar to an elliptical galaxy in appearance, it is peculiar for two reasons. First, it shows wispy edges and scattered dust clouds that are probably a result of gravitational interaction with its larger neighbors, similar to the galaxy M82. Second, this galaxy has an active nucleus. This caused Carl Seyfert in 1943 to include it in his list of galaxies, which are now called Seyfert Galaxies. However, NGC 3077, though an emission line galaxy, is today no longer classified as a Seyfert galaxy.\n\nNGC 3077 was discovered by William Herschel on November 8, 1801.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3077"
+  },
+  "ngc3079": {
+    "extract": "NGC 3079, also known as the Phantom Frisbee Galaxy, is a barred spiral galaxy about 50 million light-years away, and located in the constellation Ursa Major. The galaxy was discovered by German-British astronomer William Herschel on 1 April 1790.\n\nThe SIMBAD database lists NGC 3079 as a Seyfert II Galaxy, i.e. it has a quasar-like nucleus with very high surface brightnesses whose spectra reveal strong, high-ionisation emission lines, but unlike quasars, the host galaxy is clearly detectable.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_3079"
+  },
+  "ngc4762": {
+    "extract": "NGC 4762 is an edge-on lenticular galaxy in the constellation Virgo, about 2° west-northwest of the star Epsilon Virginis. Alternatively, it is known as the Paper-Kite Galaxy. NGC 4762 was discovered by German-born British astronomer William Herschel on March 15, 1784. John L. E. Dreyer described it as, \"pretty bright, very much extended in position angle 31°. 3 bright stars south, following of two.\" It is located at a distance of about 60 million light years, where it is a member of the Virgo Cluster of galaxies. NGC 4762 forms a non-interacting pair with the galaxy NGC 4754.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_4762"
+  },
+  "ngc5248": {
+    "extract": "NGC 5248 is a barred spiral galaxy in the constellation Boötes. Alternatively, it is known as Caldwell 45. This galaxy was discovered on 15 April 1784 by German-born British astronomer William Herschel. It has an apparent visual magnitude of 10.1 and spans an angular size of 6.2′ × 4.5′.\n\nThe velocity of NGC 5248 with respect to the cosmic microwave background is 1,437±20 km/s, which corresponds to a Hubble distance of 69.1 ± 4.9 Mly (21.19 ± 1.51 Mpc). However, 17 non redshift measurements give a much closer distance of 42.52 ± 3.16 Mly (13.038 ± 0.969 Mpc). NGC 5248 is a member of the NGC 5248 Group of galaxies, itself one of the Virgo III Groups strung out to the east of the Virgo Supercluster of galaxies.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_5248"
+  },
+  "lmc": {
+    "extract": "The Large Magellanic Cloud (LMC) is a dwarf galaxy and satellite galaxy of the Milky Way. \n\nAt a distance of around 50 kiloparsecs (163,000 light-years), the LMC is the second- or third-closest galaxy to the Milky Way, after the Sagittarius Dwarf Spheroidal (c. 16 kiloparsecs or 52,000 light-years away) and the possible dwarf irregular galaxy called the Canis Major Overdensity. It is about 9.86 kiloparsecs (32,200 light-years) across and has roughly one-hundredth the mass of the Milky Way, making it the fourth-largest galaxy in the Local Group after the Andromeda Galaxy (M31), the Milky Way, and the Triangulum Galaxy (M33).\n\nThe LMC is classified as a barred Magellanic spiral.",
+    "wiki": "https://en.wikipedia.org/wiki/Large_Magellanic_Cloud"
+  },
+  "catspaw": {
+    "extract": "NGC 6334 is a massive emission nebula and star-forming region located in the constellation Scorpius. It is colloquially known as the Cat's Paw Nebula, and can be found 3° to the west-northwest of the bright star Lambda Scorpii. NGC 6334 was discovered by English astronomer John Herschel on June 7, 1837, who observed it from the Cape of Good Hope in South Africa. It spans an angular area larger than the full Moon. This structure is located in the Carina–Sagittarius Arm of the Milky Way, at a distance of approximately 5.5 thousand light-years from the Sun.\n\nThis nebula is a high mass filamentary cloud structure spanning about 70 ly. In the visible part of the spectrum, NGC 6334 emits mainly in red (from hydrogen atoms) and blue (from oxygen atoms).",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6334"
+  },
+  "lobster": {
+    "extract": "NGC 6357 is a diffuse nebula near NGC 6334 in the constellation Scorpius. The nebula contains many proto-stars shielded by dark discs of gas, and young stars wrapped in expanding \"cocoons\" or expanding gases surrounding these small stars. It is also known as the Lobster Nebula. This nebula was given the name War and Peace Nebula by the Midcourse Space Experiment scientists because of its appearance, which, in infrared images the bright, western part resembles a dove, while the eastern part looks like a skull. A 2013 petition to rename it as the \"Madokami Nebula\", due to its resemblance to Madoka Kaname, received 19,000 signatures, though it was not successful.\n\nIt is located about 5,500 light years away from Earth.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_6357"
+  },
+  "runningchicken": {
+    "extract": "IC 2944, also known as the Running Chicken Nebula, the Lambda Centauri Nebula or the λ Centauri Nebula, is an open cluster with an associated emission nebula found in the constellation Centaurus, near the star λ Centauri. It features Bok globules, which are frequently a site of active star formation. However, no evidence for star formation has been found in any of the globules in IC 2944. Other designations for IC 2944 include RCW 62, G40 and G42.\n\nThe ESO Very Large Telescope image on the right is a close up of a set of Bok globules discovered in IC 2944 by astronomer A. David Thackeray in 1950. These globules are now known as Thackeray's Globules. In 2MASS images, 6 stars are visible within the largest globule.",
+    "wiki": "https://en.wikipedia.org/wiki/IC_2944"
+  },
+  "ngc2170": {
+    "extract": "NGC 2170, also known as the Angel Nebula, is a reflection nebula in the constellation Monoceros. It was discovered on October 16, 1784 by William Herschel.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_2170"
+  },
+  "coronaaustralis": {
+    "extract": "The Corona Australis molecular cloud, located at a distance of 130 parsecs (~430 ly), is a dark nebula of gas and dust and is one of the nearest star formation regions from Earth. Sometimes referred to as the CrA Dark Cloud or the CrA Cloud, it hosts several reflection nebulae − NGC 6729, NGC 6726/6727, and IC 4812 being the most notable. The globular cluster known as NGC 6723, which appears close by, is actually 29,000ly away, and so not part of the region. The cloud is located in the constellation Corona Australis, close to the border with Sagittarius, between Gamma Coronae Australis and Epsilon Coronae Australis and stretches roughly 8ly across.\n\nThe cloud is located at about 18% below the galactic plane and covers an angular area of 16.0° × 6.5° on the celestial sphere.",
+    "wiki": "https://en.wikipedia.org/wiki/Corona_Australis_Molecular_Cloud"
+  },
+  "barnardsloop": {
+    "extract": "Barnard's Loop (catalogue designation Sh 2-276) is an emission nebula in the constellation of Orion. It is part of the Orion–Eridanus Superbubble, which itself belongs to the Orion molecular cloud complex. The loop takes the form of a large arc centered roughly on the dark Horsehead and the bright Orion Nebula, whose stars are believed to be responsible for ionizing the loop.\n\nThe loop extends over about 10° as seen from Earth, covering much of Orion. It is best seen in long-exposure photographs, although observers under very dark skies may be able to see it with the naked eye.\n\nIt is about 440 parsecs (1,400 ly) away and 110 parsecs (360 ly) in length.",
+    "wiki": "https://en.wikipedia.org/wiki/Barnard%27s_Loop"
+  },
+  "angelfish": {
+    "extract": "The Lambda Orionis Cluster (also known as Collinder 69 or Aunt Margaret's Mirror) is an open star cluster located north-west of the star Betelgeuse in the constellation of Orion. It is about five million years old and roughly 1,300 ly (400 pc) away from the Sun. Included within the cluster is the double star Meissa (Lambda Orionis). With the rest of Orion, it is visible from the middle of August in the morning sky, to late April before Orion becomes too close to the Sun to be seen well. It can be seen from both the Northern Hemisphere and the Southern Hemisphere.",
+    "wiki": "https://en.wikipedia.org/wiki/Lambda_Orionis_Cluster"
+  },
+  "skull": {
+    "extract": "NGC 246 (also known as the Skull Nebula or Caldwell 56) is a planetary nebula in the constellation Cetus. It was discovered in 1785 by William Herschel. The nebula and the stars associated with it are listed in several catalogs, as summarized by the SIMBAD database. \n\nThe nebula is roughly 3,500+720−850 light-years away. NGC 246's central star is the 12th magnitude white dwarf HIP 3678 A. In 2014, astronomers discovered a second companion to NGC 246's central star, which has a comoving companion star called HIP 3678 B. The second companion star, a red dwarf known as HIP 3678 C, was discovered using the European Southern Observatory's Very Large Telescope. This makes NGC 246 the first planetary nebula to have a hierarchical triple star system at its center.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_246"
+  },
+  "ngc7538": {
+    "extract": "NGC 7538 (also known as the Northern Lagoon Nebula), near the more famous Bubble Nebula, is located in the constellation Cepheus. It is located about 9,100 light-years from Earth.\n\nIt is home to the biggest yet discovered protostar which is about 300 times the size of the Solar System. It is located in the Perseus Arm of the Milky Way and is probably part of the Cassiopeia OB2 complex. It is a region of active star formation including several luminous near-IR and far-IR sources. Stars in NGC 7538 are mainly low-mass pre-main-sequence stars.",
+    "wiki": "https://en.wikipedia.org/wiki/NGC_7538"
   }
 };
