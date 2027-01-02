@@ -13,7 +13,7 @@
  *
  * VERSION and SHELL are written by scripts/build.py: run it after every change.
  */
-const VERSION = "na-503e5be372";
+const VERSION = "na-2156c3abec";
 const SHELL_CACHE = VERSION + "-shell";
 const MEDIA_CACHE = "na-media-2"; // photos; the old "na-media" (never refreshed) is dropped on activate
 
